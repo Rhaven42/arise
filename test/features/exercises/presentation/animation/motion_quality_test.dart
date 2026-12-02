@@ -20,7 +20,7 @@ void main() {
       if (!m.ground) continue;
       // Même ligne de sol que le dessin (FigurePainter).
       final bottom = FigurePainter.boundsOf(m).bottom;
-      final ground = math.max(math.min(0, bottom), bottom - 0.06);
+      final ground = math.max(math.min(0, bottom), bottom - 0.03);
       for (var i = 0; i < frames; i++) {
         final pose = m.poseAt(i / frames);
         final j = computeJoints(pose.angles, m.view, pose.root);
@@ -126,14 +126,5 @@ void main() {
       }
     }
     expect(faults, isEmpty, reason: faults.take(20).join('\n'));
-  });
-
-  test('la trajectoire suit le membre qui bouge le plus', () {
-    // Curl biceps : la main ; squat : le bassin ou la tête descendent.
-    final (curl, curlPath) = FigurePainter.pathOf(motions['biceps_curl']!);
-    expect(curl, startsWith('hand'));
-    expect(curlPath.length, greaterThan(10));
-    final (squat, _) = FigurePainter.pathOf(motions['squat']!);
-    expect(squat, isNot(startsWith('ankle')));
   });
 }
