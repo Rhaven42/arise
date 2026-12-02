@@ -1,7 +1,6 @@
 import 'package:arise/core/config/game_config.dart';
 import 'package:arise/features/inventory/domain/equipment.dart';
 import 'package:arise/features/inventory/domain/inventory.dart';
-import 'package:freezed_annotation/freezed_annotation.dart';
 
 /// Teinte de teinture (identifiant stable + couleur ARGB).
 class DyeColor {
@@ -120,30 +119,9 @@ Inventory sanitizeInventory(Inventory inventory) {
   );
 }
 
-/// Pièce séparée portée : sprite et teinte éventuelle.
-@immutable
-class WornPiece {
-  const WornPiece(this.spriteId, [this.tint]);
-
-  final String spriteId;
-  final int? tint;
-
-  @override
-  bool operator ==(Object other) =>
-      other is WornPiece && other.spriteId == spriteId && other.tint == tint;
-
-  @override
-  int get hashCode => Object.hash(spriteId, tint);
-}
-
 /// Ce que le rendu doit afficher pour l'équipement porté.
 class Loadout {
-  const Loadout({
-    this.outfitId,
-    this.outfitTint,
-    this.weaponId,
-    this.pieces = const [],
-  });
+  const Loadout({this.outfitId, this.outfitTint, this.weaponId});
 
   /// Rien de porté : vêtements de base du personnage.
   static const Loadout none = Loadout();
@@ -156,9 +134,6 @@ class Loadout {
 
   /// Sprite de l'arme tenue, ou `null`.
   final String? weaponId;
-
-  /// Pièces séparées portées, dans l'ordre où elles se dessinent.
-  final List<WornPiece> pieces;
 }
 
 /// Calcule l'apparence de l'équipement porté (un objet essayé en boutique
@@ -184,10 +159,5 @@ Loadout loadoutOf(Inventory inventory, {EquipmentItem? tryOn}) {
     outfitId: outfit?.spriteId,
     outfitTint: outfit == null ? null : tintOf(outfit),
     weaponId: weapon?.spriteId,
-    pieces: [
-      for (final slot in pieceSlots)
-        if (worn(slot) case final piece?)
-          WornPiece(piece.spriteId, tintOf(piece)),
-    ],
   );
 }
