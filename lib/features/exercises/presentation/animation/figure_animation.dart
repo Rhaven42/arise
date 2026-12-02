@@ -127,8 +127,8 @@ class _FigureAnimationState extends ConsumerState<FigureAnimation>
 }
 
 /// Dessin du mannequin à l'instant [t] de l'animation : mannequin
-/// articulé aux membres galbés, muscles travaillés colorés, positions
-/// extrêmes en transparence, accessoires et ombre au sol.
+/// articulé aux membres galbés, muscles travaillés colorés, accessoires
+/// et ombre au sol.
 class FigurePainter extends CustomPainter {
   FigurePainter({
     required this.motion,
@@ -158,7 +158,7 @@ class FigurePainter extends CustomPainter {
           include(
             Rect.fromCircle(
               center: Offset(p.x, p.y),
-              radius: FigureProportions.headRadius + 0.06,
+              radius: FigureProportions.headRadius + 0.03,
             ),
           );
         }
@@ -201,26 +201,13 @@ class FigurePainter extends CustomPainter {
     // Sol : au niveau y = 0 s'il est visible, sinon sous le mouvement.
     final floorY = math.min(0, bounds.bottom) * scale + offset.dy;
     final groundY = (motion.ground && bounds.bottom > -0.05)
-        ? math.max(floorY, bounds.bottom * scale + offset.dy - 0.06 * scale)
+        ? math.max(floorY, bounds.bottom * scale + offset.dy - 0.03 * scale)
         : null;
     if (groundY != null) _ground(canvas, size, groundY, j, at, scale);
 
     for (final prop in motion.props) {
       _prop(canvas, prop, at, scale);
     }
-
-    // Pose opposée en silhouette discrète : l'amplitude se lit d'un coup
-    // d'œil, même en pause.
-    if (motion.keys.length >= 2) {
-      final other = _farthestKey(pose);
-      _ghost(
-        canvas,
-        computeJoints(other.angles, motion.view, other.root),
-        at,
-        scale,
-      );
-    }
-    _trajectory(canvas, at, scale);
 
     _figure(canvas, j, at, scale);
   }
@@ -328,168 +315,6 @@ class FigurePainter extends CustomPainter {
     }
   }
 
-  /// Pose clé la plus éloignée de la pose courante.
-  MotionKey _farthestKey(({Point2 root, Map<String, double> angles}) pose) {
-    final now = computeJoints(pose.angles, motion.view, pose.root);
-    MotionKey? best;
-    var bestDistance = -1.0;
-    for (final key in motion.keys) {
-      final joints = computeJoints(key.angles, motion.view, key.root);
-      var distance = 0.0;
-      for (final entry in joints.entries) {
-        final p = now[entry.key];
-        if (p == null) continue;
-        distance +=
-            math.pow(entry.value.x - p.x, 2) + math.pow(entry.value.y - p.y, 2);
-      }
-      if (distance > bestDistance) {
-        bestDistance = distance;
-        best = key;
-      }
-    }
-    return best ?? motion.keys.first;
-  }
-
-  static final Map<FigureMotion, (String, List<Point2>)> _pathCache =
-      Map.identity();
-
-  /// Articulation qui se déplace le plus pendant le mouvement, et son
-  /// chemin sur un cycle.
-  static (String, List<Point2>) pathOf(FigureMotion motion) {
-    return _pathCache.putIfAbsent(motion, () {
-      const samples = 32;
-      final poses = [
-        for (var i = 0; i <= samples; i++)
-          () {
-            final pose = motion.poseAt(i / samples);
-            return computeJoints(pose.angles, motion.view, pose.root);
-          }(),
-      ];
-      var bestJoint = 'hand_n';
-      var bestSpan = -1.0;
-      for (final name in const [
-        'hand_n',
-        'hand_f',
-        'ankle_n',
-        'ankle_f',
-        'knee_n',
-        'head',
-        'root',
-      ]) {
-        var minX = double.infinity;
-        var maxX = -double.infinity;
-        var minY = double.infinity;
-        var maxY = -double.infinity;
-        for (final joints in poses) {
-          final p = joints[name];
-          if (p == null) continue;
-          minX = math.min(minX, p.x);
-          maxX = math.max(maxX, p.x);
-          minY = math.min(minY, p.y);
-          maxY = math.max(maxY, p.y);
-        }
-        final span = (maxX - minX) + (maxY - minY);
-        if (span > bestSpan + 0.02) {
-          bestSpan = span;
-          bestJoint = name;
-        }
-      }
-      return (bestJoint, [for (final joints in poses) joints[bestJoint]!]);
-    });
-  }
-
-  /// Chemin pointillé de l'articulation la plus mobile, et flèche du sens
-  /// du mouvement à l'instant courant.
-  void _trajectory(Canvas canvas, Offset Function(Point2) at, double scale) {
-    final (_, path) = pathOf(motion);
-    if (path.length < 2) return;
-    var length = 0.0;
-    for (var i = 1; i < path.length; i++) {
-      length += (at(path[i]) - at(path[i - 1])).distance;
-    }
-    // Mouvement presque immobile (gainage, étirement tenu) : rien à tracer.
-    if (length < 0.25 * scale) return;
-    final dot = Paint()
-      ..color = AriseColors.goldBright.withValues(alpha: 0.45)
-      ..style = PaintingStyle.fill;
-    final step = 0.05 * scale;
-    var carry = 0.0;
-    for (var i = 1; i < path.length; i++) {
-      final a = at(path[i - 1]);
-      final b = at(path[i]);
-      final d = (b - a).distance;
-      var pos = step - carry;
-      while (pos < d) {
-        canvas.drawCircle(a + (b - a) * (pos / d), 0.011 * scale, dot);
-        pos += step;
-      }
-      carry = d - (pos - step);
-    }
-    // Flèche : position et direction à l'instant t.
-    final n = path.length - 1;
-    final i = ((t % 1) * n).floor().clamp(0, n - 1);
-    final from = at(path[i]);
-    final to = at(path[i + 1]);
-    final dir = to - from;
-    if (dir.distance < 0.004 * scale) return;
-    final u = dir / dir.distance;
-    final side = Offset(-u.dy, u.dx);
-    final tip = to + u * 0.05 * scale;
-    final head = Path()
-      ..moveTo(tip.dx, tip.dy)
-      ..lineTo(
-        tip.dx - u.dx * 0.07 * scale + side.dx * 0.04 * scale,
-        tip.dy - u.dy * 0.07 * scale + side.dy * 0.04 * scale,
-      )
-      ..lineTo(
-        tip.dx - u.dx * 0.07 * scale - side.dx * 0.04 * scale,
-        tip.dy - u.dy * 0.07 * scale - side.dy * 0.04 * scale,
-      )
-      ..close();
-    canvas
-      ..drawPath(
-        head,
-        Paint()
-          ..color = AriseColors.abyss
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 0.018 * scale
-          ..strokeJoin = StrokeJoin.round,
-      )
-      ..drawPath(head, Paint()..color = AriseColors.goldBright);
-  }
-
-  void _ghost(
-    Canvas canvas,
-    Map<String, Point2> j,
-    Offset Function(Point2) at,
-    double scale,
-  ) {
-    final paint = Paint()
-      ..color = AriseColors.manaBright.withValues(alpha: 0.08)
-      ..strokeCap = StrokeCap.round
-      ..strokeWidth = 0.08 * scale;
-    for (final (a, b) in _bones) {
-      canvas.drawLine(at(j[a]!), at(j[b]!), paint);
-    }
-    canvas.drawCircle(
-      at(j['head']!),
-      FigureProportions.headRadius * scale,
-      Paint()..color = AriseColors.manaBright.withValues(alpha: 0.08),
-    );
-  }
-
-  static const _bones = [
-    ('root', 'neck'),
-    ('shoulder_n', 'elbow_n'),
-    ('elbow_n', 'hand_n'),
-    ('shoulder_f', 'elbow_f'),
-    ('elbow_f', 'hand_f'),
-    ('hip_n', 'knee_n'),
-    ('knee_n', 'ankle_n'),
-    ('hip_f', 'knee_f'),
-    ('knee_f', 'ankle_f'),
-  ];
-
   /// Épaisseur des volumes du corps par rapport aux profils de base.
   static const double _bulk = 1.3;
 
@@ -498,7 +323,7 @@ class FigurePainter extends CustomPainter {
       ? Color.lerp(AriseColors.parchmentMuted, AriseColors.abyss, 0.45)!
       : AriseColors.parchment;
 
-  /// Contraction des muscles travaillés : le halo pulse avec l'effort.
+  /// Contraction des muscles travaillés : leur teinte pulse avec l'effort.
   double get _pulse => 0.55 + 0.45 * math.sin(2 * math.pi * t).abs();
 
   /// Forme galbée d'un segment de [a] à [b] : demi-largeurs avant et
@@ -558,7 +383,7 @@ class FigurePainter extends CustomPainter {
   }
 
   /// Peint une forme : contour sombre, remplissage modelé (clair côté
-  /// lumière), et halo pulsé si elle travaille.
+  /// lumière), plus lumineux par moments si le muscle travaille.
   void _paintShape(
     Canvas canvas,
     Path path,
@@ -569,24 +394,11 @@ class FigurePainter extends CustomPainter {
     MuscleRole? role,
     bool far = false,
   }) {
-    if (role != null && !far) {
-      final glow = role == MuscleRole.primary
-          ? AriseColors.musclePrimary
-          : AriseColors.muscleSecondary;
-      // Halo en deux traits larges et translucides (pas de flou : léger à
-      // dessiner à chaque image, même sur un téléphone modeste).
-      final alpha = (role == MuscleRole.primary ? 0.32 : 0.18) * _pulse;
-      for (final width in [0.11, 0.06]) {
-        canvas.drawPath(
-          path,
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = width * scale
-            ..strokeJoin = StrokeJoin.round
-            ..color = glow.withValues(alpha: alpha),
-        );
-      }
-    }
+    // Muscle travaillé : il s'éclaircit au rythme de l'effort, sans halo
+    // (contours nets, dessin léger).
+    final fill = role != null && !far
+        ? Color.lerp(color, Colors.white, 0.2 * (_pulse - 0.55) / 0.45)!
+        : color;
     canvas
       ..drawPath(
         path,
@@ -601,9 +413,9 @@ class FigurePainter extends CustomPainter {
         Paint()
           ..shader = LinearGradient(
             colors: [
-              Color.lerp(color, Colors.white, 0.28)!,
-              color,
-              Color.lerp(color, Colors.black, 0.35)!,
+              Color.lerp(fill, Colors.white, 0.28)!,
+              fill,
+              Color.lerp(fill, Colors.black, 0.35)!,
             ],
             stops: const [0, 0.45, 1],
           ).createShader(Rect.fromPoints(lightFrom, lightTo)),
@@ -741,11 +553,11 @@ class FigurePainter extends CustomPainter {
         back: const [0.034, 0.035, 0.028, 0.022],
       );
       final hand = at(j['hand_$k']!);
-      final r = 0.034 * scale * _bulk;
+      final r = 0.028 * scale * _bulk;
       canvas
         ..drawCircle(
           hand,
-          r + 0.015 * scale,
+          r + 0.012 * scale,
           Paint()..color = AriseColors.abyss,
         )
         ..drawCircle(hand, r, Paint()..color = _skin(far: far));
@@ -758,10 +570,10 @@ class FigurePainter extends CustomPainter {
     // Tronc : de profil, poitrine et ventre devant, fessiers et dos
     // derrière ; de face, épaules larges et taille marquée.
     final torsoFront = side
-        ? const [0.085, 0.08, 0.075, 0.1, 0.11, 0.085, 0.06]
+        ? const [0.1, 0.095, 0.09, 0.12, 0.135, 0.11, 0.065]
         : const [0.12, 0.11, 0.095, 0.13, 0.16, 0.15, 0.07];
     final torsoBack = side
-        ? const [0.115, 0.08, 0.07, 0.08, 0.09, 0.08, 0.06]
+        ? const [0.13, 0.1, 0.085, 0.1, 0.115, 0.1, 0.065]
         : torsoFront;
     final torsoPath = _shape(root, neck, s(torsoFront), s(torsoBack), facing);
     final mid = (root + neck) / 2;
@@ -784,8 +596,8 @@ class FigurePainter extends CustomPainter {
     final shorts = _shape(
       root,
       root + (neck - root) * 0.22,
-      s(side ? const [0.09, 0.082] : const [0.125, 0.112]),
-      s(side ? const [0.12, 0.09] : const [0.125, 0.112]),
+      s(side ? const [0.105, 0.097] : const [0.125, 0.112]),
+      s(side ? const [0.135, 0.105] : const [0.125, 0.112]),
       facing,
     );
     canvas.drawPath(
@@ -796,17 +608,6 @@ class FigurePainter extends CustomPainter {
     for (final k in side ? const ['n'] : const ['n', 'f']) {
       final c = at(j['shoulder_$k']!);
       final r = 0.075 * scale * _bulk;
-      final shoulderRole = segmentRole(FigureSegment.shoulder, highlights);
-      if (shoulderRole != null) {
-        canvas.drawCircle(
-          c,
-          r * 1.25,
-          Paint()
-            ..color = AriseColors.musclePrimary.withValues(
-              alpha: (shoulderRole == MuscleRole.primary ? 0.4 : 0.22) * _pulse,
-            ),
-        );
-      }
       canvas
         ..drawCircle(c, r + 0.015 * scale, Paint()..color = AriseColors.abyss)
         ..drawCircle(
@@ -884,14 +685,7 @@ class FigurePainter extends CustomPainter {
     );
     final eye = Paint()..color = AriseColors.abyss;
     if (motion.view == MotionView.side) {
-      canvas
-        ..drawCircle(c + facing * r * 0.5 + up * r * 0.12, r * 0.13, eye)
-        // Nez.
-        ..drawCircle(
-          c + facing * r * 0.95 - up * r * 0.05,
-          r * 0.16,
-          Paint()..color = AriseColors.parchmentMuted,
-        );
+      canvas.drawCircle(c + facing * r * 0.5 + up * r * 0.12, r * 0.13, eye);
     } else {
       for (final k in const [-1.0, 1.0]) {
         canvas.drawCircle(

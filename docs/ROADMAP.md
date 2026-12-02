@@ -39,7 +39,9 @@
 - [x] Démonstration des exercices par photos d'un athlète (free-exercise-db, domaine public ; mannequin 2D pour les exercices sans photo) — remplace le personnage 3D
 - [x] Retour au mannequin 2D, mouvements vérifiés et dédiés à chaque variante, nouveau rendu (12/11/2026)
 - [x] Lot 7 publié : 95 exercices, 87 mouvements (02/12/2026)
+- [x] Mannequin épuré : retrait de la pose opposée, de la trajectoire et des halos, buste plus large, mains plus fines, cadre plus serré (02/12/2026)
 - [x] Mannequin redessiné : silhouette galbée et modelée, muscles travaillés en halo pulsé, trajectoire du membre le plus mobile avec flèche de sens, pose opposée discrète (02/12/2026)
+- [x] Mannequin épuré : retrait de la pose opposée, de la trajectoire et des halos, buste plus large, mains plus fines, cadre plus serré (02/12/2026)
 - [x] Silhouettes SVG face et dos (33 zones), motifs + libellés pour les daltoniens
 - [x] Fiche exercice (consignes, erreurs fréquentes, muscles, animation en boucle)
 - [x] Exercices personnalisés avec sélection des muscles sur la silhouette
