@@ -104,7 +104,8 @@ void main() {
       200,
       scrollable: find.byType(Scrollable).first,
     );
-    await tester.tap(find.text('Ajouter un muscle depuis la liste'));
+    // Le texte d'invite ne reçoit pas les appuis : on touche la liste.
+    await tester.tap(find.byType(DropdownButton<MuscleId>));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
     await tester.tap(find.text('Abducteurs').last);
