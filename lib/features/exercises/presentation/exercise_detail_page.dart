@@ -82,7 +82,7 @@ class _ExerciseDetail extends ConsumerWidget {
               padding: const EdgeInsets.all(AriseSpacing.sm),
               // Sur toute la largeur, assez haut pour les mouvements debout.
               child: AspectRatio(
-                aspectRatio: 4 / 3,
+                aspectRatio: 3 / 2,
                 child: player.build(
                   exerciseId: exercise.id,
                   motionId: exercise.motion,
