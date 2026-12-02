@@ -1290,6 +1290,7 @@
     }
   },
   "inventoryEmpty": "Ton inventaire est vide. Passe à la boutique !",
+  "inventoryGoToShop": "Aller à la boutique",
   "inventoryEquip": "Équiper",
   "inventoryUnequip": "Retirer",
   "inventoryEquipped": "Porté",

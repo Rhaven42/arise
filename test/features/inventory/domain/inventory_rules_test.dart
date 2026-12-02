@@ -75,7 +75,6 @@ void main() {
     );
     final loadout = loadoutOf(bag);
     expect(loadout.outfitId, 'dawn_plate');
-    expect(loadout.pieces, isEmpty);
     expect(itemById('silk_gloves'), isNull);
     expect(usedSlots, [EquipmentSlot.chest, EquipmentSlot.weapon]);
   });

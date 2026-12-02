@@ -2644,6 +2644,512 @@
     "Hausser les épaules.",
     "Plier les coudes."
    ]
+  },
+  {
+   "id": "jump_lunge",
+   "motion": "jump_lunge",
+   "type": "reps",
+   "volumeRule": "cardio",
+   "stats": {
+    "endurance": 0.6,
+    "agility": 0.4
+   },
+   "primaryMuscles": [
+    "quadriceps",
+    "gluteus_maximus"
+   ],
+   "secondaryMuscles": [
+    "hamstrings",
+    "gastrocnemius",
+    "soleus",
+    "adductors"
+   ],
+   "weakMuscles": [],
+   "equipmentAnyOf": [],
+   "difficulty": 3,
+   "reviewStatus": "validated",
+   "name": "Fentes sautées",
+   "description": "Fentes enchaînées en sautant pour changer de jambe en l'air.",
+   "instructions": [
+    "Pars en fente, buste droit.",
+    "Saute et change de jambe en l'air.",
+    "Reçois-toi en souplesse, genou arrière près du sol."
+   ],
+   "mistakes": [
+    "Atterrir jambes tendues.",
+    "Laisser le genou avant dépasser loin devant le pied."
+   ]
+  },
+  {
+   "id": "walking_lunge",
+   "motion": "lunge",
+   "type": "reps",
+   "volumeRule": "strength",
+   "stats": {
+    "strength": 0.7,
+    "agility": 0.3
+   },
+   "primaryMuscles": [
+    "quadriceps",
+    "gluteus_maximus"
+   ],
+   "secondaryMuscles": [
+    "hamstrings",
+    "adductors",
+    "gluteus_medius"
+   ],
+   "weakMuscles": [],
+   "equipmentAnyOf": [],
+   "difficulty": 2,
+   "reviewStatus": "validated",
+   "name": "Fentes marchées",
+   "description": "Fentes qui avancent, une jambe après l'autre.",
+   "instructions": [
+    "Fais un grand pas en avant et descends le genou arrière.",
+    "Pousse sur le pied avant pour ramener l'autre jambe devant.",
+    "Avance ainsi en alternant."
+   ],
+   "mistakes": [
+    "Faire des pas trop courts.",
+    "Pencher le buste en avant."
+   ]
+  },
+  {
+   "id": "plank_up_down",
+   "motion": "plank_up_down",
+   "type": "reps",
+   "volumeRule": "strength",
+   "stats": {
+    "strength": 0.6,
+    "endurance": 0.4
+   },
+   "primaryMuscles": [
+    "triceps_brachii",
+    "rectus_abdominis",
+    "transversus_abdominis"
+   ],
+   "secondaryMuscles": [
+    "deltoid_anterior",
+    "pectoralis_mid_lower",
+    "obliques"
+   ],
+   "weakMuscles": [],
+   "equipmentAnyOf": [],
+   "difficulty": 2,
+   "reviewStatus": "validated",
+   "name": "Planche commando",
+   "description": "Passage de la planche sur les avant-bras à la planche bras tendus.",
+   "instructions": [
+    "Pars en planche sur les avant-bras.",
+    "Pose une main puis l'autre pour monter bras tendus.",
+    "Redescends un avant-bras après l'autre."
+   ],
+   "mistakes": [
+    "Balancer les hanches.",
+    "Toujours commencer par le même bras."
+   ]
+  },
+  {
+   "id": "archer_push_up",
+   "motion": "push_up",
+   "type": "reps",
+   "volumeRule": "strength",
+   "stats": {
+    "strength": 1
+   },
+   "primaryMuscles": [
+    "pectoralis_mid_lower",
+    "triceps_brachii",
+    "deltoid_anterior"
+   ],
+   "secondaryMuscles": [
+    "serratus_anterior",
+    "transversus_abdominis"
+   ],
+   "weakMuscles": [],
+   "equipmentAnyOf": [],
+   "difficulty": 3,
+   "reviewStatus": "validated",
+   "name": "Pompes archer",
+   "description": "Pompes très écartées, le poids passe sur un bras puis sur l'autre.",
+   "instructions": [
+    "Mains très écartées, doigts vers l'extérieur.",
+    "Descends vers une main, l'autre bras reste tendu.",
+    "Remonte puis change de côté."
+   ],
+   "mistakes": [
+    "Plier les deux bras.",
+    "Laisser tomber les hanches."
+   ]
+  },
+  {
+   "id": "front_raise",
+   "motion": "front_raise",
+   "type": "reps",
+   "volumeRule": "strength",
+   "stats": {
+    "strength": 1
+   },
+   "primaryMuscles": [
+    "deltoid_anterior"
+   ],
+   "secondaryMuscles": [
+    "pectoralis_upper",
+    "trapezius_upper"
+   ],
+   "weakMuscles": [],
+   "equipmentAnyOf": [
+    "dumbbells",
+    "resistanceBands"
+   ],
+   "difficulty": 1,
+   "reviewStatus": "validated",
+   "name": "Élévations frontales",
+   "description": "Bras tendus montés devant soi jusqu'à hauteur d'épaules.",
+   "instructions": [
+    "Debout, charges devant les cuisses.",
+    "Monte les bras devant toi jusqu'aux épaules.",
+    "Redescends lentement."
+   ],
+   "mistakes": [
+    "Prendre de l'élan.",
+    "Monter plus haut que les épaules."
+   ]
+  },
+  {
+   "id": "deadlift",
+   "motion": "deadlift",
+   "type": "reps",
+   "volumeRule": "strength",
+   "stats": {
+    "strength": 1
+   },
+   "primaryMuscles": [
+    "gluteus_maximus",
+    "hamstrings",
+    "erector_spinae"
+   ],
+   "secondaryMuscles": [
+    "quadriceps",
+    "trapezius_upper",
+    "forearm_flexors"
+   ],
+   "weakMuscles": [],
+   "equipmentAnyOf": [
+    "dumbbells",
+    "barbell",
+    "kettlebell"
+   ],
+   "difficulty": 3,
+   "reviewStatus": "validated",
+   "name": "Soulevé de terre",
+   "description": "Charge ramassée au sol, dos plat, en poussant sur les jambes.",
+   "instructions": [
+    "Pieds sous les hanches, charge près des tibias.",
+    "Dos plat, pousse dans le sol pour te redresser.",
+    "Redescends en reculant les hanches."
+   ],
+   "mistakes": [
+    "Arrondir le dos.",
+    "Éloigner la charge des jambes."
+   ]
+  },
+  {
+   "id": "one_arm_row",
+   "motion": "row",
+   "type": "reps",
+   "volumeRule": "strength",
+   "stats": {
+    "strength": 1
+   },
+   "primaryMuscles": [
+    "latissimus_dorsi",
+    "rhomboids"
+   ],
+   "secondaryMuscles": [
+    "biceps_brachii",
+    "deltoid_posterior",
+    "trapezius_mid_lower"
+   ],
+   "weakMuscles": [],
+   "equipmentAnyOf": [
+    "dumbbells",
+    "kettlebell"
+   ],
+   "difficulty": 2,
+   "reviewStatus": "validated",
+   "name": "Rowing un bras",
+   "description": "Tirage d'une charge vers la hanche, une main en appui.",
+   "instructions": [
+    "Une main et un genou sur un appui, dos plat.",
+    "Tire la charge vers la hanche, coude près du corps.",
+    "Redescends bras tendu, puis change de côté."
+   ],
+   "mistakes": [
+    "Tourner le buste.",
+    "Tirer avec l'épaule haussée."
+   ]
+  },
+  {
+   "id": "floor_press",
+   "motion": "floor_press",
+   "type": "reps",
+   "volumeRule": "strength",
+   "stats": {
+    "strength": 1
+   },
+   "primaryMuscles": [
+    "pectoralis_mid_lower",
+    "triceps_brachii"
+   ],
+   "secondaryMuscles": [
+    "deltoid_anterior"
+   ],
+   "weakMuscles": [],
+   "equipmentAnyOf": [
+    "dumbbells",
+    "kettlebell"
+   ],
+   "difficulty": 1,
+   "reviewStatus": "validated",
+   "name": "Développé au sol",
+   "description": "Développé couché sur le sol, les coudes s'arrêtent au sol.",
+   "instructions": [
+    "Allongé, genoux pliés, charges au-dessus de la poitrine.",
+    "Descends jusqu'à poser les coudes au sol.",
+    "Pousse pour tendre les bras."
+   ],
+   "mistakes": [
+    "Faire rebondir les coudes.",
+    "Écarter les coudes à 90°."
+   ]
+  },
+  {
+   "id": "good_morning",
+   "motion": "good_morning",
+   "type": "reps",
+   "volumeRule": "strength",
+   "stats": {
+    "strength": 1
+   },
+   "primaryMuscles": [
+    "hamstrings",
+    "erector_spinae"
+   ],
+   "secondaryMuscles": [
+    "gluteus_maximus"
+   ],
+   "weakMuscles": [],
+   "equipmentAnyOf": [],
+   "difficulty": 1,
+   "reviewStatus": "validated",
+   "name": "Good morning",
+   "description": "Bascule du buste en avant, dos plat, mains derrière la tête.",
+   "instructions": [
+    "Debout, mains derrière la tête, genoux souples.",
+    "Recule les hanches et penche le buste, dos plat.",
+    "Remonte en serrant les fessiers."
+   ],
+   "mistakes": [
+    "Arrondir le dos.",
+    "Plier franchement les genoux."
+   ]
+  },
+  {
+   "id": "reverse_crunch",
+   "motion": "reverse_crunch",
+   "type": "reps",
+   "volumeRule": "strength",
+   "stats": {
+    "strength": 1
+   },
+   "primaryMuscles": [
+    "rectus_abdominis"
+   ],
+   "secondaryMuscles": [
+    "obliques",
+    "hip_flexors"
+   ],
+   "weakMuscles": [],
+   "equipmentAnyOf": [
+    "yogaMat"
+   ],
+   "difficulty": 1,
+   "reviewStatus": "validated",
+   "name": "Crunch inversé",
+   "description": "Allongé, les genoux montent vers la poitrine en décollant le bassin.",
+   "instructions": [
+    "Allongé, bras au sol, genoux pliés en l'air.",
+    "Enroule le bassin pour amener les genoux vers la poitrine.",
+    "Redescends lentement."
+   ],
+   "mistakes": [
+    "Prendre de l'élan avec les jambes.",
+    "Décoller la tête et les épaules."
+   ]
+  },
+  {
+   "id": "side_lying_leg_raise",
+   "motion": "side_lying_leg_raise",
+   "type": "reps",
+   "volumeRule": "strength",
+   "stats": {
+    "strength": 1
+   },
+   "primaryMuscles": [
+    "gluteus_medius",
+    "abductors"
+   ],
+   "secondaryMuscles": [
+    "gluteus_maximus"
+   ],
+   "weakMuscles": [],
+   "equipmentAnyOf": [
+    "yogaMat"
+   ],
+   "difficulty": 1,
+   "reviewStatus": "validated",
+   "name": "Élévations de jambe latérales",
+   "description": "Allongé sur le côté, la jambe du dessus monte vers le plafond.",
+   "instructions": [
+    "Allongé sur le côté, jambes tendues l'une sur l'autre.",
+    "Monte la jambe du dessus, pied parallèle au sol.",
+    "Redescends sans poser, puis change de côté."
+   ],
+   "mistakes": [
+    "Tourner le pied vers le plafond.",
+    "Basculer le bassin en arrière."
+   ]
+  },
+  {
+   "id": "tibialis_raise",
+   "motion": "tibialis_raise",
+   "type": "reps",
+   "volumeRule": "strength",
+   "stats": {
+    "strength": 0.5,
+    "agility": 0.5
+   },
+   "primaryMuscles": [
+    "tibialis_anterior"
+   ],
+   "secondaryMuscles": [],
+   "weakMuscles": [],
+   "equipmentAnyOf": [],
+   "difficulty": 1,
+   "reviewStatus": "validated",
+   "name": "Relevés de pointes de pieds",
+   "description": "Dos au mur, les pointes de pieds se relèvent vers les tibias.",
+   "instructions": [
+    "Dos contre un mur, talons à une trentaine de centimètres.",
+    "Relève les pointes de pieds le plus haut possible.",
+    "Redescends lentement."
+   ],
+   "mistakes": [
+    "Plier les genoux.",
+    "Aller trop vite."
+   ]
+  },
+  {
+   "id": "bear_crawl",
+   "motion": "bear_crawl",
+   "type": "duration",
+   "volumeRule": "cardio",
+   "stats": {
+    "endurance": 0.5,
+    "agility": 0.5
+   },
+   "primaryMuscles": [
+    "deltoid_anterior",
+    "transversus_abdominis",
+    "quadriceps"
+   ],
+   "secondaryMuscles": [
+    "triceps_brachii",
+    "serratus_anterior",
+    "hip_flexors"
+   ],
+   "weakMuscles": [],
+   "equipmentAnyOf": [],
+   "difficulty": 2,
+   "reviewStatus": "validated",
+   "name": "Marche de l'ours",
+   "description": "À quatre pattes, genoux décollés, on avance main et pied opposés.",
+   "instructions": [
+    "À quatre pattes, genoux à deux doigts du sol.",
+    "Avance une main et le pied opposé en même temps.",
+    "Garde le dos plat et le bassin bas."
+   ],
+   "mistakes": [
+    "Monter les fesses.",
+    "Poser les genoux."
+   ]
+  },
+  {
+   "id": "star_jump",
+   "motion": "star_jump",
+   "type": "reps",
+   "volumeRule": "cardio",
+   "stats": {
+    "endurance": 0.5,
+    "agility": 0.5
+   },
+   "primaryMuscles": [
+    "quadriceps",
+    "gluteus_maximus"
+   ],
+   "secondaryMuscles": [
+    "gastrocnemius",
+    "soleus",
+    "deltoid_lateral"
+   ],
+   "weakMuscles": [],
+   "equipmentAnyOf": [],
+   "difficulty": 2,
+   "reviewStatus": "validated",
+   "name": "Sauts en étoile",
+   "description": "Saut vertical en ouvrant bras et jambes en étoile.",
+   "instructions": [
+    "Pars accroupi, bras près du corps.",
+    "Saute en ouvrant bras et jambes en étoile.",
+    "Referme-toi avant de te recevoir en souplesse."
+   ],
+   "mistakes": [
+    "Atterrir jambes tendues.",
+    "Enchaîner sans contrôle."
+   ]
+  },
+  {
+   "id": "figure_four_stretch",
+   "motion": "figure_four_stretch",
+   "type": "duration",
+   "volumeRule": "mobility",
+   "stats": {
+    "agility": 1
+   },
+   "primaryMuscles": [
+    "gluteus_maximus"
+   ],
+   "secondaryMuscles": [
+    "gluteus_medius"
+   ],
+   "weakMuscles": [],
+   "equipmentAnyOf": [
+    "yogaMat"
+   ],
+   "difficulty": 1,
+   "reviewStatus": "validated",
+   "name": "Étirement en figure 4",
+   "description": "Allongé, une cheville sur le genou opposé, la cuisse ramenée vers soi.",
+   "instructions": [
+    "Allongé, pose une cheville sur le genou opposé.",
+    "Attrape l'arrière de la cuisse et ramène-la vers toi.",
+    "Respire calmement, puis change de côté."
+   ],
+   "mistakes": [
+    "Forcer sur le genou.",
+    "Décoller la tête du sol."
+   ]
   }
  ]
 }

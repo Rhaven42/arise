@@ -80,7 +80,8 @@ class _ExerciseDetail extends ConsumerWidget {
           if (exercise.motion != null) ...[
             StoneFrame(
               padding: const EdgeInsets.all(AriseSpacing.sm),
-              // Format des photos (3:2), sur toute la largeur.
+              // Format 3:2 sur toute la largeur (un cadre plus haut fait tomber
+              // l'émulateur Android de la CI).
               child: AspectRatio(
                 aspectRatio: 3 / 2,
                 child: player.build(

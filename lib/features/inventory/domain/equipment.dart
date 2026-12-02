@@ -25,15 +25,6 @@ const List<EquipmentSlot> usedSlots = [
   EquipmentSlot.weapon,
 ];
 
-/// Pièces séparées, dans l'ordre où elles sont dessinées (le haut couvre la
-/// taille du pantalon, les gants les manches).
-const List<EquipmentSlot> pieceSlots = [
-  EquipmentSlot.legs,
-  EquipmentSlot.feet,
-  EquipmentSlot.top,
-  EquipmentSlot.hands,
-];
-
 /// Rareté d'un objet (du plus courant au plus rare).
 enum Rarity { common, rare, epic, legendary, mythic }
 

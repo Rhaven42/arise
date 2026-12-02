@@ -137,19 +137,6 @@ Format : **principaux** (P) puis **secondaires** (S). « Faiblement » est conse
 | Haussements d'épaules (`shrug`) | trapezius_upper | forearm_flexors |
 | Extension des triceps au-dessus de la tête (`triceps_extension`) | triceps_brachii | — |
 | Écartés à l'élastique (`band_pull_apart`) | deltoid_posterior, rhomboids, trapezius_mid_lower | rotator_cuff |
-
-80 exercices validés : les 27 exercices de référence (hip thrust et pont fessier comptés séparément), le lot 1 (10 exercices, validé par la propriétaire du projet le 05/11/2026) et les lots 2 à 6 (43 exercices, validés le 11/11/2026).
-
-## 2 bis. Propositions à relire
-
-Les lots 2 à 6 (43 exercices) ont été validés par la propriétaire du projet le 11/11/2026 et intégrés au §2. Règle de volume (§3) des exercices de mobilité (lots 2 et 3) : `mobility`, indicateur de souplesse séparé, jamais le volume de renforcement ; `cardio` pour montées de genoux, talons-fesses, sauts du patineur et shadow boxing ; `strength` pour les autres.
-
-### Lot 7 — `pending_review` (proposé le 13/11/2026)
-
-Ces exercices ne sont **pas publiés** tant qu'ils ne sont pas validés : `tool/catalog.py` ne les ajoute au catalogue qu'une fois leur ligne déplacée au §2. Règle de volume : `cardio` pour les fentes sautées, les sauts en étoile et la marche de l'ours ; `mobility` pour l'étirement en figure 4 ; `strength` pour les autres.
-
-| Exercice (`id`) | Principaux | Secondaires |
-|---|---|---|
 | Fentes sautées (`jump_lunge`) | quadriceps, gluteus_maximus | hamstrings, gastrocnemius, soleus, adductors |
 | Fentes marchées (`walking_lunge`) | quadriceps, gluteus_maximus | hamstrings, adductors, gluteus_medius |
 | Planche commando (`plank_up_down`) | triceps_brachii, rectus_abdominis, transversus_abdominis | deltoid_anterior, pectoralis_mid_lower, obliques |
@@ -165,6 +152,14 @@ Ces exercices ne sont **pas publiés** tant qu'ils ne sont pas validés : `tool/
 | Marche de l'ours (`bear_crawl`) | deltoid_anterior, transversus_abdominis, quadriceps | triceps_brachii, serratus_anterior, hip_flexors |
 | Sauts en étoile (`star_jump`) | quadriceps, gluteus_maximus | gastrocnemius, soleus, deltoid_lateral |
 | Étirement en figure 4 (`figure_four_stretch`) | gluteus_maximus | gluteus_medius |
+
+95 exercices validés : les 27 exercices de référence (hip thrust et pont fessier comptés séparément), le lot 1 (10 exercices, validé par la propriétaire du projet le 05/11/2026), les lots 2 à 6 (43 exercices, validés le 11/11/2026) et le lot 7 (15 exercices, ajoutés sur demande le 02/12/2026). Règle de volume du lot 7 : `cardio` pour les fentes sautées, les sauts en étoile et la marche de l'ours ; `mobility` pour l'étirement en figure 4 ; `strength` pour les autres.
+
+## 2 bis. Propositions à relire
+
+Les lots 2 à 6 (43 exercices) ont été validés par la propriétaire du projet le 11/11/2026 et intégrés au §2. Règle de volume (§3) des exercices de mobilité (lots 2 et 3) : `mobility`, indicateur de souplesse séparé, jamais le volume de renforcement ; `cardio` pour montées de genoux, talons-fesses, sauts du patineur et shadow boxing ; `strength` pour les autres.
+
+Aucun lot en attente.
 
 ## 3. Règles de conversion du volume
 

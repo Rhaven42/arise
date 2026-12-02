@@ -205,4 +205,14 @@ void main() {
     );
     await tester.unmountApp();
   });
+
+  testWidgets("l'inventaire vide mène à la boutique", (tester) async {
+    final container = createTestContainer();
+    await tester.openWithProfile(container, AppRoutes.inventory);
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(find.text('Aller à la boutique'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ShopPage), findsOneWidget);
+    await tester.unmountApp();
+  });
 }

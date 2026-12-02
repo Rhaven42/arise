@@ -74,28 +74,6 @@ class HeadFrame {
   }
 }
 
-/// Boîte d'un pied ou d'une main (bords gauche, haut, droit, bas exclus).
-class Box {
-  const Box(this.left, this.top, this.right, this.bottom);
-
-  factory Box.fromJson(List<dynamic> v) => Box(
-    (v[0] as num).toDouble(),
-    (v[1] as num).toDouble(),
-    (v[2] as num).toDouble(),
-    (v[3] as num).toDouble(),
-  );
-
-  final double left;
-  final double top;
-  final double right;
-  final double bottom;
-
-  double get width => right - left;
-  double get height => bottom - top;
-  double get centreX => (left + right) / 2;
-  double get centreY => (top + bottom) / 2;
-}
-
 /// Repères d'un corps ou d'un gabarit de tenue.
 class BodyFrame {
   const BodyFrame({
@@ -105,15 +83,9 @@ class BodyFrame {
     required this.centreX,
     required this.torso,
     double? chin,
-    this.feetBoxes = const [],
-    this.handBoxes = const [],
   }) : chin = chin ?? neck;
 
   factory BodyFrame.fromJson(Map<String, dynamic> json) {
-    List<Box> boxes(String key) => [
-      for (final v in json[key] as List<dynamic>? ?? const [])
-        Box.fromJson(v as List<dynamic>),
-    ];
     return BodyFrame(
       neck: (json['neck'] as num).toDouble(),
       chin: (json['chin'] as num?)?.toDouble(),
@@ -121,15 +93,8 @@ class BodyFrame {
       feet: (json['feet'] as num).toDouble(),
       centreX: (json['cx'] as num).toDouble(),
       torso: (json['torso'] as num).toDouble(),
-      feetBoxes: boxes('feetBoxes'),
-      handBoxes: boxes('handBoxes'),
     );
   }
-
-  /// Pieds (sabots compris) et mains, côté gauche puis droit de l'image :
-  /// bottes et gants s'y ajustent.
-  final List<Box> feetBoxes;
-  final List<Box> handBoxes;
 
   final double neck;
 
@@ -234,40 +199,6 @@ class WeaponMeta {
   final double grip;
 }
 
-/// Gant peint sur la main du personnage : manchette (fraction de la hauteur
-/// du cou aux pieds), doigts couverts ou non, rampes de couleurs du gant (du
-/// plus sombre au plus clair) pour la main et la manchette.
-class GloveStyle {
-  const GloveStyle({
-    required this.cuff,
-    required this.fingers,
-    required this.ramp,
-    required this.cuffRamp,
-  });
-
-  factory GloveStyle.fromJson(Map<String, dynamic> json) {
-    List<(int, int, int)> ramp(String key) => [
-      for (final c in json[key] as List<dynamic>? ?? const [])
-        (
-          ((c as List<dynamic>)[0] as num).toInt(),
-          (c[1] as num).toInt(),
-          (c[2] as num).toInt(),
-        ),
-    ];
-    return GloveStyle(
-      cuff: (json['cuff'] as num).toDouble(),
-      fingers: json['fingers'] as bool,
-      ramp: ramp('ramp'),
-      cuffRamp: ramp('cuffRamp'),
-    );
-  }
-
-  final double cuff;
-  final bool fingers;
-  final List<(int, int, int)> ramp;
-  final List<(int, int, int)> cuffRamp;
-}
-
 /// Repères de tous les sprites (`assets/sprites/sprites.json`, produit par
 /// `tool/sprites/build.py`).
 class SpriteMeta {
@@ -282,8 +213,6 @@ class SpriteMeta {
     required this.weapons,
     this.faceAlpha = 249,
     this.raceBeards = const {},
-    this.pieceSlots = const {},
-    this.gloves = const {},
   });
 
   factory SpriteMeta.fromJson(Map<String, dynamic> json) {
@@ -318,16 +247,6 @@ class SpriteMeta {
         for (final r in json['raceBeards'] as List<dynamic>? ?? const [])
           r as String,
       },
-      pieceSlots: {
-        for (final e
-            in (json['pieces'] as Map<String, dynamic>? ?? const {}).entries)
-          e.key: e.value as String,
-      },
-      gloves: {
-        for (final e
-            in (json['gloves'] as Map<String, dynamic>? ?? const {}).entries)
-          e.key: GloveStyle.fromJson(e.value as Map<String, dynamic>),
-      },
     );
   }
 
@@ -351,12 +270,6 @@ class SpriteMeta {
   /// Races dont les barbes sont dessinées sur leur propre visage
   /// (`beards/<race>/bNN.png`, corps masculin) : posées telles quelles.
   final Set<String> raceBeards;
-
-  /// Emplacement de chaque pièce séparée (`top`, `legs`, `feet`, `hands`).
-  final Map<String, String> pieceSlots;
-
-  /// Gants peints sur la main du personnage (au lieu d'un calque posé).
-  final Map<String, GloveStyle> gloves;
 
   /// Barbe dessinée sur ce corps même, plutôt qu'adaptée depuis l'humain ?
   bool ownBeard(String bodyId) {
@@ -385,14 +298,10 @@ class SpriteLayers {
     this.hair,
     this.beard,
     this.weapon,
-    this.pieces = const [],
   });
 
   final RgbaImage body;
   final RgbaImage? outfit;
-
-  /// Pièces séparées, dans l'ordre de [CharacterAppearance.pieces].
-  final List<RgbaImage> pieces;
   final RgbaImage? hair;
   final RgbaImage? beard;
   final RgbaImage? weapon;
@@ -449,43 +358,6 @@ const double handRadiusY = 0.036;
 /// Hauteur du pommeau d'une arme au repos au-dessus du centre du poing, en
 /// fraction de la hauteur du corps.
 const double pommelAbove = 0.035;
-
-/// Gants peints : part de la main couverte par une mitaine, demi-largeur de
-/// la fenêtre autour de la paume et marge des bouts des doigts (fractions
-/// de la hauteur du cou aux pieds), luminance du contour sombre, anneaux de
-/// bord repris et écart de chromaticité toléré avec la peau.
-const double gloveFingerless = 0.55;
-const double gloveHalf = 0.06;
-const double gloveTips = 0.02;
-const double gloveOutline = 0.22;
-const int gloveEdge = 2;
-const double gloveChroma = 0.06;
-
-/// Sous cette luminance relative (creux entre les doigts), la main garde la
-/// rampe sombre plutôt que l'image du gant.
-const double gloveCrease = 0.12;
-
-/// Bornes de l'échelle d'une botte ou d'un gant ajusté au corps.
-const double extremityMinScale = 0.8;
-const double extremityMaxScale = 1.8;
-
-/// Échelle d'une botte (couvre la boîte du pied : le plus grand des deux
-/// rapports) ou d'un gant (longueur de la main, plus stable que sa largeur
-/// qui dépend de la pose), bornée ; `null` si une boîte est vide. Même
-/// calcul que `tool/sprites/preview.py`.
-double? extremityScale(Box from, Box to, {required bool feet}) {
-  if (math.min(
-        math.min(from.width, from.height),
-        math.min(to.width, to.height),
-      ) <=
-      0) {
-    return null;
-  }
-  final k = feet
-      ? math.max(to.width / from.width, to.height / from.height)
-      : to.height / from.height;
-  return k.clamp(extremityMinScale, extremityMaxScale);
-}
 
 /// Part centrale du visage (en demi-largeur de tête) où aucune mèche n'est
 /// dessinée.
@@ -556,23 +428,10 @@ class SpriteComposer {
   final SpriteMeta meta;
 
   /// Fichiers (sous `assets/sprites/`) nécessaires à une apparence.
-  ({
-    String body,
-    String? outfit,
-    String? hair,
-    String? beard,
-    String? weapon,
-    List<String> pieces,
-  })
+  ({String body, String? outfit, String? hair, String? beard, String? weapon})
   paths(CharacterAppearance a) {
     final body = meta.bodies[a.bodyId];
     return (
-      pieces: body == null
-          ? const <String>[]
-          : [
-              for (final p in a.pieces)
-                'pieces/${p.spriteId}_${body.gabarit}.png',
-            ],
       body: 'bodies/${a.bodyId}.png',
       outfit: a.outfitId == null || body == null
           ? null
@@ -593,7 +452,7 @@ class SpriteComposer {
   RgbaImage compose(CharacterAppearance a, SpriteLayers layers) {
     final body = meta.bodies[a.bodyId]!;
     final out = RgbaImage(meta.width, meta.height);
-    // Peau visible de la toile (1) : les gants y sont peints.
+    // Peau visible de la toile (1) : raccord du cou et des épaules.
     final marks = Uint8List(meta.width * meta.height);
     final src = layers.body;
     final neck = body.frame.chin.round();
@@ -673,121 +532,11 @@ class SpriteComposer {
       handX = f.centreX + (template.handX - t.centreX) * sx;
       handY = originY + template.handY * sy;
     }
-    // Pièces séparées : même cadrage que les tenues (gabarit du corps) ; leur
-    // peau nue prend la teinte du personnage.
-    if (layers.pieces.isNotEmpty) {
-      final template = meta.templates[body.gabarit]!;
-      final t = template.frame;
-      final f = body.frame;
-      final sy = (f.feet - f.neck) / (t.feet - t.neck);
-      final sx = f.torso / t.torso;
-      for (var k = 0; k < layers.pieces.length && k < a.pieces.length; k++) {
-        // Gant peint plus bas sur la main elle-même.
-        if (meta.gloves.containsKey(a.pieces[k].spriteId)) continue;
-        final layer = layers.pieces[k];
-        final tint = a.pieces[k].tint;
-        final ref = tint == null ? 0.0 : _medianLuminance(layer);
-        (int, int, int) colour(int r, int g, int b, int alpha) {
-          if (alpha == meta.skinAlpha) {
-            return tintPixel(r, g, b, template.skinRef, a.skinColor);
-          }
-          if (tint == null) return (r, g, b);
-          final (tr, tg, tb) = tintPixel(r, g, b, ref, tint);
-          int mix(int o, int d) =>
-              (o + (d - o) * dyeStrength).round().clamp(0, 255);
-          return (mix(r, tr), mix(g, tg), mix(b, tb));
-        }
-
-        final slot = meta.pieceSlots[a.pieces[k].spriteId];
-        final cut = (t.centreX + 0.5).floor();
-        // Bottes et gants sans tenue : ajustés au pied et à la main de ce
-        // corps (sabots, grandes mains), chaque côté à l'échelle de sa boîte.
-        final feet = slot == 'feet';
-        final from = feet ? t.feetBoxes : t.handBoxes;
-        final to = feet ? f.feetBoxes : f.handBoxes;
-        final fitted =
-            outfit == null &&
-            (feet || slot == 'hands') &&
-            from.length == 2 &&
-            to.length == 2;
-        if (fitted) {
-          for (var side = 0; side < 2; side++) {
-            final k = extremityScale(from[side], to[side], feet: feet);
-            if (k == null) continue;
-            final src = from[side];
-            final dst = to[side];
-            _place(
-              out,
-              _half(layer, cut, left: side == 0),
-              scaleX: k,
-              scaleY: k,
-              originX: dst.centreX - src.centreX * k,
-              originY: feet
-                  ? dst.bottom - src.bottom * k
-                  : dst.centreY - src.centreY * k,
-              colour: colour,
-              marks: marks,
-              skinAlpha: meta.skinAlpha,
-            );
-          }
-          continue;
-        }
-        if (slot != 'hands') {
-          _place(
-            out,
-            layer,
-            scaleX: sx,
-            scaleY: sy,
-            originX: f.centreX - t.centreX * sx,
-            originY: f.feet - t.feet * sy,
-            colour: colour,
-            marks: marks,
-            skinAlpha: meta.skinAlpha,
-          );
-          continue;
-        }
-        // Gants sur une tenue : chaque gant calé sur la main de la tenue.
-        final templateHands = [template.handX, 2 * t.centreX - template.handX]
-          ..sort();
-        final bodyHands = [handX, 2 * f.centreX - handX]..sort();
-        for (final left in [true, false]) {
-          final templateHand = templateHands[left ? 0 : 1];
-          final bodyHand = bodyHands[left ? 0 : 1];
-          _place(
-            out,
-            _half(layer, cut, left: left),
-            scaleX: sx,
-            scaleY: sy,
-            originX: bodyHand - templateHand * sx,
-            originY: handY - template.handY * sy,
-            colour: colour,
-            marks: marks,
-            skinAlpha: meta.skinAlpha,
-          );
-        }
-      }
-    }
-    // Gants : peints sur la main visible du personnage (sa forme exacte),
-    // aux couleurs du gant.
-    for (var k = 0; k < a.pieces.length; k++) {
-      final style = meta.gloves[a.pieces[k].spriteId];
-      if (style == null) continue;
-      _paintGlove(
-        out,
-        marks,
-        body,
-        meta.templates[body.gabarit]!,
-        style,
-        outfit: outfit != null,
-        skinColor: a.skinColor,
-        layer: k < layers.pieces.length ? layers.pieces[k] : null,
-      );
-    }
-    // Visage intact : le col d'une tenue ou d'un haut ne recouvre jamais la
+    // Visage intact : le col d'une tenue ne recouvre jamais la
     // peau du visage au-dessus du menton, ni le contour du bas du visage
     // (sur la largeur de la mâchoire : le menton du gnome repose sur ses
     // épaules).
-    if (outfit != null || layers.pieces.isNotEmpty) {
+    if (outfit != null) {
       final cx = body.head.skull.centre;
       final jaw = _jawHalf(body, neck);
       for (var y = 0; y <= neck && y < src.height; y++) {
@@ -1186,217 +935,6 @@ class SpriteComposer {
         }
       }
     }
-  }
-
-  /// Gant peint sur la main visible (peau de la toile, [marks]) : la forme
-  /// est celle de la main du personnage, les couleurs celles du gant (rampe
-  /// choisie par la luminance de la peau, manchette au-dessus du poignet).
-  /// Même calcul que `paint_glove` de `tool/sprites/preview.py`.
-  static void _paintGlove(
-    RgbaImage out,
-    Uint8List marks,
-    BodyMeta body,
-    OutfitTemplate template,
-    GloveStyle style, {
-    required bool outfit,
-    required int skinColor,
-    RgbaImage? layer,
-  }) {
-    if (style.ramp.isEmpty) return;
-    final f = body.frame;
-    final t = template.frame;
-    final span = f.feet - f.neck;
-    final sy = span / (t.feet - t.neck);
-    final sx = f.torso / t.torso;
-    final ox = f.centreX - t.centreX * sx;
-    final oy = f.feet - t.feet * sy;
-    final boxes = outfit
-        ? [
-            for (final b in t.handBoxes)
-              Box(
-                ox + b.left * sx,
-                oy + b.top * sy,
-                ox + b.right * sx,
-                oy + b.bottom * sy,
-              ),
-          ]
-        : f.handBoxes;
-    final palm = outfit
-        ? f.centreX + (template.handX - t.centreX) * sx
-        : body.handX;
-    final palms = [palm, 2 * f.centreX - palm]..sort();
-    final w = out.width;
-    final h = out.height;
-    final px = out.pixels;
-    double lumAt(int i) => luminanceOf(px[i * 4], px[i * 4 + 1], px[i * 4 + 2]);
-    final sr = (skinColor >> 16) & 0xFF;
-    final sg = (skinColor >> 8) & 0xFF;
-    final sb = skinColor & 0xFF;
-    final sTot = math.max(1, sr + sg + sb);
-    for (var side = 0; side < boxes.length && side < 2; side++) {
-      final box = boxes[side];
-      if (box.width <= 0 || box.height <= 0) continue;
-      final centre = palms[side];
-      final top = box.top - style.cuff * span;
-      final bottom = style.fingers
-          ? box.bottom + gloveTips * span
-          : box.top + gloveFingerless * box.height;
-      final halfW = gloveHalf * span;
-      final y0 = math.max(0, top.floor());
-      final y1 = math.min(h, bottom.ceil());
-      bool inWindow(int x, int y) =>
-          y >= y0 && y < y1 && (x + 0.5 - centre).abs() <= halfW;
-      bool candidate(int x, int y) =>
-          inWindow(x, y) &&
-          marks[y * w + x] == 1 &&
-          px[(y * w + x) * 4 + 3] > 0;
-      // Peau reliée à la main (8 voisins) depuis la main elle-même.
-      final region = Uint8List(w * h);
-      final stack = <int>[];
-      for (var y = y0; y < y1; y++) {
-        if (y < box.top || y >= box.bottom) continue;
-        for (var x = 0; x < w; x++) {
-          if (candidate(x, y)) {
-            region[y * w + x] = 1;
-            stack.add(y * w + x);
-          }
-        }
-      }
-      while (stack.isNotEmpty) {
-        final i = stack.removeLast();
-        final x = i % w;
-        final y = i ~/ w;
-        for (var dy = -1; dy <= 1; dy++) {
-          for (var dx = -1; dx <= 1; dx++) {
-            final nx = x + dx;
-            final ny = y + dy;
-            if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
-            final j = ny * w + nx;
-            if (region[j] == 1 || !candidate(nx, ny)) continue;
-            region[j] = 1;
-            stack.add(j);
-          }
-        }
-      }
-      // Bords de la main (bouts des doigts, reflets) proches de la couleur
-      // de la peau, hors contour sombre.
-      bool edgeOk(int x, int y) {
-        if (!inWindow(x, y)) return false;
-        final i = y * w + x;
-        if (px[i * 4 + 3] == 0 || lumAt(i) / 255 <= gloveOutline) return false;
-        final r = px[i * 4];
-        final g = px[i * 4 + 1];
-        final b = px[i * 4 + 2];
-        final tot = math.max(1, r + g + b);
-        final chroma =
-            (r / tot - sr / sTot).abs() + (g / tot - sg / sTot).abs();
-        return chroma < gloveChroma;
-      }
-
-      for (var pass = 0; pass < gloveEdge; pass++) {
-        final add = <int>[];
-        for (var i = 0; i < w * h; i++) {
-          if (region[i] == 1) continue;
-          final x = i % w;
-          final y = i ~/ w;
-          final touches =
-              (y > 0 && region[i - w] == 1) ||
-              (y < h - 1 && region[i + w] == 1) ||
-              (x > 0 && region[i - 1] == 1) ||
-              (x < w - 1 && region[i + 1] == 1);
-          if (touches && edgeOk(x, y)) add.add(i);
-        }
-        for (final i in add) {
-          region[i] = 1;
-        }
-      }
-      // Luminance de la main avant peinture (modelé et creux des doigts).
-      final before = Float64List(w * h);
-      for (var i = 0; i < w * h; i++) {
-        if (region[i] == 1) before[i] = lumAt(i);
-      }
-      final lums = <double>[
-        for (var i = 0; i < w * h; i++)
-          if (region[i] == 1) before[i],
-      ];
-      if (lums.isEmpty) continue;
-      final lo = _percentile(lums, 0.05);
-      final hi = _percentile(lums, 0.95);
-      final n = style.ramp.length;
-      final cuffRamp = style.cuffRamp.isEmpty ? style.ramp : style.cuffRamp;
-      final edgeRows = {top.floor(), if (!style.fingers) bottom.ceil() - 1};
-      for (var i = 0; i < w * h; i++) {
-        if (region[i] == 0) continue;
-        final y = i ~/ w;
-        final k = ((before[i] - lo) / math.max(hi - lo, 1e-6)).clamp(0.0, 1.0);
-        final idx = math.min((k * n).floor(), n - 1);
-        final (r, g, b) = edgeRows.contains(y)
-            ? style.ramp[0]
-            : y < box.top
-            ? cuffRamp[math.min(idx, cuffRamp.length - 1)]
-            : style.ramp[idx];
-        px
-          ..[i * 4] = r
-          ..[i * 4 + 1] = g
-          ..[i * 4 + 2] = b;
-      }
-      // Reliefs du gant généré (plaques, coutures, fourrure) : son image,
-      // ramenée de la main du gabarit sur celle du personnage, colore
-      // l'intérieur de la main ; les creux entre les doigts restent sombres.
-      if (layer == null || side >= t.handBoxes.length) continue;
-      final src = t.handBoxes[side];
-      final k = extremityScale(src, box, feet: false);
-      if (k == null) continue;
-      for (var i = 0; i < w * h; i++) {
-        if (region[i] == 0) continue;
-        final shade = ((before[i] - lo) / math.max(hi - lo, 1e-6)).clamp(
-          0.0,
-          1.0,
-        );
-        if (shade < gloveCrease) continue;
-        final x = i % w;
-        final y = i ~/ w;
-        // Le liseré du bord, peint après dans l'aperçu, reste.
-        if (edgeRows.contains(y)) continue;
-        final lx = (src.centreX + (x + 0.5 - box.centreX) / k).floor();
-        final ly = (src.centreY + (y + 0.5 - box.centreY) / k).floor();
-        if (lx < 0 || ly < 0 || lx >= layer.width || ly >= layer.height) {
-          continue;
-        }
-        final j = (ly * layer.width + lx) * 4;
-        if (layer.pixels[j + 3] != 255) continue;
-        px
-          ..[i * 4] = layer.pixels[j]
-          ..[i * 4 + 1] = layer.pixels[j + 1]
-          ..[i * 4 + 2] = layer.pixels[j + 2];
-      }
-    }
-  }
-
-  /// Centile [q] (interpolation linéaire, comme numpy).
-  static double _percentile(List<double> values, double q) {
-    final v = [...values]..sort();
-    final pos = (v.length - 1) * q;
-    final lo = pos.floor();
-    final hi = math.min(lo + 1, v.length - 1);
-    return v[lo] + (v[hi] - v[lo]) * (pos - lo);
-  }
-
-  /// Moitié gauche (colonnes avant [cut]) ou droite de [layer].
-  static RgbaImage _half(RgbaImage layer, int cut, {required bool left}) {
-    final out = RgbaImage(layer.width, layer.height);
-    final from = left ? 0 : math.max(0, cut);
-    final to = left ? math.min(layer.width, cut) : layer.width;
-    for (var y = 0; y < layer.height; y++) {
-      final row = y * layer.width * 4;
-      out.pixels.setRange(
-        row + from * 4,
-        row + to * 4,
-        layer.pixels,
-        row + from * 4,
-      );
-    }
-    return out;
   }
 
   /// [layer] retourné de haut en bas.

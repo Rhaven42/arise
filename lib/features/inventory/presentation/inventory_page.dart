@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:arise/core/config/game_config.dart';
 import 'package:arise/core/design_system/widgets/choice_chip_row.dart';
+import 'package:arise/core/design_system/widgets/empty_state.dart';
 import 'package:arise/core/design_system/widgets/labeled_tag.dart';
 import 'package:arise/core/router/app_routes.dart';
 import 'package:arise/core/theme/arise_colors.dart';
@@ -207,15 +208,17 @@ class _InventoryPageState extends ConsumerState<InventoryPage> {
                 ),
                 if (owned.isEmpty)
                   SliverToBoxAdapter(
-                    child: Padding(
-                      padding: const EdgeInsets.all(AriseSpacing.lg),
-                      child: Text(
-                        _filter.isEmpty
-                            ? l10n.inventoryEmpty
-                            : l10n.filterNoResult,
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
+                    child: _filter.isEmpty
+                        ? EmptyState(
+                            icon: Icons.backpack_outlined,
+                            message: l10n.inventoryEmpty,
+                            actionLabel: l10n.inventoryGoToShop,
+                            onAction: () => context.go(AppRoutes.shop),
+                          )
+                        : EmptyState(
+                            icon: Icons.filter_alt_off_outlined,
+                            message: l10n.filterNoResult,
+                          ),
                   ),
                 for (final slot in usedSlots)
                   if (owned.any((i) => i.slot == slot)) ...[

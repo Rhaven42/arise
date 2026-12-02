@@ -91,13 +91,17 @@ class _FigureAnimationState extends ConsumerState<FigureAnimation>
           Positioned.fill(
             child: motion == null
                 ? const SizedBox.shrink()
-                : AnimatedBuilder(
-                    animation: _controller,
-                    builder: (context, _) => CustomPaint(
-                      painter: FigurePainter(
-                        motion: motion,
-                        t: _controller.value,
-                        highlights: widget.highlights,
+                // Calque isolé : seule la démonstration est redessinée à
+                // chaque image, pas la page entière (silhouettes, textes).
+                : RepaintBoundary(
+                    child: AnimatedBuilder(
+                      animation: _controller,
+                      builder: (context, _) => CustomPaint(
+                        painter: FigurePainter(
+                          motion: motion,
+                          t: _controller.value,
+                          highlights: widget.highlights,
+                        ),
                       ),
                     ),
                   ),
@@ -178,26 +182,6 @@ class FigurePainter extends CustomPainter {
     });
   }
 
-  // Épaisseurs (rayons) des segments, en unités du mannequin.
-  static final Map<FigureSegment, (double, double)> _limbRadii = {
-    FigureSegment.upperArm: (0.046, 0.037),
-    FigureSegment.forearm: (0.036, 0.027),
-    FigureSegment.thigh: (0.066, 0.047),
-    FigureSegment.shin: (0.046, 0.032),
-  };
-
-  Color _colorFor(FigureSegment segment, {required bool far}) {
-    final base = switch (segmentRole(segment, highlights)) {
-      MuscleRole.primary => AriseColors.musclePrimary,
-      MuscleRole.secondary => AriseColors.muscleSecondary,
-      null => AriseColors.parchment,
-    };
-    return far ? Color.lerp(base, AriseColors.abyss, 0.5)! : base;
-  }
-
-  bool _worked(FigureSegment segment) =>
-      segmentRole(segment, highlights) != null;
-
   @override
   void paint(Canvas canvas, Size size) {
     final bounds = boundsOf(motion);
@@ -225,18 +209,18 @@ class FigurePainter extends CustomPainter {
       _prop(canvas, prop, at, scale);
     }
 
-    // Positions extrêmes en transparence : l'amplitude se lit d'un coup
+    // Pose opposée en silhouette discrète : l'amplitude se lit d'un coup
     // d'œil, même en pause.
-    if (motion.keys.length == 2) {
-      for (final key in motion.keys) {
-        _ghost(
-          canvas,
-          computeJoints(key.angles, motion.view, key.root),
-          at,
-          scale,
-        );
-      }
+    if (motion.keys.length >= 2) {
+      final other = _farthestKey(pose);
+      _ghost(
+        canvas,
+        computeJoints(other.angles, motion.view, other.root),
+        at,
+        scale,
+      );
     }
+    _trajectory(canvas, at, scale);
 
     _figure(canvas, j, at, scale);
   }
@@ -344,6 +328,136 @@ class FigurePainter extends CustomPainter {
     }
   }
 
+  /// Pose clé la plus éloignée de la pose courante.
+  MotionKey _farthestKey(({Point2 root, Map<String, double> angles}) pose) {
+    final now = computeJoints(pose.angles, motion.view, pose.root);
+    MotionKey? best;
+    var bestDistance = -1.0;
+    for (final key in motion.keys) {
+      final joints = computeJoints(key.angles, motion.view, key.root);
+      var distance = 0.0;
+      for (final entry in joints.entries) {
+        final p = now[entry.key];
+        if (p == null) continue;
+        distance +=
+            math.pow(entry.value.x - p.x, 2) + math.pow(entry.value.y - p.y, 2);
+      }
+      if (distance > bestDistance) {
+        bestDistance = distance;
+        best = key;
+      }
+    }
+    return best ?? motion.keys.first;
+  }
+
+  static final Map<FigureMotion, (String, List<Point2>)> _pathCache =
+      Map.identity();
+
+  /// Articulation qui se déplace le plus pendant le mouvement, et son
+  /// chemin sur un cycle.
+  static (String, List<Point2>) pathOf(FigureMotion motion) {
+    return _pathCache.putIfAbsent(motion, () {
+      const samples = 32;
+      final poses = [
+        for (var i = 0; i <= samples; i++)
+          () {
+            final pose = motion.poseAt(i / samples);
+            return computeJoints(pose.angles, motion.view, pose.root);
+          }(),
+      ];
+      var bestJoint = 'hand_n';
+      var bestSpan = -1.0;
+      for (final name in const [
+        'hand_n',
+        'hand_f',
+        'ankle_n',
+        'ankle_f',
+        'knee_n',
+        'head',
+        'root',
+      ]) {
+        var minX = double.infinity;
+        var maxX = -double.infinity;
+        var minY = double.infinity;
+        var maxY = -double.infinity;
+        for (final joints in poses) {
+          final p = joints[name];
+          if (p == null) continue;
+          minX = math.min(minX, p.x);
+          maxX = math.max(maxX, p.x);
+          minY = math.min(minY, p.y);
+          maxY = math.max(maxY, p.y);
+        }
+        final span = (maxX - minX) + (maxY - minY);
+        if (span > bestSpan + 0.02) {
+          bestSpan = span;
+          bestJoint = name;
+        }
+      }
+      return (bestJoint, [for (final joints in poses) joints[bestJoint]!]);
+    });
+  }
+
+  /// Chemin pointillé de l'articulation la plus mobile, et flèche du sens
+  /// du mouvement à l'instant courant.
+  void _trajectory(Canvas canvas, Offset Function(Point2) at, double scale) {
+    final (_, path) = pathOf(motion);
+    if (path.length < 2) return;
+    var length = 0.0;
+    for (var i = 1; i < path.length; i++) {
+      length += (at(path[i]) - at(path[i - 1])).distance;
+    }
+    // Mouvement presque immobile (gainage, étirement tenu) : rien à tracer.
+    if (length < 0.25 * scale) return;
+    final dot = Paint()
+      ..color = AriseColors.goldBright.withValues(alpha: 0.45)
+      ..style = PaintingStyle.fill;
+    final step = 0.05 * scale;
+    var carry = 0.0;
+    for (var i = 1; i < path.length; i++) {
+      final a = at(path[i - 1]);
+      final b = at(path[i]);
+      final d = (b - a).distance;
+      var pos = step - carry;
+      while (pos < d) {
+        canvas.drawCircle(a + (b - a) * (pos / d), 0.011 * scale, dot);
+        pos += step;
+      }
+      carry = d - (pos - step);
+    }
+    // Flèche : position et direction à l'instant t.
+    final n = path.length - 1;
+    final i = ((t % 1) * n).floor().clamp(0, n - 1);
+    final from = at(path[i]);
+    final to = at(path[i + 1]);
+    final dir = to - from;
+    if (dir.distance < 0.004 * scale) return;
+    final u = dir / dir.distance;
+    final side = Offset(-u.dy, u.dx);
+    final tip = to + u * 0.05 * scale;
+    final head = Path()
+      ..moveTo(tip.dx, tip.dy)
+      ..lineTo(
+        tip.dx - u.dx * 0.07 * scale + side.dx * 0.04 * scale,
+        tip.dy - u.dy * 0.07 * scale + side.dy * 0.04 * scale,
+      )
+      ..lineTo(
+        tip.dx - u.dx * 0.07 * scale - side.dx * 0.04 * scale,
+        tip.dy - u.dy * 0.07 * scale - side.dy * 0.04 * scale,
+      )
+      ..close();
+    canvas
+      ..drawPath(
+        head,
+        Paint()
+          ..color = AriseColors.abyss
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 0.018 * scale
+          ..strokeJoin = StrokeJoin.round,
+      )
+      ..drawPath(head, Paint()..color = AriseColors.goldBright);
+  }
+
   void _ghost(
     Canvas canvas,
     Map<String, Point2> j,
@@ -351,16 +465,16 @@ class FigurePainter extends CustomPainter {
     double scale,
   ) {
     final paint = Paint()
-      ..color = AriseColors.goldBright.withValues(alpha: 0.13)
+      ..color = AriseColors.manaBright.withValues(alpha: 0.08)
       ..strokeCap = StrokeCap.round
-      ..strokeWidth = 0.06 * scale;
+      ..strokeWidth = 0.08 * scale;
     for (final (a, b) in _bones) {
       canvas.drawLine(at(j[a]!), at(j[b]!), paint);
     }
     canvas.drawCircle(
       at(j['head']!),
       FigureProportions.headRadius * scale,
-      Paint()..color = AriseColors.goldBright.withValues(alpha: 0.13),
+      Paint()..color = AriseColors.manaBright.withValues(alpha: 0.08),
     );
   }
 
@@ -376,143 +490,355 @@ class FigurePainter extends CustomPainter {
     ('knee_f', 'ankle_f'),
   ];
 
+  /// Épaisseur des volumes du corps par rapport aux profils de base.
+  static const double _bulk = 1.3;
+
+  /// Couleur de base de la peau du mannequin (côté éloigné assombri).
+  Color _skin({required bool far}) => far
+      ? Color.lerp(AriseColors.parchmentMuted, AriseColors.abyss, 0.45)!
+      : AriseColors.parchment;
+
+  /// Contraction des muscles travaillés : le halo pulse avec l'effort.
+  double get _pulse => 0.55 + 0.45 * math.sin(2 * math.pi * t).abs();
+
+  /// Forme galbée d'un segment de [a] à [b] : demi-largeurs avant et
+  /// arrière le long du segment (profils échantillonnés de 0 à 1), [front]
+  /// étant la direction de l'avant du corps à cet endroit.
+  static Path _shape(
+    Offset a,
+    Offset b,
+    List<double> frontProfile,
+    List<double> backProfile,
+    Offset front,
+  ) {
+    final d = b - a;
+    final length = d.distance;
+    final u = length < 1e-6 ? const Offset(0, 1) : d / length;
+    var n = Offset(-u.dy, u.dx);
+    if (n.dx * front.dx + n.dy * front.dy < 0) n = -n;
+    double sample(List<double> profile, double k) {
+      final x = k * (profile.length - 1);
+      final i = x.floor().clamp(0, profile.length - 2);
+      final f = x - i;
+      return profile[i] * (1 - f) + profile[i + 1] * f;
+    }
+
+    const steps = 12;
+    final path = Path();
+    for (var i = 0; i <= steps; i++) {
+      final k = i / steps;
+      final c = a + d * k;
+      final p = c + n * sample(frontProfile, k);
+      i == 0 ? path.moveTo(p.dx, p.dy) : path.lineTo(p.dx, p.dy);
+    }
+    // Bout arrondi.
+    path.arcToPoint(
+      b - n * sample(backProfile, 1),
+      radius: Radius.circular(
+        math.max(1, (sample(frontProfile, 1) + sample(backProfile, 1)) / 2),
+      ),
+      clockwise: n.dx * u.dy - n.dy * u.dx > 0,
+    );
+    for (var i = steps; i >= 0; i--) {
+      final k = i / steps;
+      final c = a + d * k;
+      final p = c - n * sample(backProfile, k);
+      path.lineTo(p.dx, p.dy);
+    }
+    path
+      ..arcToPoint(
+        a + n * sample(frontProfile, 0),
+        radius: Radius.circular(
+          math.max(1, (sample(frontProfile, 0) + sample(backProfile, 0)) / 2),
+        ),
+        clockwise: n.dx * u.dy - n.dy * u.dx > 0,
+      )
+      ..close();
+    return path;
+  }
+
+  /// Peint une forme : contour sombre, remplissage modelé (clair côté
+  /// lumière), et halo pulsé si elle travaille.
+  void _paintShape(
+    Canvas canvas,
+    Path path,
+    Color color, {
+    required double scale,
+    required Offset lightFrom,
+    required Offset lightTo,
+    MuscleRole? role,
+    bool far = false,
+  }) {
+    if (role != null && !far) {
+      final glow = role == MuscleRole.primary
+          ? AriseColors.musclePrimary
+          : AriseColors.muscleSecondary;
+      // Halo en deux traits larges et translucides (pas de flou : léger à
+      // dessiner à chaque image, même sur un téléphone modeste).
+      final alpha = (role == MuscleRole.primary ? 0.32 : 0.18) * _pulse;
+      for (final width in [0.11, 0.06]) {
+        canvas.drawPath(
+          path,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = width * scale
+            ..strokeJoin = StrokeJoin.round
+            ..color = glow.withValues(alpha: alpha),
+        );
+      }
+    }
+    canvas
+      ..drawPath(
+        path,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 0.03 * scale
+          ..strokeJoin = StrokeJoin.round
+          ..color = AriseColors.abyss,
+      )
+      ..drawPath(
+        path,
+        Paint()
+          ..shader = LinearGradient(
+            colors: [
+              Color.lerp(color, Colors.white, 0.28)!,
+              color,
+              Color.lerp(color, Colors.black, 0.35)!,
+            ],
+            stops: const [0, 0.45, 1],
+          ).createShader(Rect.fromPoints(lightFrom, lightTo)),
+      );
+  }
+
+  Color _segmentColor(FigureSegment segment, {required bool far}) {
+    final base = switch (segmentRole(segment, highlights)) {
+      MuscleRole.primary => AriseColors.musclePrimary,
+      MuscleRole.secondary => Color.lerp(
+        AriseColors.parchment,
+        AriseColors.muscleSecondary,
+        0.75,
+      )!,
+      null => AriseColors.parchment,
+    };
+    return far ? Color.lerp(base, AriseColors.abyss, 0.45)! : base;
+  }
+
   void _figure(
     Canvas canvas,
     Map<String, Point2> j,
     Offset Function(Point2) at,
     double scale,
   ) {
-    final outline = 0.016 * scale;
+    final side = motion.view == MotionView.side;
+    final neck = at(j['neck']!);
+    final root = at(j['root']!);
+    final head = at(j['head']!);
+    final up = (head - neck) / math.max((head - neck).distance, 1e-6);
+    // Avant du corps (de profil, côté du visage).
+    final facing = Offset(-up.dy, up.dx);
 
-    // Segment galbé : deux disques reliés, cerné de sombre ; halo coloré
-    // quand le segment travaille.
+    // Avant d'un membre : de profil, perpendiculaire tournée vers l'avant
+    // du corps (genou et coude se plient vers l'avant).
+    Offset frontOf(Offset a, Offset b) {
+      final d = b - a;
+      final n = Offset(d.dy, -d.dx);
+      return side ? n : facing;
+    }
+
+    // Corps un peu plus épais que le squelette : silhouette lisible même
+    // en petit.
+    List<double> s(List<double> v) => [for (final x in v) x * scale * _bulk];
+
     void limb(
       String a,
       String b,
       FigureSegment segment, {
       required bool far,
-      double? r1,
-      double? r2,
+      required List<double> front,
+      required List<double> back,
     }) {
-      final radii = _limbRadii[segment];
-      final from = at(j[a]!);
-      final to = at(j[b]!);
-      final ra = (r1 ?? radii!.$1) * scale;
-      final rb = (r2 ?? radii!.$2) * scale;
-      if (!far && _worked(segment)) {
-        _capsule(
-          canvas,
-          from,
-          to,
-          ra + 0.03 * scale,
-          rb + 0.03 * scale,
-          Paint()
-            ..color = _colorFor(segment, far: false).withValues(alpha: 0.22),
-        );
-      }
-      _capsule(
+      final pa = at(j[a]!);
+      final pb = at(j[b]!);
+      final f = frontOf(pa, pb);
+      final path = _shape(pa, pb, s(front), s(back), f);
+      final mid = (pa + pb) / 2;
+      final fn = f / math.max(f.distance, 1e-6);
+      _paintShape(
         canvas,
-        from,
-        to,
-        ra + outline,
-        rb + outline,
-        Paint()..color = AriseColors.abyss,
-      );
-      _capsule(
-        canvas,
-        from,
-        to,
-        ra,
-        rb,
-        Paint()..color = _colorFor(segment, far: far),
+        path,
+        _segmentColor(segment, far: far),
+        scale: scale,
+        lightFrom: mid + fn * 0.08 * scale,
+        lightTo: mid - fn * 0.08 * scale,
+        role: segmentRole(segment, highlights),
+        far: far,
       );
     }
 
-    void joint(String name, double radius, {required bool far}) {
-      final c = at(j[name]!);
-      canvas
-        ..drawCircle(
-          c,
-          (radius + 0.012) * scale,
-          Paint()..color = AriseColors.abyss,
-        )
-        ..drawCircle(
-          c,
-          radius * scale,
-          Paint()
-            ..color = far
-                ? Color.lerp(
-                    AriseColors.parchmentMuted,
-                    AriseColors.abyss,
-                    0.5,
-                  )!
-                : AriseColors.parchmentMuted,
-        );
+    void foot(String sideKey, {required bool far}) {
+      final ankle = at(j['ankle_$sideKey']!);
+      final toe = at(j['toe_$sideKey']!);
+      final path = _shape(
+        ankle,
+        toe,
+        s(const [0.035, 0.03, 0.022]),
+        s(const [0.03, 0.028, 0.018]),
+        frontOf(ankle, toe),
+      );
+      final color = Color.lerp(
+        AriseColors.wood,
+        AriseColors.abyss,
+        far ? 0.45 : 0.1,
+      )!;
+      _paintShape(
+        canvas,
+        path,
+        color,
+        scale: scale,
+        lightFrom: ankle,
+        lightTo: toe,
+      );
     }
 
-    void leg(String side, {required bool far}) {
-      limb('hip_$side', 'knee_$side', FigureSegment.thigh, far: far);
-      limb('knee_$side', 'ankle_$side', FigureSegment.shin, far: far);
+    void leg(String k, {required bool far}) {
       limb(
-        'ankle_$side',
-        'toe_$side',
+        'hip_$k',
+        'knee_$k',
+        FigureSegment.thigh,
+        far: far,
+        // Quadriceps galbé devant, ischios derrière.
+        front: const [0.06, 0.075, 0.068, 0.05, 0.042],
+        back: const [0.068, 0.07, 0.06, 0.048, 0.04],
+      );
+      limb(
+        'knee_$k',
+        'ankle_$k',
         FigureSegment.shin,
         far: far,
-        r1: 0.03,
-        r2: 0.022,
+        // Mollet bombé derrière.
+        front: const [0.04, 0.038, 0.034, 0.028, 0.024],
+        back: const [0.044, 0.058, 0.05, 0.034, 0.026],
       );
-      joint('knee_$side', 0.04, far: far);
+      foot(k, far: far);
     }
 
-    void arm(String side, {required bool far}) {
-      limb('shoulder_$side', 'elbow_$side', FigureSegment.upperArm, far: far);
-      limb('elbow_$side', 'hand_$side', FigureSegment.forearm, far: far);
-      joint('elbow_$side', 0.03, far: far);
-      final hand = at(j['hand_$side']!);
+    void arm(String k, {required bool far}) {
+      limb(
+        'shoulder_$k',
+        'elbow_$k',
+        FigureSegment.upperArm,
+        far: far,
+        // Biceps devant, triceps derrière.
+        front: const [0.045, 0.048, 0.044, 0.034],
+        back: const [0.046, 0.05, 0.042, 0.032],
+      );
+      limb(
+        'elbow_$k',
+        'hand_$k',
+        FigureSegment.forearm,
+        far: far,
+        front: const [0.034, 0.037, 0.03, 0.024],
+        back: const [0.034, 0.035, 0.028, 0.022],
+      );
+      final hand = at(j['hand_$k']!);
+      final r = 0.034 * scale * _bulk;
       canvas
-        ..drawCircle(hand, 0.04 * scale, Paint()..color = AriseColors.abyss)
         ..drawCircle(
           hand,
-          0.028 * scale,
-          Paint()..color = _colorFor(FigureSegment.forearm, far: far),
-        );
-    }
-
-    final front = motion.view == MotionView.front;
-    // Côté éloigné d'abord, assombri.
-    leg('f', far: !front);
-    arm('f', far: !front);
-    // Tronc : bassin étroit, buste large.
-    limb('root', 'neck', FigureSegment.torso, far: false, r1: 0.085, r2: 0.11);
-    final pelvis = at(j['root']!);
-    canvas
-      ..drawCircle(
-        pelvis,
-        0.1 * scale + outline,
-        Paint()..color = AriseColors.abyss,
-      )
-      ..drawCircle(
-        pelvis,
-        0.1 * scale,
-        Paint()..color = _colorFor(FigureSegment.pelvis, far: false),
-      );
-    leg('n', far: false);
-    for (final side in front ? const ['n', 'f'] : const ['n']) {
-      final c = at(j['shoulder_$side']!);
-      canvas
-        ..drawCircle(
-          c,
-          0.07 * scale + outline,
+          r + 0.015 * scale,
           Paint()..color = AriseColors.abyss,
         )
+        ..drawCircle(hand, r, Paint()..color = _skin(far: far));
+    }
+
+    // Côté éloigné d'abord, assombri.
+    leg('f', far: side);
+    arm('f', far: side);
+
+    // Tronc : de profil, poitrine et ventre devant, fessiers et dos
+    // derrière ; de face, épaules larges et taille marquée.
+    final torsoFront = side
+        ? const [0.085, 0.08, 0.075, 0.1, 0.11, 0.085, 0.06]
+        : const [0.12, 0.11, 0.095, 0.13, 0.16, 0.15, 0.07];
+    final torsoBack = side
+        ? const [0.115, 0.08, 0.07, 0.08, 0.09, 0.08, 0.06]
+        : torsoFront;
+    final torsoPath = _shape(root, neck, s(torsoFront), s(torsoBack), facing);
+    final mid = (root + neck) / 2;
+    final role =
+        segmentRole(FigureSegment.torso, highlights) ??
+        segmentRole(FigureSegment.pelvis, highlights);
+    final color = segmentRole(FigureSegment.torso, highlights) != null
+        ? _segmentColor(FigureSegment.torso, far: false)
+        : _segmentColor(FigureSegment.pelvis, far: false);
+    _paintShape(
+      canvas,
+      torsoPath,
+      color,
+      scale: scale,
+      lightFrom: mid + facing * 0.12 * scale,
+      lightTo: mid - facing * 0.12 * scale,
+      role: role,
+    );
+    // Short : bande sombre au bassin (lisibilité du haut et du bas).
+    final shorts = _shape(
+      root,
+      root + (neck - root) * 0.22,
+      s(side ? const [0.09, 0.082] : const [0.125, 0.112]),
+      s(side ? const [0.12, 0.09] : const [0.125, 0.112]),
+      facing,
+    );
+    canvas.drawPath(
+      shorts,
+      Paint()..color = AriseColors.wood.withValues(alpha: 0.85),
+    );
+    // Épaules (deltoïdes).
+    for (final k in side ? const ['n'] : const ['n', 'f']) {
+      final c = at(j['shoulder_$k']!);
+      final r = 0.075 * scale * _bulk;
+      final shoulderRole = segmentRole(FigureSegment.shoulder, highlights);
+      if (shoulderRole != null) {
+        canvas.drawCircle(
+          c,
+          r * 1.25,
+          Paint()
+            ..color = AriseColors.musclePrimary.withValues(
+              alpha: (shoulderRole == MuscleRole.primary ? 0.4 : 0.22) * _pulse,
+            ),
+        );
+      }
+      canvas
+        ..drawCircle(c, r + 0.015 * scale, Paint()..color = AriseColors.abyss)
         ..drawCircle(
           c,
-          0.07 * scale,
-          Paint()..color = _colorFor(FigureSegment.shoulder, far: false),
+          r,
+          Paint()
+            ..shader = RadialGradient(
+              center: const Alignment(-0.3, -0.4),
+              colors: [
+                Color.lerp(
+                  _segmentColor(FigureSegment.shoulder, far: false),
+                  Colors.white,
+                  0.25,
+                )!,
+                _segmentColor(FigureSegment.shoulder, far: false),
+              ],
+            ).createShader(Rect.fromCircle(center: c, radius: r)),
         );
     }
-    limb('neck', 'head', FigureSegment.head, far: false, r1: 0.04, r2: 0.035);
-    _head(canvas, j, at, scale, outline);
+    leg('n', far: false);
+    // Cou.
+    canvas.drawPath(
+      _shape(
+        neck,
+        head,
+        s(const [0.045, 0.04]),
+        s(const [0.045, 0.04]),
+        facing,
+      ),
+      Paint()..color = _skin(far: false),
+    );
+    _head(canvas, j, at, scale);
     arm('n', far: false);
   }
 
@@ -521,10 +847,13 @@ class FigurePainter extends CustomPainter {
     Map<String, Point2> j,
     Offset Function(Point2) at,
     double scale,
-    double outline,
   ) {
     final c = at(j['head']!);
-    final r = FigureProportions.headRadius * scale;
+    final r = FigureProportions.headRadius * scale * 1.15;
+    final outline = 0.016 * scale;
+    final neck = at(j['neck']!);
+    final up = (c - neck) / math.max((c - neck).distance, 1e-6);
+    final facing = Offset(-up.dy, up.dx);
     canvas
       ..drawCircle(c, r + outline, Paint()..color = AriseColors.abyss)
       ..drawCircle(
@@ -536,51 +865,42 @@ class FigurePainter extends CustomPainter {
             colors: [AriseColors.parchment, AriseColors.parchmentMuted],
           ).createShader(Rect.fromCircle(center: c, radius: r)),
       );
-    // Regard : de profil, un œil du côté où le visage est tourné ; de face,
-    // deux yeux.
-    final neck = at(j['neck']!);
-    final up = (c - neck) / math.max((c - neck).distance, 1e-6);
+    // Cheveux : calotte sombre à l'arrière et au sommet, qui donne le sens
+    // de la tête.
+    final hair = Paint()..color = AriseColors.wood;
+    final back = motion.view == MotionView.side ? -facing : Offset.zero;
+    final angle = math.atan2(up.dy, up.dx);
+    canvas.drawArc(
+      Rect.fromCircle(center: c, radius: r),
+      motion.view == MotionView.side
+          ? math.atan2(back.dy, back.dx) - 1.2
+          : angle - 1.25,
+      motion.view == MotionView.side ? 2.5 : 2.5,
+      false,
+      hair
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = r * 0.45
+        ..strokeCap = StrokeCap.round,
+    );
     final eye = Paint()..color = AriseColors.abyss;
     if (motion.view == MotionView.side) {
-      final facing = Offset(-up.dy, up.dx);
-      canvas.drawCircle(c + facing * r * 0.55 + up * r * 0.15, r * 0.14, eye);
+      canvas
+        ..drawCircle(c + facing * r * 0.5 + up * r * 0.12, r * 0.13, eye)
+        // Nez.
+        ..drawCircle(
+          c + facing * r * 0.95 - up * r * 0.05,
+          r * 0.16,
+          Paint()..color = AriseColors.parchmentMuted,
+        );
     } else {
-      final side = Offset(-up.dy, up.dx);
-      for (final s in const [-1.0, 1.0]) {
+      for (final k in const [-1.0, 1.0]) {
         canvas.drawCircle(
-          c + side * r * 0.38 * s + up * r * 0.1,
-          r * 0.12,
+          c + facing * r * 0.36 * k + up * r * 0.05,
+          r * 0.11,
           eye,
         );
       }
     }
-  }
-
-  static void _capsule(
-    Canvas canvas,
-    Offset a,
-    Offset b,
-    double ra,
-    double rb,
-    Paint paint,
-  ) {
-    final d = b - a;
-    final length = d.distance;
-    if (length < 1e-3) {
-      canvas.drawCircle(a, math.max(ra, rb), paint);
-      return;
-    }
-    final n = Offset(-d.dy, d.dx) / length;
-    final path = Path()
-      ..moveTo(a.dx + n.dx * ra, a.dy + n.dy * ra)
-      ..lineTo(b.dx + n.dx * rb, b.dy + n.dy * rb)
-      ..lineTo(b.dx - n.dx * rb, b.dy - n.dy * rb)
-      ..lineTo(a.dx - n.dx * ra, a.dy - n.dy * ra)
-      ..close();
-    canvas
-      ..drawPath(path, paint)
-      ..drawCircle(a, ra, paint)
-      ..drawCircle(b, rb, paint);
   }
 
   @override

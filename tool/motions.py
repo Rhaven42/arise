@@ -531,6 +531,110 @@ def _dedicated():
 
 MOTIONS.update(_dedicated())
 
+
+# Lot 8 : exercices ajoutés le 02/12/2026.
+def _hands_behind_head(pose, anchor="ankle_n", target=(0, 0)):
+    """Mains derrière la tête, coudes ouverts."""
+    pose = {**DEFAULT, **pose}
+    j = joints(pose, "side", root_from(anchor, target, pose))
+    head = j["head"]
+    back = add(head, pose["t"] + pose["hd"] - 90, 0.06)
+    ua, fa = ik(j["shoulder_n"], back, L["upper_arm"], L["forearm"], -1)
+    return {**pose, "ua_n": ua, "fa_n": fa, "ua_f": ua, "fa_f": fa}
+
+def _lot8():
+    m = {}
+    # Élévations frontales : bras tendus montés devant jusqu'à l'horizontale.
+    m["front_raise"] = dict(view="side", keys=[
+        kf(dict(ua_n=6, fa_n=8, ua_f=6, fa_f=8)),
+        kf(dict(ua_n=90, fa_n=92, ua_f=90, fa_f=92))])
+    # Good morning : mains derrière la tête, charnière de hanche, dos plat.
+    stand = _hands_behind_head(dict(th_n=4, sh_n=-4, th_f=4, sh_f=-4))
+    hinge = _hands_behind_head(dict(t=102, th_n=14, sh_n=-10, th_f=14, sh_f=-10))
+    m["good_morning"] = dict(view="side", keys=[kf(stand), kf(hinge)], unwrap=True)
+    # Soulevé de terre : la charge part du sol, genoux fléchis, dos plat.
+    low = dict(t=122, th_n=62, sh_n=-30, th_f=62, sh_f=-30)
+    lj = joints({**DEFAULT, **low}, "side", root_from("ankle_n", (0, 0), {**DEFAULT, **low}))
+    grip = (round(lj["knee_n"][0] + 0.05, 3), -0.12)
+    ua, fa = ik(lj["shoulder_n"], grip, L["upper_arm"], L["forearm"], -1)
+    m["deadlift"] = dict(view="side", keys=[
+        kf(dict(ua_n=2, fa_n=2, ua_f=2, fa_f=2)),
+        kf({**low, "ua_n": ua, "fa_n": fa, "ua_f": ua, "fa_f": fa})])
+    # Développé au sol : allongé, genoux pliés ; coudes au sol puis bras
+    # tendus au-dessus de la poitrine.
+    def floor(ua, fa):
+        pose = {**DEFAULT, "t": -90, "ua_n": ua, "fa_n": fa, "ua_f": ua, "fa_f": fa}
+        return placed(pose, root_from("neck", (-0.05, 0), pose), leg_n=((0.92, -0.002), 1))
+    m["floor_press"] = dict(view="side", keys=[floor(96, 182), floor(180, 180)])
+    # Crunch inversé : sur le dos, genoux repliés qui montent vers la
+    # poitrine, bassin qui s'enroule.
+    m["reverse_crunch"] = dict(view="side", keys=[
+        kf(dict(SUPINE, th_n=180, sh_n=95, th_f=180, sh_f=95, ft_n=0, ft_f=0), "neck", (-0.05, 0)),
+        kf(dict(SUPINE, t=-74, th_n=222, sh_n=128, th_f=222, sh_f=128, ft_n=40, ft_f=40), "neck", (-0.05, 0))])
+    # Relevés de pointes : talons au sol, la pointe du pied monte.
+    m["tibialis_raise"] = dict(view="side", keys=[
+        kf(dict(t=176, ft_n=90, ft_f=90)),
+        kf(dict(t=176, ft_n=140, ft_f=140))])
+    # Élévations de jambe latérales : allongé sur le côté, vu de face, la
+    # jambe du dessus s'écarte.
+    lying = dict(t=-90, ua_n=-180, fa_n=-150, ua_f=-90, fa_f=-90,
+                 th_n=90, sh_n=90, th_f=-90, sh_f=-90)
+    m["side_lying_leg_raise"] = dict(view="front", keys=[
+        kf(lying, "ankle_n", (0, 0)),
+        kf({**lying, "th_f": -132, "sh_f": -132}, "ankle_n", (0, 0))])
+    # Marche de l'ours : à quatre pattes, genoux décollés, main et pied
+    # opposés avancent ensemble.
+    base = dict(t=98, hd=8, ft_n=55, ft_f=55)
+    root = (0.0, -0.64)
+    step_a = placed(base, root, arm_n=((0.42, 0), -1), arm_f=((0.26, 0), -1),
+                    leg_n=((-0.36, 0), 1), leg_f=((-0.2, 0), 1), hold=0.45)
+    step_b = placed(base, root, arm_n=((0.26, 0), -1), arm_f=((0.42, 0), -1),
+                    leg_n=((-0.2, 0), 1), leg_f=((-0.36, 0), 1), hold=0.45)
+    m["bear_crawl"] = dict(view="side", keys=[step_a, step_b])
+    # Sauts en étoile : accroupi, puis saut bras et jambes écartés.
+    m["star_jump"] = dict(view="front", keys=[
+        kf(dict(t=180, ua_n=10, fa_n=20, ua_f=10, fa_f=20, th_n=24, sh_n=-14, th_f=24, sh_f=-14), "root", (0, 0.12), hold=0.6),
+        kf(dict(ua_n=140, fa_n=145, ua_f=140, fa_f=145, th_n=32, sh_n=32, th_f=32, sh_f=32), "root", (0, -0.12), hold=0.5)])
+    # Étirement en figure 4 : sur le dos, cheville posée sur le genou
+    # opposé, la jambe d'appui ramenée vers la poitrine.
+    def figure4(lift):
+        pose = {**DEFAULT, "t": -90}
+        r = root_from("neck", (-0.05, 0), pose)
+        if lift:
+            pose.update(th_n=158, sh_n=86, ft_n=170)
+        else:
+            pose = {**placed(pose, r, leg_n=((0.85, -0.002), 1))["pose"]}
+        j = joints(pose, "side", r)
+        knee = j["knee_n"]
+        th, sh = ik(j["hip_f"], (knee[0] - 0.04, knee[1] - 0.06), L["thigh"], L["shin"], 1)
+        pose.update(th_f=th, sh_f=sh, ft_f=200)
+        if lift:
+            ua, fa = ik(j["shoulder_n"], (knee[0] - 0.08, knee[1] + 0.05), L["upper_arm"], L["forearm"], -1)
+            pose.update(ua_n=ua, fa_n=fa, ua_f=ua, fa_f=fa)
+        else:
+            pose.update(ua_n=90, fa_n=90, ua_f=90, fa_f=90)
+        return kf(pose, "root", r, hold=1.4)
+    m["figure_four_stretch"] = dict(view="side", keys=[figure4(False), figure4(True)])
+    # Planche commando : de la planche sur les avant-bras à la planche bras
+    # tendus, un bras après l'autre.
+    forearm = dict(t=97.9, ua_n=0, fa_n=90, ua_f=0, fa_f=90, th_n=-82.1, sh_n=-82.1, th_f=-82.1, sh_f=-82.1, ft_n=15, ft_f=15)
+    half = {**forearm, "t": 103, "th_n": -77, "sh_n": -77, "th_f": -77, "sh_f": -77, "fa_n": 0}
+    m["plank_up_down"] = dict(view="side", keys=[
+        kf(forearm, "toe_n", hold=0.6), kf(half, "toe_n", hold=0.35),
+        kf(PLANK_HANDS, "toe_n", hold=0.6), kf(half, "toe_n", hold=0.35)])
+    # Fentes sautées : fente, saut, fente jambe inversée.
+    lunge_low = MOTIONS["lunge"]["keys"][1]["pose"]
+    swap = {**lunge_low}
+    for a, b in (("th_n", "th_f"), ("sh_n", "sh_f"), ("ft_n", "ft_f")):
+        swap[a], swap[b] = lunge_low.get(b, DEFAULT[b]), lunge_low.get(a, DEFAULT[a])
+    air = dict(th_n=30, sh_n=-20, th_f=-15, sh_f=-40, ua_n=-25, fa_n=10, ua_f=25, fa_f=60)
+    m["jump_lunge"] = dict(view="side", keys=[
+        kf(lunge_low, hold=0.55), kf(air, "root", (0, -1.0), hold=0.3),
+        kf(swap, "ankle_f", hold=0.55), kf(air, "root", (0, -1.0), hold=0.3)])
+    return m
+
+MOTIONS.update(_lot8())
+
 def _wall(motion, joint, side, gap=0.04):
     """Mur vertical touchant l'articulation `joint` de la première pose."""
     k = motion["keys"][0]

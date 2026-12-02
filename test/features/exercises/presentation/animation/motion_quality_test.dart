@@ -127,4 +127,13 @@ void main() {
     }
     expect(faults, isEmpty, reason: faults.take(20).join('\n'));
   });
+
+  test('la trajectoire suit le membre qui bouge le plus', () {
+    // Curl biceps : la main ; squat : le bassin ou la tête descendent.
+    final (curl, curlPath) = FigurePainter.pathOf(motions['biceps_curl']!);
+    expect(curl, startsWith('hand'));
+    expect(curlPath.length, greaterThan(10));
+    final (squat, _) = FigurePainter.pathOf(motions['squat']!);
+    expect(squat, isNot(startsWith('ankle')));
+  });
 }
