@@ -1,6 +1,6 @@
+import 'package:arise/core/design_system/widgets/empty_state.dart';
 import 'package:arise/core/router/app_routes.dart';
 import 'package:arise/core/theme/arise_colors.dart';
-import 'package:arise/core/theme/arise_spacing.dart';
 import 'package:arise/features/planning/domain/program_rules.dart';
 import 'package:arise/features/planning/presentation/planning_labels.dart';
 import 'package:arise/features/planning/presentation/planning_providers.dart';
@@ -27,9 +27,9 @@ class ProgramsPage extends ConsumerWidget {
       ),
       body: switch (programs) {
         AsyncData(:final value) when value.isEmpty => Center(
-          child: Padding(
-            padding: const EdgeInsets.all(AriseSpacing.lg),
-            child: Text(l10n.programsEmpty, textAlign: TextAlign.center),
+          child: EmptyState(
+            icon: Icons.event_note_outlined,
+            message: l10n.programsEmpty,
           ),
         ),
         AsyncData(:final value) => ListView.separated(

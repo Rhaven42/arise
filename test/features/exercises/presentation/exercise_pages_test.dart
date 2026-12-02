@@ -39,6 +39,8 @@ void main() {
       await tester.pump();
       // Mannequin 2D animé, avec pause.
       expect(find.byType(FigureAnimation), findsOneWidget);
+      await tester.ensureVisible(find.byKey(FigureAnimation.pauseKey));
+      await tester.pump();
       await tester.tap(find.byKey(FigureAnimation.pauseKey));
       await tester.pump();
       expect(find.byTooltip("Lancer l'animation"), findsOneWidget);
