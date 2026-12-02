@@ -569,14 +569,19 @@ class FigurePainter extends CustomPainter {
       final glow = role == MuscleRole.primary
           ? AriseColors.musclePrimary
           : AriseColors.muscleSecondary;
-      canvas.drawPath(
-        path,
-        Paint()
-          ..color = glow.withValues(
-            alpha: (role == MuscleRole.primary ? 0.55 : 0.3) * _pulse,
-          )
-          ..maskFilter = MaskFilter.blur(BlurStyle.normal, 0.05 * scale),
-      );
+      // Halo en deux traits larges et translucides (pas de flou : léger à
+      // dessiner à chaque image, même sur un téléphone modeste).
+      final alpha = (role == MuscleRole.primary ? 0.32 : 0.18) * _pulse;
+      for (final width in [0.11, 0.06]) {
+        canvas.drawPath(
+          path,
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = width * scale
+            ..strokeJoin = StrokeJoin.round
+            ..color = glow.withValues(alpha: alpha),
+        );
+      }
     }
     canvas
       ..drawPath(
@@ -791,12 +796,11 @@ class FigurePainter extends CustomPainter {
       if (shoulderRole != null) {
         canvas.drawCircle(
           c,
-          r * 1.2,
+          r * 1.25,
           Paint()
             ..color = AriseColors.musclePrimary.withValues(
-              alpha: (shoulderRole == MuscleRole.primary ? 0.5 : 0.28) * _pulse,
-            )
-            ..maskFilter = MaskFilter.blur(BlurStyle.normal, 0.04 * scale),
+              alpha: (shoulderRole == MuscleRole.primary ? 0.4 : 0.22) * _pulse,
+            ),
         );
       }
       canvas
