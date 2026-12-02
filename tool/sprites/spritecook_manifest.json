@@ -2114,5 +2114,255 @@
   "asset_id": "9f1805d4-c011-4fdf-ae85-67b2ade579b5",
   "sha12": "a82ef4334491",
   "label": "fond création"
+ },
+ "armor_sea_deckhand_mm": {
+  "asset_id": "ff0853ac-1447-4369-8321-752651d0aa6a",
+  "sha12": "4d339302eed0",
+  "label": "sea_deckhand mm"
+ },
+ "armor_sea_corsair_mm": {
+  "asset_id": "a154de18-7bde-4156-b015-d4ef29b7bcf2",
+  "sha12": "bc49662303e5",
+  "label": "sea_corsair mm"
+ },
+ "armor_sea_barnacle_mail_mm": {
+  "asset_id": "d5318dfa-2b77-4d02-9f00-ae303ac5a4b8",
+  "sha12": "379ba44f9bc9",
+  "label": "sea_barnacle_mail mm"
+ },
+ "armor_sea_kraken_plate_mm": {
+  "asset_id": "fd590412-b225-463c-9583-8b84591327ec",
+  "sha12": "fc60f2114fe0",
+  "label": "sea_kraken_plate mm"
+ },
+ "armor_north_wool_tunic_mm": {
+  "asset_id": "da32e0dc-92c0-4489-8d12-ac93d23bb84e",
+  "sha12": "d864ac4120d0",
+  "label": "north_wool_tunic mm"
+ },
+ "armor_north_bear_hide_mm": {
+  "asset_id": "98f72ca7-8fc0-4289-9ffd-0d117f2f954d",
+  "sha12": "be418316359c",
+  "label": "north_bear_hide mm"
+ },
+ "armor_arcane_alchemist_mm": {
+  "asset_id": "845dc913-4efa-4890-95b4-6e5092b6fea7",
+  "sha12": "96057d0088b9",
+  "label": "arcane_alchemist mm"
+ },
+ "armor_arcane_rune_mail_mm": {
+  "asset_id": "66e387ad-b455-4e4b-b057-d62bb22d8d29",
+  "sha12": "96cf78c3ec29",
+  "label": "arcane_rune_mail mm"
+ },
+ "armor_jester_motley_mm": {
+  "asset_id": "cf8742d2-e3b7-4bf3-bc0c-bfcf6e2b40d5",
+  "sha12": "9a5058f30867",
+  "label": "jester_motley mm"
+ },
+ "armor_scrap_knight_mm": {
+  "asset_id": "b1986881-d9bc-4e02-906c-a2f350cc4a19",
+  "sha12": "5884ba7ada76",
+  "label": "scrap_knight mm"
+ },
+ "armor_sea_deckhand_mf": {
+  "asset_id": "669918f1-3857-4875-9f19-7040794a62cb",
+  "sha12": "28e892717d5d",
+  "label": "sea_deckhand mf"
+ },
+ "armor_sea_corsair_mf": {
+  "asset_id": "370c26bc-42f7-427b-b80e-22a4a3f4b67c",
+  "sha12": "ad3871c25d1b",
+  "label": "sea_corsair mf"
+ },
+ "armor_sea_barnacle_mail_mf": {
+  "asset_id": "056b8f46-1b5e-4fd2-ba82-f60e3f6dae3e",
+  "sha12": "2325485de55c",
+  "label": "sea_barnacle_mail mf"
+ },
+ "armor_sea_kraken_plate_mf": {
+  "asset_id": "efcbe886-013a-4fe9-a3f9-eab7983aa4cd",
+  "sha12": "d37f679337bb",
+  "label": "sea_kraken_plate mf"
+ },
+ "armor_north_wool_tunic_mf": {
+  "asset_id": "a8207849-ffa6-401e-b9d6-e672c7240259",
+  "sha12": "a01359b1dbe2",
+  "label": "north_wool_tunic mf"
+ },
+ "armor_north_bear_hide_mf": {
+  "asset_id": "045cca8d-51c4-4863-b1c0-5dd67dd7a16a",
+  "sha12": "3e453dcb6f34",
+  "label": "north_bear_hide mf"
+ },
+ "armor_arcane_alchemist_mf": {
+  "asset_id": "c1f57835-6f69-4341-a260-bbf919d6a7dd",
+  "sha12": "1c61ebe77453",
+  "label": "arcane_alchemist mf"
+ },
+ "armor_arcane_rune_mail_mf": {
+  "asset_id": "4aeaa64c-0f7c-4599-b82a-622fb862f108",
+  "sha12": "03d464e13a5e",
+  "label": "arcane_rune_mail mf"
+ },
+ "armor_jester_motley_mf": {
+  "asset_id": "fcf6b6ee-b422-4901-950b-7b9a004d0933",
+  "sha12": "be9593ddd7b5",
+  "label": "jester_motley mf"
+ },
+ "armor_scrap_knight_mf": {
+  "asset_id": "62e74293-d965-44cd-bf8f-5de8cda5b444",
+  "sha12": "7d248983e9c1",
+  "label": "scrap_knight mf"
+ },
+ "armor_sea_deckhand_large": {
+  "asset_id": "624a844b-7eab-4b48-88c3-cfb847e9ecd3",
+  "sha12": "5bbc83333da2",
+  "label": "sea_deckhand large"
+ },
+ "armor_sea_corsair_large": {
+  "asset_id": "94841a4e-7c66-41e2-8581-9144d536ae54",
+  "sha12": "89b5b65dfa6e",
+  "label": "sea_corsair large"
+ },
+ "armor_sea_barnacle_mail_large": {
+  "asset_id": "e05f5fcd-752f-4f2a-a5b5-d60171a85cc9",
+  "sha12": "ca05f5b2ebbd",
+  "label": "sea_barnacle_mail large"
+ },
+ "armor_sea_kraken_plate_large": {
+  "asset_id": "52141608-002a-4ac6-8d41-b9d69f200860",
+  "sha12": "113eeb07c98e",
+  "label": "sea_kraken_plate large"
+ },
+ "armor_north_wool_tunic_large": {
+  "asset_id": "6b821023-0209-4ebd-8abe-48305dbcdda2",
+  "sha12": "f4e4b04a1756",
+  "label": "north_wool_tunic large"
+ },
+ "armor_north_bear_hide_large": {
+  "asset_id": "1e0d8b6a-f23c-480f-9bdc-e0f65bd88827",
+  "sha12": "564625121757",
+  "label": "north_bear_hide large"
+ },
+ "armor_arcane_alchemist_large": {
+  "asset_id": "b75ee75e-559e-4387-a333-a2b289c379b9",
+  "sha12": "63fe2598a766",
+  "label": "arcane_alchemist large"
+ },
+ "armor_arcane_rune_mail_large": {
+  "asset_id": "7332c2dd-49d4-4d05-b97f-6ce99c0a51a1",
+  "sha12": "c74f07be80c2",
+  "label": "arcane_rune_mail large"
+ },
+ "armor_jester_motley_large": {
+  "asset_id": "3c5edcc6-45b6-48fa-aeeb-d24250a2c2d8",
+  "sha12": "ce27f48b231f",
+  "label": "jester_motley large"
+ },
+ "armor_scrap_knight_large": {
+  "asset_id": "0add85cf-18a3-4377-833a-4a7fdf6222d4",
+  "sha12": "1490fe1dc9d8",
+  "label": "scrap_knight large"
+ },
+ "armor_sea_deckhand_stocky": {
+  "asset_id": "897ab532-9c89-4b3d-8e07-428f7ca4a024",
+  "sha12": "34c91af0d632",
+  "label": "sea_deckhand stocky"
+ },
+ "armor_sea_corsair_stocky": {
+  "asset_id": "b5a32ddb-8d35-4955-8276-77dfc162d225",
+  "sha12": "5ae3f6bdb25e",
+  "label": "sea_corsair stocky"
+ },
+ "armor_sea_barnacle_mail_stocky": {
+  "asset_id": "7f40194e-dd74-44a0-877f-bbb105e92896",
+  "sha12": "646d69026c36",
+  "label": "sea_barnacle_mail stocky"
+ },
+ "armor_sea_kraken_plate_stocky": {
+  "asset_id": "b2871ac1-6f05-4747-a34f-18ad6d3a6027",
+  "sha12": "d92672e32621",
+  "label": "sea_kraken_plate stocky"
+ },
+ "armor_north_wool_tunic_stocky": {
+  "asset_id": "96c1343b-5557-4826-bfed-7ac53a2a0a5d",
+  "sha12": "e7f6a38ad81b",
+  "label": "north_wool_tunic stocky"
+ },
+ "armor_north_bear_hide_stocky": {
+  "asset_id": "dee0209c-4e1e-4d1a-a9c9-b0366db804ae",
+  "sha12": "43ad2e166d73",
+  "label": "north_bear_hide stocky"
+ },
+ "armor_arcane_alchemist_stocky": {
+  "asset_id": "94c60365-106d-485c-bdd8-57250f16669a",
+  "sha12": "9fedcb28fde0",
+  "label": "arcane_alchemist stocky"
+ },
+ "armor_arcane_rune_mail_stocky": {
+  "asset_id": "9b71de72-9008-45a9-8799-1bb295ad527b",
+  "sha12": "9abbceda2efb",
+  "label": "arcane_rune_mail stocky"
+ },
+ "armor_jester_motley_stocky": {
+  "asset_id": "999e33af-da1f-4509-a74d-33593b7e7b87",
+  "sha12": "76d61f104f52",
+  "label": "jester_motley stocky"
+ },
+ "armor_scrap_knight_stocky": {
+  "asset_id": "1697a2a8-26bc-41b7-886a-73bbbfc06aa4",
+  "sha12": "4a82c6f8d961",
+  "label": "scrap_knight stocky"
+ },
+ "armor_sea_deckhand_small": {
+  "asset_id": "18c65797-921d-45eb-8e87-17b15bd2957a",
+  "sha12": "2dd568678346",
+  "label": "sea_deckhand small"
+ },
+ "armor_sea_corsair_small": {
+  "asset_id": "15e973da-d4ba-44c7-a2f7-003e8f7c9523",
+  "sha12": "67eac363740b",
+  "label": "sea_corsair small"
+ },
+ "armor_sea_barnacle_mail_small": {
+  "asset_id": "6b9bbd07-0876-44e3-9a75-52aa30d94bb6",
+  "sha12": "180b1bd1f95c",
+  "label": "sea_barnacle_mail small"
+ },
+ "armor_sea_kraken_plate_small": {
+  "asset_id": "b026ffdd-a3ab-468d-ac81-aece91fe3c66",
+  "sha12": "736c12ab997b",
+  "label": "sea_kraken_plate small"
+ },
+ "armor_north_wool_tunic_small": {
+  "asset_id": "79272c29-9c60-4f19-8f46-9fb285e64fb7",
+  "sha12": "2fab8d839137",
+  "label": "north_wool_tunic small"
+ },
+ "armor_north_bear_hide_small": {
+  "asset_id": "0db22f37-75da-4a87-bf89-ea1bae3e6deb",
+  "sha12": "22fe7764a409",
+  "label": "north_bear_hide small"
+ },
+ "armor_arcane_alchemist_small": {
+  "asset_id": "8446ab93-349f-4c2c-a9a4-70be4c2f0ece",
+  "sha12": "9673724840aa",
+  "label": "arcane_alchemist small"
+ },
+ "armor_arcane_rune_mail_small": {
+  "asset_id": "fcc91294-2e85-4deb-b731-43b8d286353d",
+  "sha12": "afc51a125155",
+  "label": "arcane_rune_mail small"
+ },
+ "armor_jester_motley_small": {
+  "asset_id": "296ece07-5130-4827-988a-b58904426f9f",
+  "sha12": "8c75687d41ea",
+  "label": "jester_motley small"
+ },
+ "armor_scrap_knight_small": {
+  "asset_id": "27992297-ff42-4fac-a612-71e6f62785b2",
+  "sha12": "52db67173b5f",
+  "label": "scrap_knight small"
  }
 }
