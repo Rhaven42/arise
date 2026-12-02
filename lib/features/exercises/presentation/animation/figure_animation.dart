@@ -91,13 +91,17 @@ class _FigureAnimationState extends ConsumerState<FigureAnimation>
           Positioned.fill(
             child: motion == null
                 ? const SizedBox.shrink()
-                : AnimatedBuilder(
-                    animation: _controller,
-                    builder: (context, _) => CustomPaint(
-                      painter: FigurePainter(
-                        motion: motion,
-                        t: _controller.value,
-                        highlights: widget.highlights,
+                // Calque isolé : seule la démonstration est redessinée à
+                // chaque image, pas la page entière (silhouettes, textes).
+                : RepaintBoundary(
+                    child: AnimatedBuilder(
+                      animation: _controller,
+                      builder: (context, _) => CustomPaint(
+                        painter: FigurePainter(
+                          motion: motion,
+                          t: _controller.value,
+                          highlights: widget.highlights,
+                        ),
                       ),
                     ),
                   ),
