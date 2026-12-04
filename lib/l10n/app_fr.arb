@@ -303,6 +303,10 @@
   },
   "animationPlay": "Lancer l'animation",
   "animationPause": "Mettre l'animation en pause",
+  "motionCueUp": "Monte · expire",
+  "@motionCueUp": {"description": "Phase de montée (effort) d'une répétition, affichée sur la démonstration."},
+  "motionCueDown": "Descends · inspire",
+  "@motionCueDown": {"description": "Phase de descente d'une répétition, affichée sur la démonstration."},
   "exerciseAnimationSemantics": "Animation du mouvement : {name}",
   "@exerciseAnimationSemantics": {
     "placeholders": {

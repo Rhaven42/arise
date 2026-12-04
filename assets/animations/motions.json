@@ -62,7 +62,8 @@
      "shz_f": 1
     }
    }
-  ]
+  ],
+  "cues": true
  },
  "lunge": {
   "view": "side",
@@ -127,7 +128,8 @@
      "shz_f": 1
     }
    }
-  ]
+  ],
+  "cues": true
  },
  "dips": {
   "view": "side",
@@ -202,7 +204,8 @@
     ]
    }
   ],
-  "ground": false
+  "ground": false,
+  "cues": true
  },
  "pull_up": {
   "view": "side",
@@ -277,7 +280,8 @@
     ]
    }
   ],
-  "ground": false
+  "ground": false,
+  "cues": true
  },
  "row": {
   "view": "side",
@@ -342,7 +346,9 @@
      "shz_f": 1
     }
    }
-  ]
+  ],
+  "held": "dumbbell",
+  "cues": true
  },
  "overhead_press": {
   "view": "side",
@@ -407,7 +413,9 @@
      "shz_f": 1
     }
    }
-  ]
+  ],
+  "held": "dumbbell",
+  "cues": true
  },
  "lateral_raise": {
   "view": "front",
@@ -472,7 +480,9 @@
      "shz_f": 1
     }
    }
-  ]
+  ],
+  "held": "dumbbell",
+  "cues": true
  },
  "biceps_curl": {
   "view": "side",
@@ -537,7 +547,9 @@
      "shz_f": 1
     }
    }
-  ]
+  ],
+  "held": "dumbbell",
+  "cues": true
  },
  "romanian_deadlift": {
   "view": "side",
@@ -602,7 +614,9 @@
      "shz_f": 1
     }
    }
-  ]
+  ],
+  "held": "barbell",
+  "cues": true
  },
  "glute_bridge": {
   "view": "side",
@@ -667,7 +681,8 @@
      "shz_f": 1
     }
    }
-  ]
+  ],
+  "cues": true
  },
  "calf_raise": {
   "view": "side",
@@ -732,7 +747,8 @@
      "shz_f": 1
     }
    }
-  ]
+  ],
+  "cues": true
  },
  "plank": {
   "view": "side",
@@ -927,7 +943,8 @@
      "shz_f": 1
     }
    }
-  ]
+  ],
+  "cues": true
  },
  "leg_raise": {
   "view": "side",
@@ -992,7 +1009,8 @@
      "shz_f": 1
     }
    }
-  ]
+  ],
+  "cues": true
  },
  "superman": {
   "view": "side",
@@ -1057,7 +1075,8 @@
      "shz_f": 1
     }
    }
-  ]
+  ],
+  "cues": true
  },
  "burpee": {
   "view": "side",
@@ -1952,7 +1971,8 @@
      "shz_f": 1
     }
    }
-  ]
+  ],
+  "held": "rope"
  },
  "cat_cow": {
   "view": "side",
@@ -3855,7 +3875,8 @@
      "shz_f": 1
     }
    }
-  ]
+  ],
+  "cues": true
  },
  "donkey_kick": {
   "view": "side",
@@ -4370,7 +4391,9 @@
      "shz_f": 1
     }
    }
-  ]
+  ],
+  "held": "dumbbell",
+  "cues": true
  },
  "kettlebell_swing": {
   "view": "side",
@@ -4435,7 +4458,9 @@
      "shz_f": 1
     }
    }
-  ]
+  ],
+  "held": "kettlebell",
+  "cues": true
  },
  "shrug": {
   "view": "front",
@@ -4500,7 +4525,9 @@
      "shz_f": 1
     }
    }
-  ]
+  ],
+  "held": "dumbbell",
+  "cues": true
  },
  "triceps_extension": {
   "view": "side",
@@ -4565,7 +4592,9 @@
      "shz_f": 1
     }
    }
-  ]
+  ],
+  "held": "dumbbell",
+  "cues": true
  },
  "band_pull_apart": {
   "view": "front",
@@ -4630,7 +4659,8 @@
      "shz_f": 1
     }
    }
-  ]
+  ],
+  "held": "band"
  },
  "push_up": {
   "view": "side",
@@ -4815,7 +4845,8 @@
      "shz_f": 1
     }
    }
-  ]
+  ],
+  "cues": true
  },
  "knee_push_up": {
   "view": "side",
@@ -5000,7 +5031,8 @@
      "shz_f": 1
     }
    }
-  ]
+  ],
+  "cues": true
  },
  "incline_push_up": {
   "view": "side",
@@ -5196,7 +5228,8 @@
      0
     ]
    }
-  ]
+  ],
+  "cues": true
  },
  "decline_push_up": {
   "view": "side",
@@ -5392,7 +5425,8 @@
      0
     ]
    }
-  ]
+  ],
+  "cues": true
  },
  "pike_push_up": {
   "view": "side",
@@ -5577,7 +5611,8 @@
      "shz_f": 1
     }
    }
-  ]
+  ],
+  "cues": true
  },
  "inverted_row": {
   "view": "side",
@@ -5771,7 +5806,8 @@
      -1.089
     ]
    }
-  ]
+  ],
+  "cues": true
  },
  "bench_dips": {
   "view": "side",
@@ -5847,7 +5883,8 @@
      0
     ]
    }
-  ]
+  ],
+  "cues": true
  },
  "step_up": {
   "view": "side",
@@ -5923,7 +5960,8 @@
      0
     ]
    }
-  ]
+  ],
+  "cues": true
  },
  "bulgarian_split_squat": {
   "view": "side",
@@ -5999,7 +6037,8 @@
      0
     ]
    }
-  ]
+  ],
+  "cues": true
  },
  "hip_thrust": {
   "view": "side",
@@ -6075,7 +6114,8 @@
      0
     ]
    }
-  ]
+  ],
+  "cues": true
  },
  "bicycle_crunch": {
   "view": "side",
@@ -6395,7 +6435,8 @@
      "shz_f": 1
     }
    }
-  ]
+  ],
+  "cues": true
  },
  "goblet_squat": {
   "view": "side",
@@ -6460,7 +6501,9 @@
      "shz_f": 1
     }
    }
-  ]
+  ],
+  "held": "kettlebell",
+  "cues": true
  },
  "front_raise": {
   "view": "side",
@@ -6525,7 +6568,9 @@
      "shz_f": 1
     }
    }
-  ]
+  ],
+  "held": "dumbbell",
+  "cues": true
  },
  "good_morning": {
   "view": "side",
@@ -6590,7 +6635,8 @@
      "shz_f": 1
     }
    }
-  ]
+  ],
+  "cues": true
  },
  "deadlift": {
   "view": "side",
@@ -6655,7 +6701,9 @@
      "shz_f": 1
     }
    }
-  ]
+  ],
+  "held": "barbell",
+  "cues": true
  },
  "floor_press": {
   "view": "side",
@@ -6720,7 +6768,9 @@
      "shz_f": 1
     }
    }
-  ]
+  ],
+  "held": "dumbbell",
+  "cues": true
  },
  "reverse_crunch": {
   "view": "side",
@@ -6785,7 +6835,8 @@
      "shz_f": 1
     }
    }
-  ]
+  ],
+  "cues": true
  },
  "tibialis_raise": {
   "view": "side",
@@ -6915,7 +6966,8 @@
      "shz_f": 1
     }
    }
-  ]
+  ],
+  "cues": true
  },
  "bear_crawl": {
   "view": "side",

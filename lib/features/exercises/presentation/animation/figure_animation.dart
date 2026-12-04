@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:arise/core/anatomy/muscle.dart';
 import 'package:arise/core/theme/arise_colors.dart';
 import 'package:arise/features/exercises/presentation/animation/figure_motion.dart';
+import 'package:arise/features/exercises/presentation/animation/motion_cues.dart';
 import 'package:arise/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -106,6 +107,20 @@ class _FigureAnimationState extends ConsumerState<FigureAnimation>
                     ),
                   ),
           ),
+          // Phase de la répétition, synchronisée avec le mannequin.
+          if (motion != null && !reduceMotion)
+            if (MotionCues.of(motion) case final cues?)
+              Positioned(
+                left: 4,
+                top: 4,
+                child: ExcludeSemantics(
+                  child: AnimatedBuilder(
+                    animation: _controller,
+                    builder: (context, _) =>
+                        _CueChip(phase: cues.phaseAt(_controller.value)),
+                  ),
+                ),
+              ),
           if (motion != null && !reduceMotion)
             Positioned(
               right: 0,
@@ -121,6 +136,50 @@ class _FigureAnimationState extends ConsumerState<FigureAnimation>
               ),
             ),
         ],
+      ),
+    );
+  }
+}
+
+/// Consigne de la phase en cours : descente en inspirant, montée en
+/// expirant.
+class _CueChip extends StatelessWidget {
+  const _CueChip({required this.phase});
+
+  final MotionPhase phase;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final up = phase == MotionPhase.up;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: AriseColors.abyss.withValues(alpha: 0.75),
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(
+          color: (up ? AriseColors.gold : AriseColors.mana).withValues(
+            alpha: 0.7,
+          ),
+        ),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              up ? Icons.arrow_upward : Icons.arrow_downward,
+              size: 16,
+              color: up ? AriseColors.goldBright : AriseColors.manaBright,
+            ),
+            const SizedBox(width: 4),
+            Text(
+              up ? l10n.motionCueUp : l10n.motionCueDown,
+              style: Theme.of(context).textTheme.labelMedium
+                  ?.copyWith(color: AriseColors.parchment),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -161,6 +220,25 @@ class FigurePainter extends CustomPainter {
               radius: FigureProportions.headRadius + 0.03,
             ),
           );
+        }
+      }
+      // Matériel tenu : disque de la barre ou poids autour des mains.
+      final heldRadius = switch (motion.held) {
+        HeldItem.barbell => _plateRadius,
+        HeldItem.kettlebell => 0.2,
+        HeldItem.dumbbell => 0.09,
+        HeldItem.band || HeldItem.rope || null => 0.0,
+      };
+      if (heldRadius > 0) {
+        for (var i = 0; i < samples; i++) {
+          final pose = motion.poseAt(i / samples);
+          final j = computeJoints(pose.angles, motion.view, pose.root);
+          for (final hand in const ['hand_n', 'hand_f']) {
+            final p = j[hand]!;
+            include(
+              Rect.fromCircle(center: Offset(p.x, p.y), radius: heldRadius),
+            );
+          }
         }
       }
       for (final prop in motion.props) {
@@ -420,16 +498,34 @@ class FigurePainter extends CustomPainter {
             stops: const [0, 0.45, 1],
           ).createShader(Rect.fromPoints(lightFrom, lightTo)),
       );
+    // Muscle secondaire : rayures, comme sur les silhouettes (lisible
+    // sans distinguer les couleurs).
+    if (role == MuscleRole.secondary) {
+      final bounds = path.getBounds();
+      final stripe = Paint()
+        ..strokeWidth = 0.014 * scale
+        ..color = AriseColors.muscleSecondaryPattern.withValues(
+          alpha: far ? 0.35 : 0.55,
+        );
+      final gap = 0.045 * scale;
+      canvas
+        ..save()
+        ..clipPath(path);
+      for (var x = bounds.left - bounds.height; x < bounds.right; x += gap) {
+        canvas.drawLine(
+          Offset(x, bounds.bottom),
+          Offset(x + bounds.height, bounds.top),
+          stripe,
+        );
+      }
+      canvas.restore();
+    }
   }
 
   Color _segmentColor(FigureSegment segment, {required bool far}) {
     final base = switch (segmentRole(segment, highlights)) {
       MuscleRole.primary => AriseColors.musclePrimary,
-      MuscleRole.secondary => Color.lerp(
-        AriseColors.parchment,
-        AriseColors.muscleSecondary,
-        0.75,
-      )!,
+      MuscleRole.secondary => AriseColors.muscleSecondary,
       null => AriseColors.parchment,
     };
     return far ? Color.lerp(base, AriseColors.abyss, 0.45)! : base;
@@ -566,6 +662,9 @@ class FigurePainter extends CustomPainter {
     // Côté éloigné d'abord, assombri.
     leg('f', far: side);
     arm('f', far: side);
+    // Haltère ou kettlebell de la main éloignée (de profil seulement : la
+    // barre et l'élastique relient les deux mains).
+    if (side) _heldAt(canvas, j, 'f', at, scale, far: true);
 
     // Tronc : de profil, poitrine et ventre devant, fessiers et dos
     // derrière ; de face, épaules larges et taille marquée.
@@ -640,7 +739,183 @@ class FigurePainter extends CustomPainter {
       Paint()..color = _skin(far: false),
     );
     _head(canvas, j, at, scale);
+    if (!side) _heldAt(canvas, j, 'f', at, scale, far: false);
+    _heldAt(canvas, j, 'n', at, scale, far: false);
     arm('n', far: false);
+  }
+
+  /// Rayon d'un disque de barre (45 cm de diamètre).
+  static const double _plateRadius = 0.2;
+
+  /// Matériel tenu par la main [k] : dessiné sous la main, qui le saisit.
+  void _heldAt(
+    Canvas canvas,
+    Map<String, Point2> j,
+    String k,
+    Offset Function(Point2) at,
+    double scale, {
+    required bool far,
+  }) {
+    final hand = at(j['hand_$k']!);
+    Color shade(Color c) => far ? Color.lerp(c, AriseColors.abyss, 0.45)! : c;
+    final outline = Paint()..color = AriseColors.abyss;
+    switch (motion.held) {
+      case HeldItem.dumbbell:
+        // Haltère vu de bout : disque de fonte cerclé.
+        final r = 0.07 * scale;
+        canvas
+          ..drawCircle(hand, r + 0.012 * scale, outline)
+          ..drawCircle(hand, r, Paint()..color = shade(AriseColors.stone))
+          ..drawCircle(
+            hand,
+            r * 0.55,
+            Paint()..color = shade(AriseColors.stoneLight),
+          );
+      case HeldItem.barbell:
+        // Barre vue de bout : un seul grand disque, côté proche.
+        if (k != 'n') return;
+        final r = _plateRadius * scale;
+        canvas
+          ..drawCircle(hand, r + 0.014 * scale, outline)
+          ..drawCircle(
+            hand,
+            r,
+            Paint()
+              ..shader = RadialGradient(
+                center: const Alignment(-0.3, -0.4),
+                colors: [AriseColors.stoneLight, AriseColors.stone],
+              ).createShader(Rect.fromCircle(center: hand, radius: r)),
+          )
+          ..drawCircle(
+            hand,
+            r * 0.72,
+            Paint()
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 0.012 * scale
+              ..color = AriseColors.abyss.withValues(alpha: 0.6),
+          )
+          ..drawCircle(hand, r * 0.22, outline)
+          ..drawCircle(hand, r * 0.15, Paint()..color = AriseColors.coinSilver);
+      case HeldItem.kettlebell:
+        // De face, une seule kettlebell tenue à deux mains.
+        if (motion.view == MotionView.front && k != 'n') return;
+        final elbow = at(j['elbow_$k']!);
+        final arm = hand - elbow;
+        final along = arm / math.max(arm.distance, 1e-6);
+        // Bras tendu vers le bas (swing) : la cloche prolonge le bras ;
+        // sinon (goblet) elle pend sous les mains.
+        final dir = along.dy > 0.3 ? along : const Offset(0, 1);
+        final r = 0.08 * scale;
+        final c = hand + dir * 0.1 * scale;
+        canvas
+          ..drawCircle(
+            hand + dir * 0.02 * scale,
+            0.04 * scale,
+            Paint()
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 0.03 * scale
+              ..color = AriseColors.abyss,
+          )
+          ..drawCircle(c, r + 0.012 * scale, outline)
+          ..drawCircle(
+            c,
+            r,
+            Paint()
+              ..shader = RadialGradient(
+                center: const Alignment(-0.3, -0.4),
+                colors: [
+                  shade(AriseColors.stoneLight),
+                  shade(AriseColors.abyss),
+                ],
+              ).createShader(Rect.fromCircle(center: c, radius: r)),
+          );
+      case HeldItem.band:
+        if (k != 'n') return;
+        _strap(canvas, hand, at(j['hand_f']!), scale, AriseColors.danger);
+      case HeldItem.rope:
+        if (k != 'n') return;
+        _rope(canvas, j, at, scale);
+      case null:
+        return;
+    }
+  }
+
+  /// Élastique tendu entre les deux mains.
+  void _strap(Canvas canvas, Offset a, Offset b, double scale, Color color) {
+    canvas
+      ..drawLine(
+        a,
+        b,
+        Paint()
+          ..strokeWidth = 0.04 * scale
+          ..strokeCap = StrokeCap.round
+          ..color = AriseColors.abyss,
+      )
+      ..drawLine(
+        a,
+        b,
+        Paint()
+          ..strokeWidth = 0.022 * scale
+          ..strokeCap = StrokeCap.round
+          ..color = color,
+      );
+  }
+
+  /// Corde à sauter : elle passe sous les pieds quand le corps est au plus
+  /// haut, au-dessus de la tête entre deux sauts.
+  void _rope(
+    Canvas canvas,
+    Map<String, Point2> j,
+    Offset Function(Point2) at,
+    double scale,
+  ) {
+    final a = at(j['hand_n']!);
+    final b = at(j['hand_f']!);
+    final top = at(j['head']!).dy - 0.2 * scale;
+    final bottom =
+        math.max(at(j['ankle_n']!).dy, at(j['ankle_f']!).dy) + 0.08 * scale;
+    final hands = (a.dy + b.dy) / 2;
+    // Phase alignée sur le saut : au plus haut, la corde est sous les pieds.
+    final phase = 2 * math.pi * (t - _highestT(motion));
+    final k = math.cos(phase);
+    final y = k > 0 ? hands + (bottom - hands) * k : hands + (hands - top) * k;
+    // Point de contrôle d'une courbe qui passe par y à mi-chemin.
+    final control = Offset((a.dx + b.dx) / 2, 2 * y - hands);
+    final path = Path()
+      ..moveTo(a.dx, a.dy)
+      ..quadraticBezierTo(control.dx, control.dy, b.dx, b.dy);
+    for (final (width, color) in [
+      (0.03, AriseColors.abyss),
+      (0.014, AriseColors.gold),
+    ]) {
+      canvas.drawPath(
+        path,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = width * scale
+          ..strokeCap = StrokeCap.round
+          ..color = color,
+      );
+    }
+  }
+
+  static final Map<FigureMotion, double> _highestCache = Map.identity();
+
+  /// Instant du cycle où le bassin est le plus haut.
+  static double _highestT(FigureMotion motion) {
+    return _highestCache.putIfAbsent(motion, () {
+      const samples = 48;
+      var best = 0.0;
+      var bestY = double.infinity;
+      for (var i = 0; i < samples; i++) {
+        final y = motion.poseAt(i / samples).root.y;
+        if (y < bestY) {
+          bestY = y;
+          best = i / samples;
+        }
+      }
+      return best;
+    });
   }
 
   void _head(

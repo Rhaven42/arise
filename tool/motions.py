@@ -652,6 +652,41 @@ MOTIONS["chest_stretch"]["props"] = [_wall(MOTIONS["chest_stretch"], "hand_n", -
 # Angles en degrés (les autres réglages sont des longueurs).
 ANGLE_KEYS = [a for a in DEFAULT if a not in ("sl", "tz", "shz_n", "shz_f")]
 
+# Matériel tenu en main pendant le mouvement (dessiné dans l'application) :
+# haltères, barre, kettlebell, élastique ou corde à sauter.
+HELD = {
+    "row": "dumbbell",
+    "overhead_press": "dumbbell",
+    "lateral_raise": "dumbbell",
+    "biceps_curl": "dumbbell",
+    "reverse_fly": "dumbbell",
+    "shrug": "dumbbell",
+    "triceps_extension": "dumbbell",
+    "front_raise": "dumbbell",
+    "floor_press": "dumbbell",
+    "romanian_deadlift": "barbell",
+    "deadlift": "barbell",
+    "goblet_squat": "kettlebell",
+    "kettlebell_swing": "kettlebell",
+    "band_pull_apart": "band",
+    "jump_rope": "rope",
+}
+
+# Mouvements de renforcement : la démonstration affiche la phase en cours
+# (descente en inspirant, montée en expirant pendant l'effort).
+CUES = {
+    "squat", "lunge", "dips", "pull_up", "overhead_press", "lateral_raise",
+    "biceps_curl", "romanian_deadlift", "glute_bridge", "crunch", "leg_raise",
+    "superman", "single_leg_glute_bridge", "triceps_extension", "push_up",
+    "knee_push_up", "incline_push_up", "decline_push_up", "pike_push_up",
+    "inverted_row", "bench_dips", "step_up", "bulgarian_split_squat",
+    "hip_thrust", "sumo_squat", "goblet_squat", "front_raise", "good_morning",
+    "deadlift", "floor_press", "reverse_crunch", "side_lying_leg_raise",
+    "row", "calf_raise", "reverse_fly", "shrug",
+    "kettlebell_swing",
+}
+
+
 def export():
     out = {}
     for mid, m in MOTIONS.items():
@@ -678,6 +713,10 @@ def export():
             out[mid]["props"] = m["props"]
         if m.get("ground") is False:
             out[mid]["ground"] = False
+        if mid in HELD:
+            out[mid]["held"] = HELD[mid]
+        if mid in CUES:
+            out[mid]["cues"] = True
     return out
 
 def draw_sheet(data, path):
