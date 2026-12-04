@@ -77,7 +77,12 @@ void main() {
     await tester.tap(find.text('Nom & fiche'));
     await tester.pump(const Duration(seconds: 1));
     await tester.tap(find.text('Valider le personnage'));
-    await tester.pump(const Duration(seconds: 3));
+    // La Fenêtre du Système arrive après l'enregistrement du personnage.
+    for (var i = 0; i < 100; i++) {
+      if (find.byIcon(Icons.settings_outlined).evaluate().isNotEmpty) break;
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await tester.pump(const Duration(seconds: 1));
     debugPrint('capture 07_fenetre_du_systeme');
     await binding.takeScreenshot('07_fenetre_du_systeme');
 
