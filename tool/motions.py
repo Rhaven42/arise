@@ -311,10 +311,10 @@ MOTIONS = {
         kf(dict(ua_n=102, fa_n=92, ua_f=102, fa_f=92), "root", hold=0.3),
         kf(dict(ua_n=90, fa_n=78, ua_f=90, fa_f=78), "root", hold=0.3)]),
     "hip_circles": dict(view="front", keys=[
-        kf(dict(t=188, ua_n=-35, fa_n=60, ua_f=-35, fa_f=60, th_n=-8, sh_n=-8, th_f=8, sh_f=8), "ankle_n", (0, 0), hold=0.8),
-        kf(dict(t=180, ua_n=-35, fa_n=60, ua_f=-35, fa_f=60, th_n=0, sh_n=0, th_f=0, sh_f=0, sl=0.02), "ankle_n", (0, 0), hold=0.8),
-        kf(dict(t=172, ua_n=-35, fa_n=60, ua_f=-35, fa_f=60, th_n=8, sh_n=8, th_f=-8, sh_f=-8), "ankle_n", (0, 0), hold=0.8),
-        kf(dict(t=180, ua_n=-35, fa_n=60, ua_f=-35, fa_f=60, th_n=0, sh_n=0, th_f=0, sh_f=0), "ankle_n", (0, 0), hold=0.8)]),
+        kf(dict(t=188, ua_n=40, fa_n=-55, ua_f=40, fa_f=-55, th_n=-8, sh_n=-8, th_f=8, sh_f=8), "ankle_n", (0, 0), hold=0.8),
+        kf(dict(t=180, ua_n=40, fa_n=-55, ua_f=40, fa_f=-55, th_n=0, sh_n=0, th_f=0, sh_f=0, sl=0.02), "ankle_n", (0, 0), hold=0.8),
+        kf(dict(t=172, ua_n=40, fa_n=-55, ua_f=40, fa_f=-55, th_n=8, sh_n=8, th_f=-8, sh_f=-8), "ankle_n", (0, 0), hold=0.8),
+        kf(dict(t=180, ua_n=40, fa_n=-55, ua_f=40, fa_f=-55, th_n=0, sh_n=0, th_f=0, sh_f=0), "ankle_n", (0, 0), hold=0.8)]),
     "deep_squat_hold": dict(view="side", keys=[
         kf(dict(t=150, th_n=105, sh_n=-28, th_f=105, sh_f=-28, ua_n=70, fa_n=120, ua_f=70, fa_f=120), hold=2),
         kf(dict(t=154, th_n=108, sh_n=-30, th_f=108, sh_f=-30, ua_n=72, fa_n=122, ua_f=72, fa_f=122), hold=2)]),

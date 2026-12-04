@@ -659,9 +659,38 @@ class FigurePainter extends CustomPainter {
         ..drawCircle(hand, r, Paint()..color = _skin(far: far));
     }
 
+    void shoulders() {
+      for (final k in side ? const ['n'] : const ['n', 'f']) {
+        final c = at(j['shoulder_$k']!);
+        // De face, épaules plus petites (pas d'effet d'épaulettes).
+        final r = (side ? 0.075 : 0.06) * scale * _bulk;
+        canvas
+          ..drawCircle(c, r + 0.015 * scale, Paint()..color = AriseColors.abyss)
+          ..drawCircle(
+            c,
+            r,
+            Paint()
+              ..shader = RadialGradient(
+                center: const Alignment(-0.3, -0.4),
+                colors: [
+                  Color.lerp(
+                    _segmentColor(FigureSegment.shoulder, far: false),
+                    Colors.white,
+                    0.25,
+                  )!,
+                  _segmentColor(FigureSegment.shoulder, far: false),
+                ],
+              ).createShader(Rect.fromCircle(center: c, radius: r)),
+          );
+      }
+    }
+
     // Côté éloigné d'abord, assombri.
     leg('f', far: side);
-    arm('f', far: side);
+    // De face, les deux jambes partent sous le bassin, symétriques.
+    if (!side) leg('n', far: false);
+    // De face, les deux bras sont devant le tronc (dessinés plus loin).
+    if (side) arm('f', far: true);
     // Haltère ou kettlebell de la main éloignée (de profil seulement : la
     // barre et l'élastique relient les deux mains).
     if (side) _heldAt(canvas, j, 'f', at, scale, far: true);
@@ -674,7 +703,18 @@ class FigurePainter extends CustomPainter {
     final torsoBack = side
         ? const [0.13, 0.1, 0.085, 0.1, 0.115, 0.1, 0.065]
         : torsoFront;
-    final torsoPath = _shape(root, neck, s(torsoFront), s(torsoBack), facing);
+    // De face, le tronc s'arrête à la taille : le short dessine le bassin
+    // (pas de bas arrondi qui ferait penser à des fesses).
+    final torsoStart = side || !_hipsAcross(j, at)
+        ? root
+        : root + (neck - root) * 0.18;
+    final torsoPath = _shape(
+      torsoStart,
+      neck,
+      s(torsoFront),
+      s(torsoBack),
+      facing,
+    );
     final mid = (root + neck) / 2;
     final role =
         segmentRole(FigureSegment.torso, highlights) ??
@@ -699,34 +739,17 @@ class FigurePainter extends CustomPainter {
       s(side ? const [0.135, 0.105] : const [0.125, 0.112]),
       facing,
     );
-    canvas.drawPath(
-      shorts,
-      Paint()..color = AriseColors.wood.withValues(alpha: 0.85),
-    );
-    // Épaules (deltoïdes).
-    for (final k in side ? const ['n'] : const ['n', 'f']) {
-      final c = at(j['shoulder_$k']!);
-      final r = 0.075 * scale * _bulk;
-      canvas
-        ..drawCircle(c, r + 0.015 * scale, Paint()..color = AriseColors.abyss)
-        ..drawCircle(
-          c,
-          r,
-          Paint()
-            ..shader = RadialGradient(
-              center: const Alignment(-0.3, -0.4),
-              colors: [
-                Color.lerp(
-                  _segmentColor(FigureSegment.shoulder, far: false),
-                  Colors.white,
-                  0.25,
-                )!,
-                _segmentColor(FigureSegment.shoulder, far: false),
-              ],
-            ).createShader(Rect.fromCircle(center: c, radius: r)),
-        );
+    final shortsPaint = Paint()
+      ..color = AriseColors.wood.withValues(alpha: side ? 0.85 : 1);
+    if (side || !_hipsAcross(j, at)) {
+      canvas.drawPath(shorts, shortsPaint);
+    } else {
+      _frontShorts(canvas, j, at, scale, shortsPaint);
     }
-    leg('n', far: false);
+    // Épaules (deltoïdes) : de profil sous le bras proche ; de face
+    // par-dessus les deux bras, pour que les deux côtés soient pareils.
+    if (side) shoulders();
+    if (side) leg('n', far: false);
     // Cou.
     canvas.drawPath(
       _shape(
@@ -740,8 +763,99 @@ class FigurePainter extends CustomPainter {
     );
     _head(canvas, j, at, scale);
     if (!side) _heldAt(canvas, j, 'f', at, scale, far: false);
-    _heldAt(canvas, j, 'n', at, scale, far: false);
+    if (motion.held != HeldItem.kettlebell) {
+      _heldAt(canvas, j, 'n', at, scale, far: false);
+    }
+    if (!side) arm('f', far: false);
     arm('n', far: false);
+    if (!side) shoulders();
+    // Kettlebell tenue devant le corps (goblet) ou au bout des bras.
+    if (motion.held == HeldItem.kettlebell) {
+      _heldAt(canvas, j, 'n', at, scale, far: false);
+    }
+  }
+
+  /// Vrai si les hanches sont de part et d'autre de la colonne (corps vu
+  /// de face) ; faux couché sur le côté, où elles sont dans l'axe du corps.
+  static bool _hipsAcross(Map<String, Point2> j, Offset Function(Point2) at) {
+    final root = at(j['root']!);
+    final up = at(j['neck']!) - root;
+    final toHip = at(j['hip_n']!) - root;
+    final along =
+        (toHip.dx * up.dx + toHip.dy * up.dy).abs() /
+        math.max(up.distance, 1e-6);
+    return along < toHip.distance * 0.5;
+  }
+
+  /// Short vu de face : ceinture droite, couture au milieu, jambes du
+  /// short ouvertes sur le haut des cuisses.
+  void _frontShorts(
+    Canvas canvas,
+    Map<String, Point2> j,
+    Offset Function(Point2) at,
+    double scale,
+    Paint fill,
+  ) {
+    final root = at(j['root']!);
+    final neck = at(j['neck']!);
+    final up = (neck - root) / math.max((neck - root).distance, 1e-6);
+    final across = Offset(-up.dy, up.dx);
+    final waist = root + up * 0.16 * scale;
+    final halfWaist = 0.15 * scale;
+    final crotch = root - up * 0.07 * scale;
+    // Bord d'une jambe du short, à 35 % de la cuisse.
+    (Offset, Offset) hem(String k) {
+      final hip = at(j['hip_$k']!);
+      final knee = at(j['knee_$k']!);
+      final c = hip + (knee - hip) * 0.35;
+      final d = knee - hip;
+      var n = Offset(-d.dy, d.dx) / math.max(d.distance, 1e-6);
+      // Normale tournée vers l'extérieur du corps.
+      final out = (hip - root).dx * across.dx + (hip - root).dy * across.dy;
+      if ((n.dx * across.dx + n.dy * across.dy) * out < 0) n = -n;
+      final w = 0.09 * scale;
+      return (c + n * w, c - n * w);
+    }
+
+    // Côté de chaque hanche le long de la ceinture (corps debout ou couché).
+    final toHip = at(j['hip_n']!) - root;
+    final sideOf = toHip.dx * across.dx + toHip.dy * across.dy >= 0;
+    final (outerA, innerA) = hem(sideOf ? 'n' : 'f');
+    final (outerB, innerB) = hem(sideOf ? 'f' : 'n');
+    final path = Path()
+      ..moveTo((waist + across * halfWaist).dx, (waist + across * halfWaist).dy)
+      ..lineTo(outerA.dx, outerA.dy)
+      ..lineTo(innerA.dx, innerA.dy)
+      ..lineTo(crotch.dx, crotch.dy)
+      ..lineTo(innerB.dx, innerB.dy)
+      ..lineTo(outerB.dx, outerB.dy)
+      ..lineTo((waist - across * halfWaist).dx, (waist - across * halfWaist).dy)
+      ..close();
+    canvas
+      ..drawPath(
+        path,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 0.03 * scale
+          ..strokeJoin = StrokeJoin.round
+          ..color = AriseColors.abyss,
+      )
+      ..drawPath(path, fill)
+      // Ceinture et couture du milieu.
+      ..drawLine(
+        waist + across * halfWaist - up * 0.03 * scale,
+        waist - across * halfWaist - up * 0.03 * scale,
+        Paint()
+          ..strokeWidth = 0.012 * scale
+          ..color = AriseColors.woodLight,
+      )
+      ..drawLine(
+        waist - up * 0.03 * scale,
+        crotch + up * 0.02 * scale,
+        Paint()
+          ..strokeWidth = 0.008 * scale
+          ..color = AriseColors.abyss.withValues(alpha: 0.6),
+      );
   }
 
   /// Rayon d'un disque de barre (45 cm de diamètre).
@@ -762,14 +876,28 @@ class FigurePainter extends CustomPainter {
     switch (motion.held) {
       case HeldItem.dumbbell:
         // Haltère vu de bout : disque de fonte cerclé.
-        final r = 0.07 * scale;
+        final r = 0.085 * scale;
         canvas
-          ..drawCircle(hand, r + 0.012 * scale, outline)
-          ..drawCircle(hand, r, Paint()..color = shade(AriseColors.stone))
+          ..drawCircle(hand, r + 0.014 * scale, outline)
           ..drawCircle(
             hand,
-            r * 0.55,
-            Paint()..color = shade(AriseColors.stoneLight),
+            r,
+            Paint()
+              ..shader = RadialGradient(
+                center: const Alignment(-0.3, -0.4),
+                colors: [
+                  shade(AriseColors.coinSilver),
+                  shade(AriseColors.stoneLight),
+                ],
+              ).createShader(Rect.fromCircle(center: hand, radius: r)),
+          )
+          ..drawCircle(
+            hand,
+            r * 0.6,
+            Paint()
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 0.01 * scale
+              ..color = AriseColors.abyss.withValues(alpha: 0.5),
           );
       case HeldItem.barbell:
         // Barre vue de bout : un seul grand disque, côté proche.
@@ -798,15 +926,16 @@ class FigurePainter extends CustomPainter {
           ..drawCircle(hand, r * 0.15, Paint()..color = AriseColors.coinSilver);
       case HeldItem.kettlebell:
         // De face, une seule kettlebell tenue à deux mains.
-        if (motion.view == MotionView.front && k != 'n') return;
+        // Une seule kettlebell, tenue à deux mains.
+        if (k != 'n') return;
         final elbow = at(j['elbow_$k']!);
         final arm = hand - elbow;
         final along = arm / math.max(arm.distance, 1e-6);
         // Bras tendu vers le bas (swing) : la cloche prolonge le bras ;
         // sinon (goblet) elle pend sous les mains.
         final dir = along.dy > 0.3 ? along : const Offset(0, 1);
-        final r = 0.08 * scale;
-        final c = hand + dir * 0.1 * scale;
+        final r = 0.085 * scale;
+        final c = hand + dir * 0.11 * scale;
         canvas
           ..drawCircle(
             hand + dir * 0.02 * scale,
@@ -814,9 +943,9 @@ class FigurePainter extends CustomPainter {
             Paint()
               ..style = PaintingStyle.stroke
               ..strokeWidth = 0.03 * scale
-              ..color = AriseColors.abyss,
+              ..color = shade(AriseColors.coinSilver),
           )
-          ..drawCircle(c, r + 0.012 * scale, outline)
+          ..drawCircle(c, r + 0.014 * scale, outline)
           ..drawCircle(
             c,
             r,
@@ -824,8 +953,8 @@ class FigurePainter extends CustomPainter {
               ..shader = RadialGradient(
                 center: const Alignment(-0.3, -0.4),
                 colors: [
-                  shade(AriseColors.stoneLight),
-                  shade(AriseColors.abyss),
+                  shade(AriseColors.coinSilver),
+                  shade(AriseColors.stone),
                 ],
               ).createShader(Rect.fromCircle(center: c, radius: r)),
           );
