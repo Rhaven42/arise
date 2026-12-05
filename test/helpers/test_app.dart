@@ -11,6 +11,7 @@ import 'package:arise/core/router/app_router.dart';
 import 'package:arise/core/utils/clock.dart';
 import 'package:arise/features/account/presentation/account_providers.dart';
 import 'package:arise/features/avatar/presentation/character_renderer.dart';
+import 'package:arise/features/avatar/presentation/hair_fit_providers.dart';
 import 'package:arise/features/backup/presentation/backup_controller.dart';
 import 'package:arise/features/character_creation/presentation/character_providers.dart';
 import 'package:arise/features/exercises/data/asset_exercise_catalog_repository.dart';
@@ -31,6 +32,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'fake_accounts.dart';
 import 'fake_backup_file_gateway.dart';
 import 'fake_character_renderer.dart';
+import 'fake_hair_fit_store.dart';
 import 'fake_health_source.dart';
 import 'fake_music_player.dart';
 import 'fake_reminder_scheduler.dart';
@@ -86,6 +88,7 @@ ProviderContainer createTestContainer({
   FakeAccountRepository? accounts,
   FakeAccountStorage? accountStorage,
   FakeHealthSource? health,
+  FakeHairFitStore? hairFits,
 }) {
   return ProviderContainer.test(
     overrides: [
@@ -114,6 +117,7 @@ ProviderContainer createTestContainer({
       characterRandomProvider.overrideWithValue(Random(7)),
       musicPlayerProvider.overrideWithValue(music ?? FakeMusicPlayer()),
       healthSourceProvider.overrideWithValue(health ?? FakeHealthSource()),
+      hairFitStoreProvider.overrideWithValue(hairFits ?? FakeHairFitStore()),
       exerciseCatalogProvider.overrideWith((_) async => testCatalog),
       figureMotionsProvider.overrideWith((_) async => testMotions),
       bodyShapesProvider.overrideWith((_) async => testBodyShapes),

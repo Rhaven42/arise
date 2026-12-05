@@ -1,3 +1,4 @@
+import 'package:arise/core/config/admin_mode.dart';
 import 'package:arise/core/design_system/demo/design_system_demo_page.dart';
 import 'package:arise/core/design_system/widgets/action_dock.dart';
 import 'package:arise/core/router/app_routes.dart';
@@ -8,6 +9,8 @@ import 'package:arise/features/account/presentation/account_providers.dart';
 import 'package:arise/features/account/presentation/account_settings_page.dart';
 import 'package:arise/features/achievements/presentation/achievements_page.dart';
 import 'package:arise/features/achievements/presentation/hunter_panel.dart';
+import 'package:arise/features/admin/presentation/admin_hair_page.dart';
+import 'package:arise/features/admin/presentation/admin_page.dart';
 import 'package:arise/features/backup/presentation/backup_page.dart';
 import 'package:arise/features/backup/presentation/restore_page.dart';
 import 'package:arise/features/character_creation/presentation/character_creator_page.dart';
@@ -138,6 +141,17 @@ GoRouter appRouter(Ref ref) {
                 path: AppRoutes.accountSettingsSegment,
                 builder: (_, _) => const AccountSettingsPage(),
               ),
+              if (adminMode)
+                GoRoute(
+                  path: AppRoutes.adminSegment,
+                  builder: (_, _) => const AdminPage(),
+                  routes: [
+                    GoRoute(
+                      path: AppRoutes.adminHairSegment,
+                      builder: (_, _) => const AdminHairPage(),
+                    ),
+                  ],
+                ),
             ],
           ),
           GoRoute(

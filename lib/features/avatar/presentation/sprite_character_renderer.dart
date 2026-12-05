@@ -2,8 +2,11 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:ui' as ui;
 
+import 'package:arise/core/config/admin_mode.dart';
+import 'package:arise/features/avatar/data/file_hair_fit_store.dart';
 import 'package:arise/features/avatar/domain/character_appearance.dart';
 import 'package:arise/features/avatar/domain/character_scene.dart';
+import 'package:arise/features/avatar/domain/hair_fit.dart';
 import 'package:arise/features/avatar/domain/sprite_composer.dart';
 import 'package:arise/features/avatar/presentation/character_renderer.dart';
 import 'package:arise/l10n/generated/app_localizations.dart';
@@ -38,9 +41,26 @@ class SpriteAtlas {
 
   static Future<SpriteAtlas>? _instance;
 
+  /// Retouches des coiffures en vigueur : celles livrées avec l'appli
+  /// (`hair_fits.json`), plus celles du mode admin. Les personnages affichés
+  /// se redessinent quand elles changent.
+  static final ValueNotifier<HairFits> hairFits = ValueNotifier(
+    const HairFits(),
+  );
+
+  /// Retouches livrées avec l'appli.
+  static HairFits shippedHairFits = const HairFits();
+
   /// Atlas partagé (chargé au premier appel).
   static Future<SpriteAtlas> load() => _instance ??= () async {
     final json = await rootBundle.loadString('$spritesFolder/sprites.json');
+    final fits = await rootBundle.loadString('$spritesFolder/hair_fits.json');
+    shippedHairFits = HairFits.fromJson(
+      jsonDecode(fits) as Map<String, dynamic>,
+    );
+    hairFits.value = shippedHairFits.merge(
+      adminMode ? await const FileHairFitStore().read() : const HairFits(),
+    );
     return SpriteAtlas._(
       SpriteMeta.fromJson(jsonDecode(json) as Map<String, dynamic>),
     );
@@ -71,7 +91,7 @@ class SpriteAtlas {
 
   /// Personnage assemblé, prêt à peindre.
   Future<ui.Image> render(CharacterAppearance appearance) async {
-    final composer = SpriteComposer(meta);
+    final composer = SpriteComposer(meta, hairFits: hairFits.value);
     final p = composer.paths(appearance);
     Future<RgbaImage?> opt(String? path) async =>
         path == null ? null : await image(path);
@@ -121,8 +141,11 @@ class _SpriteCharacterState extends State<_SpriteCharacter> {
   void initState() {
     super.initState();
     widget.snapshots?.handler = _capture;
+    SpriteAtlas.hairFits.addListener(_refit);
     unawaited(_render());
   }
+
+  void _refit() => unawaited(_render());
 
   @override
   void didUpdateWidget(covariant _SpriteCharacter old) {
@@ -137,6 +160,7 @@ class _SpriteCharacterState extends State<_SpriteCharacter> {
   @override
   void dispose() {
     if (widget.snapshots?.handler == _capture) widget.snapshots?.handler = null;
+    SpriteAtlas.hairFits.removeListener(_refit);
     _image?.dispose();
     super.dispose();
   }

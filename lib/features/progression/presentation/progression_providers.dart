@@ -167,6 +167,13 @@ class ProgressionController extends _$ProgressionController {
     state = AsyncData(ProgressionView(state: next, report: current.report));
   }
 
+  /// Remplace la progression (réglages du mode admin, calculés par les
+  /// règles de `features/admin/domain`).
+  Future<void> replace(ProgressionState next) async {
+    final current = await _current();
+    await _save(next, report: current.report);
+  }
+
   /// Le message du Système a été lu.
   Future<void> dismissReport() async {
     final current = await _current();
