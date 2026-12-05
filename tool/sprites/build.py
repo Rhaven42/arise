@@ -20,7 +20,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(__file__))
 from layers import (CANVAS_H, CANVAS_W, FACE_KEEP_ALPHA, SKIN_ALPHA, beard_face, best_skin,  # noqa: E402
-                    fill_crown, key_layer, load, race_beard_layer, neck_row, outfit_layer, recolor, save)
+                    fill_crown, key_layer, load, race_beard_layer, race_hair_layer, neck_row, outfit_layer, recolor, save)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(HERE, "raw")
@@ -43,7 +43,13 @@ GRIP = {"sword": 0.86, "dagger": 0.8, "scimitar": 0.86, "axe": 0.72, "mace": 0.7
 
 
 # Coiffures par sexe et barbes (raw/hair_mNN, raw/hair_fNN, raw/beard_NN).
-HAIR_COUNT = 14
+HAIR_COUNT = 17
+# Corps dont chaque coiffure est générée sur leur propre visage
+# (raw/hair_<corps>_NN.png) : posée telle quelle dans l'appli, au pixel près
+# sur la tête de la race.
+RACE_HAIR = ["orc_male", "gnome_male", "goblin_male", "minotaur_male", "gnome_female", "goblin_female"]
+# Coiffures retirées, sans version par race.
+RETIRED_HAIR = {"female": {13}}
 BEARD_COUNT = 10
 # Races dont chaque barbe est générée sur leur propre visage (homme).
 RACE_BEARDS = ["dwarf", "gnome", "goblin", "minotaur", "orc"]
@@ -278,6 +284,16 @@ def main() -> None:
                 lay = face
             save(lay, os.path.join(OUT, "beards", race, f"b{i:02d}.png"))
     meta["raceBeards"] = list(RACE_BEARDS)
+    for name in RACE_HAIR:
+        base = load(raw(name))
+        sex = name.rsplit("_", 1)[1]
+        os.makedirs(os.path.join(OUT, "hair", name), exist_ok=True)
+        for i in range(1, HAIR_COUNT + 1):
+            if i in RETIRED_HAIR.get(sex, set()):
+                continue
+            save(race_hair_layer(base, raw(f"hair_{name}_{i:02d}")),
+                 os.path.join(OUT, "hair", name, f"{sex[0]}{i:02d}.png"))
+    meta["raceHair"] = list(RACE_HAIR)
 
     # Tenues par gabarit.
     templates_raw = {}

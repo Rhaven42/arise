@@ -62,6 +62,12 @@ flutter:
     - assets/sprites/
     - assets/sprites/bodies/
     - assets/sprites/hair/
+    - assets/sprites/hair/gnome_female/
+    - assets/sprites/hair/gnome_male/
+    - assets/sprites/hair/goblin_female/
+    - assets/sprites/hair/goblin_male/
+    - assets/sprites/hair/minotaur_male/
+    - assets/sprites/hair/orc_male/
     - assets/sprites/beards/
     - assets/sprites/beards/dwarf/
     - assets/sprites/beards/gnome/

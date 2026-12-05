@@ -559,10 +559,12 @@ def compose(race, sex, skin=None, hair=None, hair_color=(70, 45, 30), beard=None
         place_warp(canvas, lay, head_warp(src, b, canvas.shape[0], True),
                    lambda px: tint_hair(px[:3], ref, beard_color or hair_color), skip=jaw)
     if hair:
-        lay = img(f"hair/{hair}.png")
+        # Coiffure dessinée sur la tête de ce corps : posée telle quelle.
+        own_hair = f"{race}_{sex}" in META.get("raceHair", [])
+        lay = img(f"hair/{race}_{sex}/{hair}.png" if own_hair else f"hair/{hair}.png")
         m = lay[..., 3] > 0
         ref = float(np.median(lum(lay[m, :3])))
-        src = META["hairSources"]["male" if hair[0] == "m" else "female"]
+        src = b if own_hair else META["hairSources"]["male" if hair[0] == "m" else "female"]
 
         def face(x, y):
             # Visage dégagé : pas de mèche sur le centre du visage (comme

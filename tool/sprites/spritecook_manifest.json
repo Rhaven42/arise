@@ -2364,5 +2364,535 @@
   "asset_id": "27992297-ff42-4fac-a612-71e6f62785b2",
   "sha12": "52db67173b5f",
   "label": "scrap_knight small"
+ },
+ "hair_orc_male_02": {
+  "asset_id": "97bd0bd3-03bf-4f88-9e41-38f671329b2f",
+  "sha12": "871231baf240",
+  "label": "coiffure 02 sur orc_male"
+ },
+ "hair_gnome_male_06": {
+  "asset_id": "adfcb0ca-cd2b-42af-bd45-49dec3c42b70",
+  "sha12": "0e77110132c7",
+  "label": "coiffure 06 sur gnome_male"
+ },
+ "hair_m15": {
+  "asset_id": "0ac81473-6e74-4790-9ac6-2996b288cd4d",
+  "sha12": "41863662eeab",
+  "label": "coiffure homme 15"
+ },
+ "hair_m16": {
+  "asset_id": "8a904ce2-7a89-4d8c-8ca0-2c7bbdc08860",
+  "sha12": "77557098f0a8",
+  "label": "coiffure homme 16"
+ },
+ "hair_m17": {
+  "asset_id": "e8c08673-f91d-4bfd-b245-a3180254cb7b",
+  "sha12": "12233c5efd00",
+  "label": "coiffure homme 17"
+ },
+ "hair_f15": {
+  "asset_id": "e5866470-6dcd-43fb-a052-23383b9d0e4c",
+  "sha12": "4f20e9817a94",
+  "label": "coiffure femme 15"
+ },
+ "hair_f16": {
+  "asset_id": "10746a0a-719a-443a-8533-51ef78d4a85b",
+  "sha12": "958eb3ba2571",
+  "label": "coiffure femme 16"
+ },
+ "hair_f17": {
+  "asset_id": "a5e66fe6-2abd-48bb-a796-b6834e557761",
+  "sha12": "f3f879830dad",
+  "label": "coiffure femme 17"
+ },
+ "hair_orc_male_01": {
+  "asset_id": "706706a8-7a6c-459c-962f-778a2a1e6d81",
+  "sha12": "0c59b2d82464",
+  "label": "coiffure 01 sur orc_male"
+ },
+ "hair_orc_male_03": {
+  "asset_id": "59c83082-0abd-4cc6-a397-ea3e7c80c4b4",
+  "sha12": "b672917156a3",
+  "label": "coiffure 03 sur orc_male"
+ },
+ "hair_orc_male_04": {
+  "asset_id": "716a99dc-b6a8-43dd-8293-e9f88680ef28",
+  "sha12": "1b5a8ece942c",
+  "label": "coiffure 04 sur orc_male"
+ },
+ "hair_orc_male_05": {
+  "asset_id": "a2662e3e-f677-46b3-b97a-5ae24929f658",
+  "sha12": "c1cb2245cbb6",
+  "label": "coiffure 05 sur orc_male"
+ },
+ "hair_orc_male_07": {
+  "asset_id": "4861bb84-1ef4-4c9d-962a-20242d12414d",
+  "sha12": "d4d9d1f85113",
+  "label": "coiffure 07 sur orc_male"
+ },
+ "hair_orc_male_08": {
+  "asset_id": "84360a14-7ce8-46f9-8c06-ae9b80ef23da",
+  "sha12": "c319cc430b12",
+  "label": "coiffure 08 sur orc_male"
+ },
+ "hair_orc_male_09": {
+  "asset_id": "a25d861c-53a2-4fa6-b6fb-9647f8f00a50",
+  "sha12": "19b309b68e0e",
+  "label": "coiffure 09 sur orc_male"
+ },
+ "hair_orc_male_10": {
+  "asset_id": "fbba1c88-e73b-4027-bb08-0f1eb92f3275",
+  "sha12": "d83cafd80caa",
+  "label": "coiffure 10 sur orc_male"
+ },
+ "hair_orc_male_11": {
+  "asset_id": "5967f18d-a2f1-4771-a5b0-6b86203950b6",
+  "sha12": "506486e23f31",
+  "label": "coiffure 11 sur orc_male"
+ },
+ "hair_orc_male_12": {
+  "asset_id": "5015ad40-f23b-4ccd-acdb-095207861201",
+  "sha12": "4daa9c1d7cdd",
+  "label": "coiffure 12 sur orc_male"
+ },
+ "hair_orc_male_13": {
+  "asset_id": "e09346ed-060e-4db1-9806-7d0199ee976e",
+  "sha12": "d2c33766e610",
+  "label": "coiffure 13 sur orc_male"
+ },
+ "hair_orc_male_14": {
+  "asset_id": "1dacbb3e-9919-4394-8110-30fccf415675",
+  "sha12": "7dea4f644cde",
+  "label": "coiffure 14 sur orc_male"
+ },
+ "hair_orc_male_15": {
+  "asset_id": "283eb968-cc80-490e-8811-c4142d6b0dcd",
+  "sha12": "6e079ddcf6cb",
+  "label": "coiffure 15 sur orc_male"
+ },
+ "hair_orc_male_16": {
+  "asset_id": "93164e77-3a08-4925-87ee-e1a82849da39",
+  "sha12": "aaf4b21d7c52",
+  "label": "coiffure 16 sur orc_male"
+ },
+ "hair_orc_male_17": {
+  "asset_id": "2aa22831-8d82-441d-aa96-3a1bafda8533",
+  "sha12": "48deabe9574b",
+  "label": "coiffure 17 sur orc_male"
+ },
+ "hair_gnome_male_01": {
+  "asset_id": "58ca52bf-e6a7-4765-a0ac-391966b177b7",
+  "sha12": "8fa89293b2fd",
+  "label": "coiffure 01 sur gnome_male"
+ },
+ "hair_gnome_male_02": {
+  "asset_id": "a9479393-92ef-425e-bb5b-8487f2712cc0",
+  "sha12": "5f69336b27a3",
+  "label": "coiffure 02 sur gnome_male"
+ },
+ "hair_gnome_male_03": {
+  "asset_id": "07da2908-e9ca-4a9a-912f-78c735366e9a",
+  "sha12": "39503d736a05",
+  "label": "coiffure 03 sur gnome_male"
+ },
+ "hair_gnome_male_04": {
+  "asset_id": "1599d79d-367c-4a6a-90c2-642ddc364054",
+  "sha12": "02a78f67bf08",
+  "label": "coiffure 04 sur gnome_male"
+ },
+ "hair_gnome_male_05": {
+  "asset_id": "fa62ec77-8d33-4977-b089-f70f57c07e75",
+  "sha12": "30036a61e4a3",
+  "label": "coiffure 05 sur gnome_male"
+ },
+ "hair_gnome_male_07": {
+  "asset_id": "850492f8-a758-46bc-809a-fb5628ccca8e",
+  "sha12": "97e94d0a7f6d",
+  "label": "coiffure 07 sur gnome_male"
+ },
+ "hair_gnome_male_08": {
+  "asset_id": "6caac2b1-5dae-4f88-9b73-2104401c5fc4",
+  "sha12": "ec541472ddd7",
+  "label": "coiffure 08 sur gnome_male"
+ },
+ "hair_gnome_male_09": {
+  "asset_id": "96d62136-8f1a-4aff-8862-2b0af8dd04e5",
+  "sha12": "26dc3ac56466",
+  "label": "coiffure 09 sur gnome_male"
+ },
+ "hair_gnome_male_10": {
+  "asset_id": "23616e9e-1cc9-464e-a12f-baf8e67864ee",
+  "sha12": "e10da5c8cc2c",
+  "label": "coiffure 10 sur gnome_male"
+ },
+ "hair_gnome_male_11": {
+  "asset_id": "fec38e8c-53da-4879-b97a-0d4ab09a3cde",
+  "sha12": "207e1cd85de2",
+  "label": "coiffure 11 sur gnome_male"
+ },
+ "hair_gnome_male_12": {
+  "asset_id": "be381689-fc3d-4200-85e2-aff0645fb602",
+  "sha12": "76997680cf57",
+  "label": "coiffure 12 sur gnome_male"
+ },
+ "hair_gnome_male_13": {
+  "asset_id": "e3c74635-28a2-4e6c-b500-a824e14764d1",
+  "sha12": "c183cdfc257b",
+  "label": "coiffure 13 sur gnome_male"
+ },
+ "hair_gnome_male_14": {
+  "asset_id": "fb261b68-440d-4415-8458-8caa910445b0",
+  "sha12": "18fe8bc845ca",
+  "label": "coiffure 14 sur gnome_male"
+ },
+ "hair_gnome_male_15": {
+  "asset_id": "52d2d11e-9045-46fc-a167-e5aecedc665e",
+  "sha12": "95b40c2c11f2",
+  "label": "coiffure 15 sur gnome_male"
+ },
+ "hair_gnome_male_16": {
+  "asset_id": "d72c7a74-531e-43e5-9db9-b324f50f766b",
+  "sha12": "7207f5dee1c1",
+  "label": "coiffure 16 sur gnome_male"
+ },
+ "hair_gnome_male_17": {
+  "asset_id": "a278e357-84cb-45b3-ad8e-0b2edb163aa3",
+  "sha12": "68bc032b227b",
+  "label": "coiffure 17 sur gnome_male"
+ },
+ "hair_goblin_male_01": {
+  "asset_id": "2ab67afd-f006-4535-b8ae-8ee303c4dd48",
+  "sha12": "75dda48be6e6",
+  "label": "coiffure 01 sur goblin_male"
+ },
+ "hair_goblin_male_02": {
+  "asset_id": "d9cc4243-d832-4114-b574-6019c3c9549d",
+  "sha12": "d544d0829a26",
+  "label": "coiffure 02 sur goblin_male"
+ },
+ "hair_goblin_male_03": {
+  "asset_id": "ff144dca-27d7-40d1-a4f5-fa1c470cfb7f",
+  "sha12": "9ff8e5ce628a",
+  "label": "coiffure 03 sur goblin_male"
+ },
+ "hair_goblin_male_04": {
+  "asset_id": "603af60a-4eb1-4132-82df-aba7934f4450",
+  "sha12": "dcd474366ac0",
+  "label": "coiffure 04 sur goblin_male"
+ },
+ "hair_goblin_male_05": {
+  "asset_id": "f541fb7f-a747-45dd-bd48-65fb71069547",
+  "sha12": "d37ae7f3e475",
+  "label": "coiffure 05 sur goblin_male"
+ },
+ "hair_goblin_male_06": {
+  "asset_id": "83201da7-9212-4be8-94f1-599bf78253f1",
+  "sha12": "7fe9f6f19135",
+  "label": "coiffure 06 sur goblin_male"
+ },
+ "hair_goblin_male_07": {
+  "asset_id": "b683bfc2-d6ac-4328-8322-b0e1ef6d5478",
+  "sha12": "c9dc64f10bcf",
+  "label": "coiffure 07 sur goblin_male"
+ },
+ "hair_goblin_male_08": {
+  "asset_id": "cdde633f-8175-41f5-8f3c-ee3da7577543",
+  "sha12": "c9ce03700222",
+  "label": "coiffure 08 sur goblin_male"
+ },
+ "hair_goblin_male_09": {
+  "asset_id": "b354b450-1036-4464-a8ed-b386f61ee264",
+  "sha12": "0034138b41eb",
+  "label": "coiffure 09 sur goblin_male"
+ },
+ "hair_goblin_male_10": {
+  "asset_id": "261a130d-b71c-44f3-85bc-0f88c8ff2671",
+  "sha12": "cb4aa868fabf",
+  "label": "coiffure 10 sur goblin_male"
+ },
+ "hair_goblin_male_11": {
+  "asset_id": "765ee7b4-b161-4de7-a2da-82ad7c012490",
+  "sha12": "8c7b9c5f1529",
+  "label": "coiffure 11 sur goblin_male"
+ },
+ "hair_goblin_male_12": {
+  "asset_id": "23321923-0598-4817-8729-a55084978b83",
+  "sha12": "6ddfddaeb46d",
+  "label": "coiffure 12 sur goblin_male"
+ },
+ "hair_goblin_male_13": {
+  "asset_id": "b5148bd3-4734-44a1-bc93-ac4ebaa2aeff",
+  "sha12": "418d7234b5ca",
+  "label": "coiffure 13 sur goblin_male"
+ },
+ "hair_goblin_male_14": {
+  "asset_id": "4aa8a51b-d3b2-45b2-ab02-452f5210b31f",
+  "sha12": "368de171baba",
+  "label": "coiffure 14 sur goblin_male"
+ },
+ "hair_goblin_male_15": {
+  "asset_id": "ac708ae2-9661-40c7-927b-3e42a586a838",
+  "sha12": "2e078de54b75",
+  "label": "coiffure 15 sur goblin_male"
+ },
+ "hair_goblin_male_16": {
+  "asset_id": "b7cf45cf-995e-49df-bc64-7d9fc308d3b3",
+  "sha12": "08269fe636be",
+  "label": "coiffure 16 sur goblin_male"
+ },
+ "hair_goblin_male_17": {
+  "asset_id": "104e9457-19a2-4a61-acbf-dc797cfc0488",
+  "sha12": "17c702e82fcf",
+  "label": "coiffure 17 sur goblin_male"
+ },
+ "hair_minotaur_male_01": {
+  "asset_id": "876eb445-7ae3-44b2-90b1-93427ad760bd",
+  "sha12": "ef2be757f260",
+  "label": "coiffure 01 sur minotaur_male"
+ },
+ "hair_minotaur_male_02": {
+  "asset_id": "afdeeaf8-81d7-4431-a0a6-4e691861d40a",
+  "sha12": "65e8ab4b2622",
+  "label": "coiffure 02 sur minotaur_male"
+ },
+ "hair_minotaur_male_03": {
+  "asset_id": "f83da69b-7959-4ab3-8eb8-08fd6797ab52",
+  "sha12": "eb9f6e88ce40",
+  "label": "coiffure 03 sur minotaur_male"
+ },
+ "hair_minotaur_male_04": {
+  "asset_id": "7a28c58b-154c-47ec-aa4f-5522b8ff576b",
+  "sha12": "e33cfcb0d906",
+  "label": "coiffure 04 sur minotaur_male"
+ },
+ "hair_minotaur_male_05": {
+  "asset_id": "d674c07a-6118-4167-bf7f-2825a85e6b54",
+  "sha12": "6def5e06ddd3",
+  "label": "coiffure 05 sur minotaur_male"
+ },
+ "hair_minotaur_male_06": {
+  "asset_id": "9aa1bdd0-944a-42fd-b712-b72550142aa2",
+  "sha12": "de1004d9186a",
+  "label": "coiffure 06 sur minotaur_male"
+ },
+ "hair_minotaur_male_07": {
+  "asset_id": "7d0a87f3-8ff6-4bd9-8804-71a9546b9e5e",
+  "sha12": "caccaaf51db8",
+  "label": "coiffure 07 sur minotaur_male"
+ },
+ "hair_minotaur_male_08": {
+  "asset_id": "43603988-6b90-45de-9065-1f473b56aa6d",
+  "sha12": "706ed51cb1c5",
+  "label": "coiffure 08 sur minotaur_male"
+ },
+ "hair_minotaur_male_09": {
+  "asset_id": "e69e9e3b-bc3d-47cd-a84c-069a3e0bbf88",
+  "sha12": "70e01fd9decf",
+  "label": "coiffure 09 sur minotaur_male"
+ },
+ "hair_minotaur_male_10": {
+  "asset_id": "9c01a98a-a036-4cb7-b814-888b46d3ae65",
+  "sha12": "80ccfe72c964",
+  "label": "coiffure 10 sur minotaur_male"
+ },
+ "hair_minotaur_male_11": {
+  "asset_id": "01338072-e26c-481f-a88f-1f00d96c5535",
+  "sha12": "414f072d6638",
+  "label": "coiffure 11 sur minotaur_male"
+ },
+ "hair_minotaur_male_12": {
+  "asset_id": "4e0cfa04-91cf-4f0b-b7ff-db29ef04decd",
+  "sha12": "6aa1166cdeec",
+  "label": "coiffure 12 sur minotaur_male"
+ },
+ "hair_minotaur_male_13": {
+  "asset_id": "91f3edba-2ad7-451c-9dda-84df4f0faf37",
+  "sha12": "c730c479863d",
+  "label": "coiffure 13 sur minotaur_male"
+ },
+ "hair_minotaur_male_14": {
+  "asset_id": "44b951ce-df79-447a-b1a2-4c6c8f00561e",
+  "sha12": "d4360a875957",
+  "label": "coiffure 14 sur minotaur_male"
+ },
+ "hair_minotaur_male_15": {
+  "asset_id": "6ecfa3e2-8f21-428a-8ecc-9af6ba75908f",
+  "sha12": "d94d97cc57df",
+  "label": "coiffure 15 sur minotaur_male"
+ },
+ "hair_minotaur_male_16": {
+  "asset_id": "4416411e-0fef-4a93-965b-35e848b02786",
+  "sha12": "4905d8a36f93",
+  "label": "coiffure 16 sur minotaur_male"
+ },
+ "hair_minotaur_male_17": {
+  "asset_id": "5b1c28a3-8e45-43f4-95a8-88bd3679f35c",
+  "sha12": "762c4ef550d0",
+  "label": "coiffure 17 sur minotaur_male"
+ },
+ "hair_gnome_female_01": {
+  "asset_id": "dfb03d02-fa94-4c2b-a0a8-5392a6184ae6",
+  "sha12": "678e25809621",
+  "label": "coiffure 01 sur gnome_female"
+ },
+ "hair_gnome_female_02": {
+  "asset_id": "4eda0e38-ecf2-46aa-a7f5-127c98e48ff2",
+  "sha12": "fb1cc06cd1ba",
+  "label": "coiffure 02 sur gnome_female"
+ },
+ "hair_gnome_female_03": {
+  "asset_id": "fb321cce-3c28-4336-8463-ab59ca70b826",
+  "sha12": "59b8d7c9ccc1",
+  "label": "coiffure 03 sur gnome_female"
+ },
+ "hair_gnome_female_04": {
+  "asset_id": "00a8fb2e-6355-4fa9-b3f6-f013f89e24af",
+  "sha12": "4aa2b5af59a2",
+  "label": "coiffure 04 sur gnome_female"
+ },
+ "hair_gnome_female_05": {
+  "asset_id": "b04ee3e0-c926-400b-9ce3-c9318b920a00",
+  "sha12": "29f0d25adac8",
+  "label": "coiffure 05 sur gnome_female"
+ },
+ "hair_gnome_female_06": {
+  "asset_id": "032abf2d-72fb-4812-8e91-de8502470126",
+  "sha12": "a52e6a28ceb2",
+  "label": "coiffure 06 sur gnome_female"
+ },
+ "hair_gnome_female_07": {
+  "asset_id": "33c2ba84-783b-4893-8f63-cbb8fa9faad7",
+  "sha12": "3aef96ead317",
+  "label": "coiffure 07 sur gnome_female"
+ },
+ "hair_gnome_female_08": {
+  "asset_id": "b7d8431c-88ee-406a-8bb3-8cf11f9b7ec9",
+  "sha12": "fe4095aa293f",
+  "label": "coiffure 08 sur gnome_female"
+ },
+ "hair_gnome_female_09": {
+  "asset_id": "9b6ecec6-8df5-45ff-b96a-5d14e3268fcb",
+  "sha12": "8538710e9263",
+  "label": "coiffure 09 sur gnome_female"
+ },
+ "hair_gnome_female_10": {
+  "asset_id": "f42e8986-4583-42c6-9170-6d0a1cfb24e0",
+  "sha12": "85e371db7874",
+  "label": "coiffure 10 sur gnome_female"
+ },
+ "hair_gnome_female_11": {
+  "asset_id": "3db4e800-460b-4ab1-968b-5fb7fce7df86",
+  "sha12": "f1072255fdfd",
+  "label": "coiffure 11 sur gnome_female"
+ },
+ "hair_gnome_female_12": {
+  "asset_id": "46ec0be8-7a06-4d62-81e4-e176917b778d",
+  "sha12": "cd8fa33795ee",
+  "label": "coiffure 12 sur gnome_female"
+ },
+ "hair_gnome_female_14": {
+  "asset_id": "9b481967-5d8d-4f97-94cf-0a91b63c4cab",
+  "sha12": "f66ffb717570",
+  "label": "coiffure 14 sur gnome_female"
+ },
+ "hair_gnome_female_15": {
+  "asset_id": "7928f66d-188d-408f-aa89-c88d5adcd458",
+  "sha12": "886ee0486579",
+  "label": "coiffure 15 sur gnome_female"
+ },
+ "hair_gnome_female_16": {
+  "asset_id": "3efc7593-37ff-4f26-894c-d7f0b8cf3a56",
+  "sha12": "d1423cdb47da",
+  "label": "coiffure 16 sur gnome_female"
+ },
+ "hair_gnome_female_17": {
+  "asset_id": "e27faeef-8079-46eb-ba8b-27b0761d6850",
+  "sha12": "1765b967d72d",
+  "label": "coiffure 17 sur gnome_female"
+ },
+ "hair_goblin_female_01": {
+  "asset_id": "af97359b-e01e-4fc2-8548-d588f149cbdb",
+  "sha12": "fc82182f520c",
+  "label": "coiffure 01 sur goblin_female"
+ },
+ "hair_goblin_female_02": {
+  "asset_id": "93efdcd6-2fd9-41c7-b1a0-b5a41b38e3b4",
+  "sha12": "ec7f2eaec975",
+  "label": "coiffure 02 sur goblin_female"
+ },
+ "hair_goblin_female_03": {
+  "asset_id": "a65c536e-3e41-4f76-bcea-7b7280bf8ca8",
+  "sha12": "17c9950c1a27",
+  "label": "coiffure 03 sur goblin_female"
+ },
+ "hair_goblin_female_04": {
+  "asset_id": "de6c27af-9001-4100-924c-f6f9b674e04a",
+  "sha12": "cae398f45bf4",
+  "label": "coiffure 04 sur goblin_female"
+ },
+ "hair_goblin_female_05": {
+  "asset_id": "f3b3a4c3-5520-4e33-8475-263d2a4f9bbe",
+  "sha12": "b14271472000",
+  "label": "coiffure 05 sur goblin_female"
+ },
+ "hair_goblin_female_06": {
+  "asset_id": "5c7082f1-5806-462e-9245-737b31177d14",
+  "sha12": "5ae29151d6ae",
+  "label": "coiffure 06 sur goblin_female"
+ },
+ "hair_goblin_female_07": {
+  "asset_id": "1a5cb04d-2971-4178-b5f1-0d3dd02879f9",
+  "sha12": "bcf5e794740b",
+  "label": "coiffure 07 sur goblin_female"
+ },
+ "hair_goblin_female_08": {
+  "asset_id": "9f45b47d-75e1-4cdf-85ef-5119334ecce5",
+  "sha12": "24438dc4eb5a",
+  "label": "coiffure 08 sur goblin_female"
+ },
+ "hair_goblin_female_09": {
+  "asset_id": "f6365189-a1d2-4e6b-855d-d062f0fa5874",
+  "sha12": "c5f481b3d21a",
+  "label": "coiffure 09 sur goblin_female"
+ },
+ "hair_goblin_female_10": {
+  "asset_id": "3999c4fb-c6cf-4478-a8c7-fc596709d248",
+  "sha12": "f50c8a6448bb",
+  "label": "coiffure 10 sur goblin_female"
+ },
+ "hair_goblin_female_11": {
+  "asset_id": "bcbf3e67-cdea-4c05-8095-c421bc01b4a6",
+  "sha12": "fbb9e8d47db4",
+  "label": "coiffure 11 sur goblin_female"
+ },
+ "hair_goblin_female_12": {
+  "asset_id": "2cfb1d40-8a7d-4b3b-93a5-ef6de30fa4eb",
+  "sha12": "93859b1e3024",
+  "label": "coiffure 12 sur goblin_female"
+ },
+ "hair_goblin_female_14": {
+  "asset_id": "59c8b3d9-a09f-46fb-8f17-88939b0a009c",
+  "sha12": "d9825d54526f",
+  "label": "coiffure 14 sur goblin_female"
+ },
+ "hair_goblin_female_15": {
+  "asset_id": "a12158de-cce3-4ab9-8281-ce046e32580f",
+  "sha12": "0509b9aad9ce",
+  "label": "coiffure 15 sur goblin_female"
+ },
+ "hair_goblin_female_16": {
+  "asset_id": "44f79706-f7d4-4789-a86b-2670e2d0c3f3",
+  "sha12": "89f315b14bf9",
+  "label": "coiffure 16 sur goblin_female"
+ },
+ "hair_goblin_female_17": {
+  "asset_id": "043bacef-4a54-4180-9942-d86f15acfec5",
+  "sha12": "d3c5893f838b",
+  "label": "coiffure 17 sur goblin_female"
+ },
+ "hair_orc_male_06": {
+  "asset_id": "7f83045f-1160-4edb-8c57-9f611a030e9d",
+  "sha12": "cbe36b408dae",
+  "label": "coiffure 06 sur orc_male"
  }
 }
