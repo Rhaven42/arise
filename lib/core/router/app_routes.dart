@@ -21,6 +21,10 @@ abstract final class AppRoutes {
   static const accountSettingsSegment = 'account';
   static const String accountSettings = '$settings/$accountSettingsSegment';
 
+  /// Achat « Héros Soutien ».
+  static const supporterSegment = 'supporter';
+  static const String supporter = '$settings/$supporterSegment';
+
   /// Mode admin (versions de test).
   static const adminSegment = 'admin';
   static const String admin = '$settings/$adminSegment';

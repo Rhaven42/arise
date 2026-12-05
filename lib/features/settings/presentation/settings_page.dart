@@ -21,6 +21,7 @@ class SettingsPage extends ConsumerWidget {
 
   static const accountKey = Key('settings-account');
   static const adminKey = Key('settings-admin');
+  static const supporterKey = Key('settings-supporter');
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -94,6 +95,15 @@ class SettingsPage extends ConsumerWidget {
             subtitle: Text(l10n.settingsBackupTileHint),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.go(AppRoutes.backup),
+          ),
+          const Divider(),
+          ListTile(
+            key: SettingsPage.supporterKey,
+            leading: Icon(Icons.workspace_premium, color: AriseColors.gold),
+            title: Text(l10n.supporterTile),
+            subtitle: Text(l10n.supporterTileHint),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.go(AppRoutes.supporter),
           ),
           if (adminMode) ...[
             const Divider(),

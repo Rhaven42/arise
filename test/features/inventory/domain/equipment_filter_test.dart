@@ -4,7 +4,7 @@ import 'package:arise/features/worlds/domain/world.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  final all = [...equipmentCatalog, ...bossRewardItems];
+  final all = [...equipmentCatalog, ...exclusiveItems];
 
   test('sans critère, tout passe ; un seul emplacement, tous ses objets', () {
     expect(all.where(const EquipmentFilter().matches), hasLength(all.length));

@@ -129,7 +129,7 @@ class _InventoryPageState extends ConsumerState<InventoryPage> {
     final aura = ref.watch(titlesViewProvider).value?.aura?.color;
     final controller = ref.read(inventoryControllerProvider.notifier);
     final owned = [
-      for (final item in [...equipmentCatalog, ...bossRewardItems])
+      for (final item in [...equipmentCatalog, ...exclusiveItems])
         if (inventory.owned.contains(item.id) && _filter.matches(item)) item,
     ];
     return Scaffold(

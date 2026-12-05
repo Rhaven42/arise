@@ -20,7 +20,7 @@ void main() {
       for (final body in (meta['bodies'] as Map<String, dynamic>).values)
         (body as Map<String, dynamic>)['gabarit'],
     };
-    for (final item in [...outfitCatalog, ...bossRewardItems]) {
+    for (final item in [...outfitCatalog, ...exclusiveItems]) {
       expect(item.slot, EquipmentSlot.chest);
       for (final g in gabarits) {
         expect(

@@ -116,6 +116,7 @@ Inventory sanitizeInventory(Inventory inventory) {
     hairStyles: inventory.hairStyles.toSet().toList()..sort(),
     equipped: equipped,
     dyes: dyes,
+    supporter: inventory.supporter,
   );
 }
 

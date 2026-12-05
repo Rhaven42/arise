@@ -20,6 +20,10 @@ abstract class TrialsState with _$TrialsState {
 
     /// Titres gagnés (identifiants stables), dans l'ordre d'obtention.
     @Default([]) List<String> titles,
+
+    /// Rangs dont le délai après la dernière défaite a déjà été raccourci
+    /// par une vidéo récompensée (une fois par défaite).
+    @Default({}) Set<RankId> restShortened,
   }) = _TrialsState;
 
   factory TrialsState.fromJson(Map<String, dynamic> json) =>

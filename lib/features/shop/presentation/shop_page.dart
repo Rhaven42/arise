@@ -2,9 +2,12 @@ import 'dart:async';
 
 import 'package:arise/core/design_system/widgets/choice_chip_row.dart';
 import 'package:arise/core/design_system/widgets/labeled_tag.dart';
+import 'package:arise/core/router/app_routes.dart';
 import 'package:arise/core/theme/arise_colors.dart';
 import 'package:arise/core/theme/arise_spacing.dart';
 import 'package:arise/features/achievements/presentation/achievements_providers.dart';
+import 'package:arise/features/ad_rewards/domain/ad_rewards.dart';
+import 'package:arise/features/ad_rewards/presentation/ad_rewards_controller.dart';
 import 'package:arise/features/avatar/domain/character_appearance.dart';
 import 'package:arise/features/avatar/presentation/character_renderer.dart';
 import 'package:arise/features/character_creation/domain/character_sheet.dart';
@@ -26,6 +29,7 @@ import 'package:arise/features/worlds/presentation/world_labels.dart';
 import 'package:arise/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 /// Boutique : essayage sur le personnage, achat en pièces après
 /// confirmation. Aucun argent réel.
@@ -70,6 +74,11 @@ class _ShopPageState extends ConsumerState<ShopPage> {
     );
     if (confirmed != true) return;
     final issue = await ref.read(shopControllerProvider.notifier).buy(article);
+    // Pièces insuffisantes : une vidéo facultative en rapporte.
+    final mode = issue == PurchaseIssue.notEnoughCoins
+        ? ref.read(adOfferModeProvider)
+        : null;
+    final bonus = formatCoins(l10n, adCoinsReward(AdPlacement.shopCoins));
     messenger
       ..removeCurrentSnackBar()
       ..showSnackBar(
@@ -79,6 +88,29 @@ class _ShopPageState extends ConsumerState<ShopPage> {
                 ? l10n.shopBought(name)
                 : purchaseIssueLabel(l10n, issue),
           ),
+          action: mode != null
+              ? SnackBarAction(
+                  label: mode == AdOfferMode.supporter
+                      ? l10n.rewardOfferSupporter(l10n.adOfferShopCoins(bonus))
+                      : l10n.rewardOfferVideo(l10n.adOfferShopCoins(bonus)),
+                  onPressed: () => unawaited(_watchForCoins(messenger)),
+                )
+              : null,
+        ),
+      );
+  }
+
+  Future<void> _watchForCoins(ScaffoldMessengerState messenger) async {
+    final l10n = AppLocalizations.of(context);
+    final ok = await ref
+        .read(adRewardsControllerProvider.notifier)
+        .claimCoins(AdPlacement.shopCoins);
+    final bonus = formatCoins(l10n, adCoinsReward(AdPlacement.shopCoins));
+    messenger
+      ..removeCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(ok ? l10n.adRewardCoins(bonus) : l10n.adRewardFailed),
         ),
       );
   }
@@ -114,7 +146,16 @@ class _ShopPageState extends ConsumerState<ShopPage> {
         if (_matches(article)) article,
     ];
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.shopTitle)),
+      appBar: AppBar(
+        title: Text(l10n.shopTitle),
+        actions: [
+          IconButton(
+            tooltip: l10n.supporterTitle,
+            icon: Icon(Icons.workspace_premium, color: AriseColors.gold),
+            onPressed: () => context.go(AppRoutes.supporter),
+          ),
+        ],
+      ),
       body: Column(
         children: [
           Padding(

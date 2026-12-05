@@ -7,6 +7,7 @@ import 'package:arise/core/theme/arise_theme.dart';
 import 'package:arise/core/theme/world_palette.dart';
 import 'package:arise/features/planning/presentation/planning_providers.dart';
 import 'package:arise/features/profile/presentation/profile_providers.dart';
+import 'package:arise/features/supporter/presentation/supporter_controller.dart';
 import 'package:arise/features/worlds/presentation/world_style.dart';
 import 'package:arise/features/worlds/presentation/worlds_providers.dart';
 import 'package:arise/l10n/generated/app_localizations.dart';
@@ -63,6 +64,8 @@ class _AriseAppState extends ConsumerState<AriseApp> {
     // Garde les rappels du planning à jour pendant toute la session.
     ref
       ..listen(reminderSyncProvider, (_, _) {})
+      // Achats « Héros Soutien » terminés hors de l'écran d'achat.
+      ..listen(purchaseControllerProvider, (_, _) {})
       // Réglage « Musique » du joueur.
       ..listen(playerProfileProvider, (_, next) {
         ref

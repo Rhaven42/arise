@@ -1,12 +1,19 @@
 import 'dart:async';
 
+import 'package:arise/core/config/game_config.dart';
 import 'package:arise/core/design_system/widgets/arise_button.dart';
 import 'package:arise/core/design_system/widgets/number_stepper.dart';
+import 'package:arise/core/design_system/widgets/reward_offer_button.dart';
 import 'package:arise/core/design_system/widgets/stone_frame.dart';
 import 'package:arise/core/router/app_routes.dart';
 import 'package:arise/core/theme/arise_colors.dart';
 import 'package:arise/core/theme/arise_spacing.dart';
+import 'package:arise/core/utils/clock.dart';
+import 'package:arise/features/ad_rewards/domain/ad_rewards.dart';
+import 'package:arise/features/ad_rewards/presentation/ad_rewards_controller.dart';
 import 'package:arise/features/exercises/presentation/animation/exercise_animation_player.dart';
+import 'package:arise/features/progression/domain/coins.dart';
+import 'package:arise/features/progression/presentation/progression_labels.dart';
 import 'package:arise/features/workout_player/domain/workout_run.dart';
 import 'package:arise/features/workout_player/domain/workout_step.dart';
 import 'package:arise/features/workout_player/presentation/widgets/countdown_ring.dart';
@@ -73,6 +80,7 @@ class WorkoutPage extends ConsumerWidget {
             : null,
         exercises: view.exercises,
         onClose: close,
+        rewardOffers: _rewardOffers(context, ref, view),
       );
     } else if (view.run.steps.isEmpty) {
       body = _Message(text: l10n.workoutEmptyProgram, onClose: close);
@@ -136,6 +144,89 @@ class WorkoutPage extends ConsumerWidget {
         body: SafeArea(child: body),
       ),
     );
+  }
+
+  /// Vidéos récompensées proposées en fin de séance : jamais après une
+  /// douleur ni au-delà du plafond d'effort du jour.
+  List<Widget> _rewardOffers(
+    BuildContext context,
+    WidgetRef ref,
+    WorkoutView view,
+  ) {
+    final l10n = AppLocalizations.of(context);
+    final session = view.summary;
+    final progress = view.progress;
+    final mode = ref.watch(adOfferModeProvider);
+    if (session == null ||
+        progress == null ||
+        session.stoppedForPain ||
+        session.exceededDailyCap ||
+        mode == null) {
+      return const [];
+    }
+    final supporter = mode == AdOfferMode.supporter;
+    final ads = ref.read(adRewardsControllerProvider.notifier);
+    final failed = l10n.adRewardFailed;
+    Widget coins(AdPlacement placement, String label, {Coins? base}) {
+      final reward = adCoinsReward(placement, base: base ?? Coins.zero);
+      return RewardOfferButton(
+        key: ValueKey(placement),
+        label: label,
+        supporter: supporter,
+        failedMessage: failed,
+        doneMessage: l10n.adRewardCoins(formatCoins(l10n, reward)),
+        onWatch: () => ads.claimCoins(placement, base: base ?? Coins.zero),
+      );
+    }
+
+    String amount(AdPlacement placement, {Coins base = Coins.zero}) =>
+        formatCoins(l10n, adCoinsReward(placement, base: base));
+    final trial = view.trialOutcome;
+    final trialsState = trial?.trials;
+    return [
+      if (!progress.sessionCoins.isZero)
+        coins(
+          AdPlacement.sessionCoins,
+          l10n.adOfferSessionCoins(
+            amount(AdPlacement.sessionCoins, base: progress.sessionCoins),
+          ),
+          base: progress.sessionCoins,
+        ),
+      if (progress.levelsGained > 0)
+        coins(
+          AdPlacement.levelUp,
+          l10n.adOfferLevelUp(amount(AdPlacement.levelUp)),
+        ),
+      if (!progress.chestCoins.isZero)
+        coins(
+          AdPlacement.streakChest,
+          l10n.adOfferChest(
+            amount(AdPlacement.streakChest, base: progress.chestCoins),
+          ),
+          base: progress.chestCoins,
+        ),
+      if (view.achievementsUnlocked.isNotEmpty)
+        coins(
+          AdPlacement.achievement,
+          l10n.adOfferAchievement(amount(AdPlacement.achievement)),
+        ),
+      if (trial != null &&
+          trialsState != null &&
+          !trial.won &&
+          canShortenTrialRest(
+            trialsState,
+            trial.trial.rank,
+            now: ref.read(clockProvider)(),
+          ))
+        RewardOfferButton(
+          key: const ValueKey(AdPlacement.trialRetry),
+          label: l10n.adOfferTrialRest(gameConfig.adRewards.trialMinRestHours),
+          supporter: supporter,
+          failedMessage: failed,
+          doneMessage: l10n.adRewardTrial,
+          onWatch: () => ads.claimTrialRest(trial.trial.rank),
+        ),
+    ];
   }
 }
 

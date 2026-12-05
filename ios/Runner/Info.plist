@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>GADApplicationIdentifier</key>
+	<string>ca-app-pub-3940256099942544~1458002511</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>Hero Protocol lit tes pas, ton sommeil et tes activités pour te faire progresser. Rien n'est écrit ni envoyé : tout reste sur ton iPhone.</string>
 	<key>NSHealthUpdateUsageDescription</key>

@@ -42,6 +42,10 @@
 - [x] Lot 8 publié : 13 exercices pour les muscles peu sollicités (adducteurs, moyen fessier, soléaire, avant-bras, trapèzes, coiffe des rotateurs, obliques, cou) — 108 exercices, 99 mouvements (05/12/2026)
 - [x] Clamshell et abductions à quatre pattes corrigés d'après des sources de référence : jambes en perspective (raccourci des cuisses), genoux à 90°, pieds joints, genou levé jusqu'à hauteur de hanche (05/12/2026)
 - [x] Mode admin (versions de test) : réglages de progression et retouche en direct de la pose des coiffures, enregistrée puis exportable (05/12/2026)
+- [x] Vidéos récompensées facultatives (identifiants de test AdMob, consentement RGPD) à 7 moments clés, plafonnées (05/12/2026)
+- [x] Achat unique « Héros Soutien » : bonus sans vidéo, tenue exclusive, restauration (05/12/2026)
+- [x] Packs cosmétiques : 3 packs de 3 tenues teintes, achat et restauration (05/12/2026)
+- [ ] Comptes AdMob et Play Console, vrais identifiants
 - [x] Mannequin épuré : retrait de la pose opposée, de la trajectoire et des halos, buste plus large, mains plus fines, cadre plus serré (02/12/2026)
 - [x] Démonstration : matériel en main (haltères, barre, kettlebell, élastique, corde), muscles secondaires rayés, phase de la répétition (descente / montée, respiration), cadre 4:3 (04/12/2026)
 - [x] Mannequin vu de face : épaules par-dessus les deux bras, short vu de face (ceinture, couture), jambes symétriques ; mains sur les hanches corrigées pour les cercles de hanches ; revue visuelle des 87 mouvements (04/12/2026)

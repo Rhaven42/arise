@@ -281,6 +281,45 @@ class ShadowsConfig {
   };
 }
 
+class AdRewardsConfig {
+  const AdRewardsConfig({
+    required this.maxPerDay,
+    required this.cooldownSeconds,
+    required this.levelUpBonusSilver,
+    required this.achievementBonusSilver,
+    required this.shopBonusSilver,
+    required this.trialMinRestHours,
+  });
+
+  /// Vidéos récompensées au plus par jour (heure locale).
+  final int maxPerDay;
+
+  /// Délai minimal entre deux vidéos.
+  final int cooldownSeconds;
+
+  /// Pièces d'argent du coffre bonus d'une montée de niveau.
+  final int levelUpBonusSilver;
+
+  /// Pièces d'argent offertes pour un haut fait débloqué.
+  final int achievementBonusSilver;
+
+  /// Pièces d'argent gagnées depuis la boutique (pièces insuffisantes).
+  final int shopBonusSilver;
+
+  /// Repos minimal après une épreuve ratée, même avec une vidéo : le délai
+  /// de nouvel essai est raccourci jusqu'à cette limite, jamais en dessous.
+  final int trialMinRestHours;
+
+  Map<String, Object> toJson() => {
+    'maxPerDay': maxPerDay,
+    'cooldownSeconds': cooldownSeconds,
+    'levelUpBonusSilver': levelUpBonusSilver,
+    'achievementBonusSilver': achievementBonusSilver,
+    'shopBonusSilver': shopBonusSilver,
+    'trialMinRestHours': trialMinRestHours,
+  };
+}
+
 class TrialsConfig {
   const TrialsConfig({
     required this.retryCooldownHours,
@@ -886,6 +925,7 @@ class GameConfig {
     required this.xp,
     required this.coins,
     required this.shop,
+    required this.adRewards,
     required this.provisionalKeys,
   });
 
@@ -914,6 +954,7 @@ class GameConfig {
   final XpConfig xp;
   final CoinsConfig coins;
   final ShopConfig shop;
+  final AdRewardsConfig adRewards;
 
   /// Chemins (« section.clé ») des valeurs provisoires, cf. SPEC.md §20.
   final List<String> provisionalKeys;
@@ -945,6 +986,7 @@ class GameConfig {
     'xp': xp.toJson(),
     'coins': coins.toJson(),
     'shop': shop.toJson(),
+    'adRewards': adRewards.toJson(),
     'provisionalKeys': provisionalKeys,
   };
 }
@@ -1608,7 +1650,18 @@ const gameConfig = GameConfig(
     lockedHairStyles: [6, 8, 10, 12, 14],
     dyeCostBronze: 50,
   ),
+  adRewards: AdRewardsConfig(
+    maxPerDay: 5,
+    cooldownSeconds: 180,
+    levelUpBonusSilver: 5,
+    achievementBonusSilver: 3,
+    shopBonusSilver: 5,
+    trialMinRestHours: 24,
+  ),
   provisionalKeys: [
+    'adRewards.levelUpBonusSilver',
+    'adRewards.achievementBonusSilver',
+    'adRewards.shopBonusSilver',
     'shop.commonPriceSilverBySlot',
     'shop.rarityPriceSilver',
     'shop.hairStylePriceSilver',
