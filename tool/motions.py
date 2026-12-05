@@ -16,11 +16,12 @@ def add(p, a, l):
 
 # hd : inclinaison de la tête par rapport au tronc (degrés) ; sl : épaules
 # haussées le long du tronc (mètres).
-# tz, shz_n, shz_f : facteurs de longueur apparente du tronc et des tibias
-# (segments vus en raccourci, par exemple à quatre pattes vu de dos).
+# tz, thz_n, thz_f, shz_n, shz_f : facteurs de longueur apparente du tronc,
+# des cuisses et des tibias (segments vus en raccourci, par exemple à quatre
+# pattes vu de dos ou jambes pliées vers l'avant en position couchée).
 DEFAULT = dict(t=180, ua_n=0, fa_n=0, ua_f=0, fa_f=0, th_n=0, sh_n=0,
                th_f=0, sh_f=0, ft_n=90, ft_f=90, hd=0, sl=0,
-               tz=1, shz_n=1, shz_f=1)
+               tz=1, thz_n=1, thz_f=1, shz_n=1, shz_f=1)
 
 def joints(k, view, root=(0.0, 0.0)):
     k = {**DEFAULT, **k}
@@ -37,7 +38,7 @@ def joints(k, view, root=(0.0, 0.0)):
         j[f"elbow_{side}"] = add(s0, mir(k[f"ua_{side}"]), L["upper_arm"])
         j[f"hand_{side}"] = add(j[f"elbow_{side}"], mir(k[f"fa_{side}"]), L["forearm"])
         j[f"hip_{side}"] = hip
-        j[f"knee_{side}"] = add(hip, mir(k[f"th_{side}"]), L["thigh"])
+        j[f"knee_{side}"] = add(hip, mir(k[f"th_{side}"]), L["thigh"] * k[f"thz_{side}"])
         j[f"ankle_{side}"] = add(j[f"knee_{side}"], mir(k[f"sh_{side}"]), L["shin"] * k[f"shz_{side}"])
         ft = k[f"ft_{side}"] if view == "side" else 0
         j[f"toe_{side}"] = add(j[f"ankle_{side}"], ft, L["foot"] if view == "side" else 0.05)
@@ -99,6 +100,18 @@ def root_from(anchor, target, pose):
     """Racine d'une pose de profil pour que `anchor` tombe sur `target`."""
     p = joints(pose, "side")[anchor]
     return (round(target[0] - p[0], 4), round(target[1] - p[1], 4))
+
+def screen_leg(side, hip, knee, ankle, view="front"):
+    """Angles et facteurs de longueur d'une jambe dont la hanche, le genou et
+    la cheville sont donnés à l'écran (jambe vue en perspective)."""
+    def seg(a, b):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        return math.degrees(math.atan2(dx, dy)), math.hypot(dx, dy)
+    ath, lth = seg(hip, knee)
+    ash, lsh = seg(knee, ankle)
+    sgn = -1 if view == "front" and side == "f" else 1
+    return {f"th_{side}": round(ath * sgn, 2), f"sh_{side}": round(ash * sgn, 2),
+            f"thz_{side}": round(lth / L["thigh"], 3), f"shz_{side}": round(lsh / L["shin"], 3)}
 
 S = {}  # debout, bras le long du corps
 SQUAT_LOW = dict(t=148, th_n=82, sh_n=-22, th_f=82, sh_f=-22, ua_n=90, fa_n=90, ua_f=90, fa_f=90)
@@ -477,11 +490,22 @@ def _dedicated():
     m["bird_dog"] = dict(view="side", keys=[
         kf(QUAD, "root", root, hold=0.8), kf(ext_n, "root", root, hold=1.0),
         kf(QUAD, "root", root, hold=0.8), kf(ext_f, "root", root, hold=1.0)])
-    # Abductions à quatre pattes, vues de dos : le genou s'écarte sur le côté.
-    back = dict(t=180, tz=0.3, ua_n=0, fa_n=0, ua_f=0, fa_f=0, th_n=0, sh_n=180, th_f=0, sh_f=180, shz_n=0.12, shz_f=0.12)
-    m["fire_hydrant"] = dict(view="front", keys=[
-        kf(back, "root", (0, -0.45), hold=0.8),
-        kf({**back, "t": 184, "th_n": 82, "sh_n": 0, "shz_n": 0.25}, "root", (0, -0.45), hold=0.8)])
+    # Abductions à quatre pattes (fire hydrant), vues de trois quarts
+    # arrière : mains sous les épaules, genoux sous les hanches ; le genou
+    # proche reste plié à 90° et s'écarte sur le côté jusqu'à hauteur de
+    # hanche environ, le tronc ne bouge pas. Projection oblique : l'écart
+    # latéral vers le spectateur recule un peu et descend un peu à l'écran.
+    root = root_from("knee_n", (0, 0), {**DEFAULT, **QUAD})
+
+    def abduct(lift):
+        a = math.radians(lift)
+        side = L["thigh"] * math.sin(a)
+        knee = (root[0] - 0.3 * side, root[1] + L["thigh"] * math.cos(a) + 0.25 * side)
+        ankle = (knee[0] - L["shin"], knee[1])
+        return screen_leg("n", root, knee, ankle, view="side")
+    m["fire_hydrant"] = dict(view="side", keys=[
+        kf(QUAD, "root", root, hold=0.8),
+        kf({**QUAD, **abduct(75), "hd": 4}, "root", root, hold=0.8)])
     # Squat sumo, de face : pieds écartés, genoux vers l'extérieur.
     m["sumo_squat"] = dict(view="front", keys=[
         kf(dict(th_n=20, sh_n=20, th_f=20, sh_f=20, ua_n=-10, fa_n=-14, ua_f=-10, fa_f=-14), "ankle_n"),
@@ -678,14 +702,42 @@ def _lot9():
         kf({**cop, "t": -85, "th_f": -94, "sh_f": -94}, "elbow_n", (0, 0), hold=1.6)],
         props=[box(round(ax - 0.45, 3), top, round(ax + 0.3, 3), round(top + 0.06, 3)),
                box(round(ax + 0.2, 3), round(top + 0.06, 3), round(ax + 0.27, 3), 0)])
-    # Clamshell : allongé sur le côté, pieds joints, le genou du dessus
-    # s'ouvre vers le plafond.
-    lying = MOTIONS["side_lying_leg_raise"]["keys"][0]["pose"]
-    lj = _front(lying, "ankle_n", (0, 0))
-    feet = (lj["ankle_f"][0], lj["ankle_f"][1])
-    open_ = {**lying, **_front_limb(lj, "f", "leg", (feet[0] - 0.1, feet[1] - 0.03), 1)}
+    # Clamshell : allongé sur le côté, tête à gauche posée sur le bras du
+    # dessous, hanches fléchies à 45°, genoux à 90°, pieds joints. Vu de
+    # face en légère plongée : x vers les pieds, y vers le plafond, z vers
+    # le spectateur (descend à l'écran, moitié de sa longueur). Le genou du
+    # dessus (jambe proche) s'ouvre vers le plafond en tournant autour de
+    # l'axe hanche-pieds : les pieds restent collés, le bassin immobile.
+    def front_down(p):
+        return (p[0], -p[1] + 0.5 * p[2])
+    c45 = math.sqrt(0.5)
+    knee3 = (L["thigh"] * c45, 0.0, L["thigh"] * c45)
+    ankle3 = (knee3[0] + L["shin"] * c45, 0.0, knee3[2] - L["shin"] * c45)
+    norm = math.hypot(ankle3[0], ankle3[2])
+    along = (knee3[0] * ankle3[0] + knee3[2] * ankle3[2]) / norm
+    axis = (ankle3[0] / norm * along, 0.0, ankle3[2] / norm * along)
+    perp = (knee3[0] - axis[0], knee3[2] - axis[2])
+    root = (0.0, -0.3)
+    lie = dict(t=-90, hd=-8, ua_f=80, fa_f=80)
+    # Main du dessus posée au sol devant la poitrine.
+    lie.update(_front_limb(_front(lie, "root", root), "n", "arm", (-0.62, -0.17), 1))
+    hip_n = (root[0] + FRONT_HIP_DX, root[1])
+    hip_f = (root[0] - FRONT_HIP_DX, root[1])
+    stack = (0.03, -0.07)  # jambe du dessus posée sur celle du dessous
+
+    def on_screen(p, top):
+        q = front_down(p)
+        return (hip_f[0] + q[0] + stack[0] * top, hip_f[1] + q[1] + stack[1] * top)
+
+    def shell(open_deg):
+        a = math.radians(open_deg)
+        knee = (axis[0] + perp[0] * math.cos(a), math.hypot(*perp) * math.sin(a),
+                axis[2] + perp[1] * math.cos(a))
+        return {**lie, **screen_leg("f", hip_f, on_screen(knee3, 0), on_screen(ankle3, 0)),
+                **screen_leg("n", hip_n, on_screen(knee, 1), on_screen(ankle3, 1))}
     m["clamshell"] = dict(view="front", keys=[
-        kf(lying, "ankle_n", (0, 0), hold=0.8), kf(open_, "ankle_n", (0, 0), hold=0.8)])
+        kf(shell(0), "root", root, hold=0.45), kf(shell(25), "root", root, hold=0.45),
+        kf(shell(50), "root", root, hold=0.45), kf(shell(25), "root", root, hold=0.45)])
     # Marche latérale à l'élastique : demi-squat, un pied s'écarte, l'autre
     # le rejoint ; aller puis retour.
     arms = dict(ua_n=14, fa_n=-40, ua_f=14, fa_f=-40)
@@ -785,7 +837,8 @@ MOTIONS["calf_stretch"]["props"] = [_wall(MOTIONS["calf_stretch"], "hand_n", 1, 
 MOTIONS["chest_stretch"]["props"] = [_wall(MOTIONS["chest_stretch"], "hand_n", -1, 0.0)]
 
 # Angles en degrés (les autres réglages sont des longueurs).
-ANGLE_KEYS = [a for a in DEFAULT if a not in ("sl", "tz", "shz_n", "shz_f")]
+LENGTH_KEYS = ("sl", "tz", "thz_n", "thz_f", "shz_n", "shz_f")
+ANGLE_KEYS = [a for a in DEFAULT if a not in LENGTH_KEYS]
 
 # Matériel tenu en main pendant le mouvement (dessiné dans l'application) :
 # haltères, barre, kettlebell, élastique ou corde à sauter.

@@ -215,4 +215,33 @@ void main() {
       closeTo(FigureProportions.shin, 1e-9),
     );
   });
+
+  test('une cuisse vue en perspective apparaît raccourcie', () {
+    final j = computeJoints(
+      {'t': -90, 'th_n': 60, 'thz_n': 0.5},
+      MotionView.front,
+      (x: 0, y: 0),
+    );
+    expect(
+      _distance(j['hip_n']!, j['knee_n']!),
+      closeTo(FigureProportions.thigh * 0.5, 1e-9),
+    );
+    expect(
+      _distance(j['hip_f']!, j['knee_f']!),
+      closeTo(FigureProportions.thigh, 1e-9),
+    );
+  });
+
+  test('clamshell : pieds joints immobiles, le genou du dessus monte', () {
+    final motion = decodeMotions(
+      File('assets/animations/motions.json').readAsStringSync(),
+    )['clamshell']!;
+    final closed = motion.poseAt(0);
+    final open = motion.poseAt(0.5);
+    final a = computeJoints(closed.angles, motion.view, closed.root);
+    final b = computeJoints(open.angles, motion.view, open.root);
+    expect(_distance(a['ankle_n']!, b['ankle_n']!), lessThan(0.01));
+    expect(_distance(a['ankle_f']!, b['ankle_f']!), lessThan(0.01));
+    expect(b['knee_n']!.y, lessThan(a['knee_n']!.y - 0.2));
+  });
 }
