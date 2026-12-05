@@ -5,6 +5,8 @@ import 'package:arise/features/progression/domain/progression_state.dart';
 import 'package:arise/features/trials/domain/trials_state.dart';
 
 /// Moments où une vidéo récompensée est proposée (toujours facultative).
+/// Les bonus comptés ici sont aussi ceux d'un « Héros Soutien », versés
+/// sans vidéo.
 enum AdPlacement {
   /// Fin de séance : pièces de la séance doublées.
   sessionCoins,
@@ -29,10 +31,13 @@ enum AdPlacement {
 }
 
 /// Une vidéo peut-elle être proposée maintenant ? Plafond quotidien (jour
-/// local) et délai minimal entre deux vidéos.
+/// local) et délai minimal entre deux vidéos. Un [supporter] (achat
+/// « Héros Soutien ») reçoit le bonus sans vidéo : même plafond, sans
+/// délai d'attente.
 bool canOfferAd(
   ProgressionState state, {
   required DateTime now,
+  bool supporter = false,
   GameConfig config = gameConfig,
 }) {
   final c = config.adRewards;
@@ -40,7 +45,8 @@ bool canOfferAd(
   final viewsToday = state.adDay == today ? state.adViewsOnDay : 0;
   if (viewsToday >= c.maxPerDay) return false;
   final last = state.lastAdAt;
-  return last == null ||
+  return supporter ||
+      last == null ||
       now.toUtc().difference(last.toUtc()) >=
           Duration(seconds: c.cooldownSeconds);
 }

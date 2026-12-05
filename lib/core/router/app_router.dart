@@ -37,6 +37,7 @@ import 'package:arise/features/settings/presentation/credits_page.dart';
 import 'package:arise/features/settings/presentation/settings_page.dart';
 import 'package:arise/features/shadows/presentation/shadows_page.dart';
 import 'package:arise/features/shop/presentation/shop_page.dart';
+import 'package:arise/features/supporter/presentation/supporter_page.dart';
 import 'package:arise/features/titles/presentation/titles_page.dart';
 import 'package:arise/features/trials/presentation/trial_page.dart';
 import 'package:arise/features/workout_player/presentation/workout_page.dart';
@@ -140,6 +141,10 @@ GoRouter appRouter(Ref ref) {
               GoRoute(
                 path: AppRoutes.accountSettingsSegment,
                 builder: (_, _) => const AccountSettingsPage(),
+              ),
+              GoRoute(
+                path: AppRoutes.supporterSegment,
+                builder: (_, _) => const SupporterPage(),
               ),
               if (adminMode)
                 GoRoute(

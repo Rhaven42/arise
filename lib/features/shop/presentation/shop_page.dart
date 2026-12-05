@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:arise/core/design_system/widgets/choice_chip_row.dart';
 import 'package:arise/core/design_system/widgets/labeled_tag.dart';
+import 'package:arise/core/router/app_routes.dart';
 import 'package:arise/core/theme/arise_colors.dart';
 import 'package:arise/core/theme/arise_spacing.dart';
 import 'package:arise/features/achievements/presentation/achievements_providers.dart';
@@ -28,6 +29,7 @@ import 'package:arise/features/worlds/presentation/world_labels.dart';
 import 'package:arise/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 /// Boutique : essayage sur le personnage, achat en pièces après
 /// confirmation. Aucun argent réel.
@@ -73,9 +75,9 @@ class _ShopPageState extends ConsumerState<ShopPage> {
     if (confirmed != true) return;
     final issue = await ref.read(shopControllerProvider.notifier).buy(article);
     // Pièces insuffisantes : une vidéo facultative en rapporte.
-    final offerAd =
-        issue == PurchaseIssue.notEnoughCoins &&
-        ref.read(adOfferAvailableProvider);
+    final mode = issue == PurchaseIssue.notEnoughCoins
+        ? ref.read(adOfferModeProvider)
+        : null;
     final bonus = formatCoins(l10n, adCoinsReward(AdPlacement.shopCoins));
     messenger
       ..removeCurrentSnackBar()
@@ -86,9 +88,11 @@ class _ShopPageState extends ConsumerState<ShopPage> {
                 ? l10n.shopBought(name)
                 : purchaseIssueLabel(l10n, issue),
           ),
-          action: offerAd
+          action: mode != null
               ? SnackBarAction(
-                  label: l10n.adOfferShopCoins(bonus),
+                  label: mode == AdOfferMode.supporter
+                      ? l10n.rewardOfferSupporter(l10n.adOfferShopCoins(bonus))
+                      : l10n.rewardOfferVideo(l10n.adOfferShopCoins(bonus)),
                   onPressed: () => unawaited(_watchForCoins(messenger)),
                 )
               : null,
@@ -142,7 +146,16 @@ class _ShopPageState extends ConsumerState<ShopPage> {
         if (_matches(article)) article,
     ];
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.shopTitle)),
+      appBar: AppBar(
+        title: Text(l10n.shopTitle),
+        actions: [
+          IconButton(
+            tooltip: l10n.supporterTitle,
+            icon: Icon(Icons.workspace_premium, color: AriseColors.gold),
+            onPressed: () => context.go(AppRoutes.supporter),
+          ),
+        ],
+      ),
       body: Column(
         children: [
           Padding(

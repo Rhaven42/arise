@@ -10,7 +10,7 @@ void main() {
     var calls = 0;
     await tester.pumpApp(
       RewardOfferButton(
-        label: 'Vidéo : bonus',
+        label: 'bonus',
         failedMessage: 'raté',
         doneMessage: 'reçu',
         onWatch: () async {
@@ -31,7 +31,7 @@ void main() {
   ) async {
     await tester.pumpApp(
       RewardOfferButton(
-        label: 'Vidéo : bonus',
+        label: 'bonus',
         failedMessage: 'raté',
         onWatch: () async => false,
       ),
@@ -40,5 +40,20 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Vidéo : bonus'), findsOneWidget);
     expect(find.text('raté'), findsOneWidget);
+  });
+
+  testWidgets('un Héros Soutien voit le bonus sans mention de vidéo', (
+    tester,
+  ) async {
+    await tester.pumpApp(
+      RewardOfferButton(
+        label: 'bonus',
+        failedMessage: 'raté',
+        supporter: true,
+        onWatch: () async => true,
+      ),
+    );
+    expect(find.text('Bonus Soutien : bonus'), findsOneWidget);
+    expect(find.text('Vidéo : bonus'), findsNothing);
   });
 }

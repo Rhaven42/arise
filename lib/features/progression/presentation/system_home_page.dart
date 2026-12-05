@@ -102,6 +102,11 @@ class _SystemHomeBody extends ConsumerWidget {
         ? null
         : programs.where((p) => p.id == next.session.programId).firstOrNull;
     final sickUntil = state.sickUntil;
+    // Série perdue : seul cas où l'accueil propose un bonus (la vidéo ne se
+    // prépare qu'à ce moment-là).
+    final offerMode = (view.report?.streakLost ?? 0) > 0
+        ? ref.watch(adOfferModeProvider)
+        : null;
 
     return ListView(
       padding: const EdgeInsets.all(AriseSpacing.md),
@@ -120,9 +125,10 @@ class _SystemHomeBody extends ConsumerWidget {
             report: report,
             onDismiss: () => unawaited(controller.dismissReport()),
             // Série perdue : une vidéo facultative la restaure.
-            rescue: report.streakLost > 0 && ref.watch(adOfferAvailableProvider)
+            rescue: report.streakLost > 0 && offerMode != null
                 ? RewardOfferButton(
                     label: l10n.adOfferStreakRescue(report.streakLost),
+                    supporter: offerMode == AdOfferMode.supporter,
                     failedMessage: l10n.adRewardFailed,
                     doneMessage: l10n.adRewardStreak,
                     onWatch: () => ref

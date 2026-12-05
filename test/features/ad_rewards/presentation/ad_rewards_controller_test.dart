@@ -19,7 +19,7 @@ Future<ProviderContainer> _container([FakeRewardedAdGateway? ads]) async {
     ..listen(playerProfileProvider, (_, _) {})
     ..listen(progressionControllerProvider, (_, _) {})
     ..listen(rewardedAdReadyProvider, (_, _) {})
-    ..listen(adOfferAvailableProvider, (_, _) {});
+    ..listen(adOfferModeProvider, (_, _) {});
   await container.read(progressionControllerProvider.future);
   return container;
 }
@@ -57,6 +57,6 @@ void main() {
   test('sans vidéo prête, rien n’est proposé', () async {
     final container = await _container();
     await container.read(rewardedAdReadyProvider.future);
-    expect(container.read(adOfferAvailableProvider), isFalse);
+    expect(container.read(adOfferModeProvider), isNull);
   });
 }

@@ -4,8 +4,10 @@ import 'package:arise/core/config/game_config.dart';
 import 'package:arise/core/utils/clock.dart';
 import 'package:arise/features/ad_rewards/data/google_rewarded_ad_gateway.dart';
 import 'package:arise/features/ad_rewards/domain/ad_rewards.dart';
+import 'package:arise/features/inventory/presentation/inventory_providers.dart';
 import 'package:arise/features/progression/domain/coins.dart';
 import 'package:arise/features/progression/presentation/progression_providers.dart';
+import 'package:arise/features/supporter/presentation/supporter_controller.dart';
 import 'package:arise/features/trials/presentation/trials_providers.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -23,18 +25,26 @@ Stream<bool> rewardedAdReady(Ref ref) async* {
   yield* gateway.readiness;
 }
 
-/// Une vidéo récompensée peut être proposée maintenant : vidéo prête,
-/// plafond du jour et délai entre deux vidéos respectés.
+/// Façon d'obtenir un bonus : en regardant une vidéo, ou directement pour
+/// un « Héros Soutien ».
+enum AdOfferMode { video, supporter }
+
+/// Bonus proposable maintenant (plafond du jour et délai respectés) et sa
+/// forme, ou `null`. Un Héros Soutien ne charge jamais de vidéo.
 @riverpod
-bool adOfferAvailable(Ref ref) {
-  final ready = ref.watch(rewardedAdReadyProvider).value ?? false;
+AdOfferMode? adOfferMode(Ref ref) {
   final progression = ref.watch(progressionControllerProvider).value?.state;
-  if (!ready || progression == null) return false;
-  return canOfferAd(progression, now: ref.watch(clockProvider)());
+  if (progression == null) return null;
+  final supporter = ref.watch(isSupporterProvider);
+  final now = ref.watch(clockProvider)();
+  if (!canOfferAd(progression, now: now, supporter: supporter)) return null;
+  if (supporter) return AdOfferMode.supporter;
+  final ready = ref.watch(rewardedAdReadyProvider).value ?? false;
+  return ready ? AdOfferMode.video : null;
 }
 
-/// Vidéos récompensées : montre la vidéo, puis verse la récompense calculée
-/// par les règles de `ad_rewards/domain`.
+/// Vidéos récompensées : montre la vidéo (sauf Héros Soutien), puis verse
+/// la récompense calculée par les règles de `ad_rewards/domain`.
 @Riverpod(keepAlive: true)
 class AdRewardsController extends _$AdRewardsController {
   @override
@@ -42,7 +52,10 @@ class AdRewardsController extends _$AdRewardsController {
 
   DateTime _now() => ref.read(clockProvider)();
 
-  Future<bool> _show() => ref.read(rewardedAdGatewayProvider).show();
+  /// Vidéo regardée jusqu'au bout, ou bonus direct d'un Héros Soutien.
+  Future<bool> _show() async =>
+      (await ref.read(inventoryRepositoryProvider).read()).supporter ||
+      await ref.read(rewardedAdGatewayProvider).show();
 
   /// Pièces offertes ([base] : pièces de la séance ou du coffre à doubler).
   Future<bool> claimCoins(

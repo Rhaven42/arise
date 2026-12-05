@@ -134,6 +134,24 @@ const List<EquipmentItem> bossRewardItems = [
   ),
 ];
 
+/// Tenue exclusive offerte avec l'achat « Héros Soutien » (SPEC §45) :
+/// elle ne se vend pas et n'apporte aucun avantage de jeu.
+const EquipmentItem supporterOutfit = EquipmentItem(
+  id: 'supporter_regalia',
+  slot: EquipmentSlot.chest,
+  rarity: Rarity.mythic,
+  dyeable: true,
+  baseId: 'golden_king',
+  tint: 0xFF7A4FD0,
+  material: EquipmentMaterial.plate,
+);
+
+/// Objets qui ne se vendent pas : récompenses de boss et tenue Soutien.
+const List<EquipmentItem> exclusiveItems = [
+  ...bossRewardItems,
+  supporterOutfit,
+];
+
 /// Tenues complètes vendues en boutique.
 const List<EquipmentItem> outfitCatalog = [
   EquipmentItem(
@@ -710,7 +728,7 @@ EquipmentItem? itemById(String id) {
   for (final item in equipmentCatalog) {
     if (item.id == id) return item;
   }
-  for (final item in bossRewardItems) {
+  for (final item in exclusiveItems) {
     if (item.id == id) return item;
   }
   return null;

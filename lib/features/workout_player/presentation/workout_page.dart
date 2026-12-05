@@ -156,13 +156,15 @@ class WorkoutPage extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final session = view.summary;
     final progress = view.progress;
+    final mode = ref.watch(adOfferModeProvider);
     if (session == null ||
         progress == null ||
         session.stoppedForPain ||
         session.exceededDailyCap ||
-        !ref.watch(adOfferAvailableProvider)) {
+        mode == null) {
       return const [];
     }
+    final supporter = mode == AdOfferMode.supporter;
     final ads = ref.read(adRewardsControllerProvider.notifier);
     final failed = l10n.adRewardFailed;
     Widget coins(AdPlacement placement, String label, {Coins? base}) {
@@ -170,6 +172,7 @@ class WorkoutPage extends ConsumerWidget {
       return RewardOfferButton(
         key: ValueKey(placement),
         label: label,
+        supporter: supporter,
         failedMessage: failed,
         doneMessage: l10n.adRewardCoins(formatCoins(l10n, reward)),
         onWatch: () => ads.claimCoins(placement, base: base ?? Coins.zero),
@@ -218,6 +221,7 @@ class WorkoutPage extends ConsumerWidget {
         RewardOfferButton(
           key: const ValueKey(AdPlacement.trialRetry),
           label: l10n.adOfferTrialRest(gameConfig.adRewards.trialMinRestHours),
+          supporter: supporter,
           failedMessage: failed,
           doneMessage: l10n.adRewardTrial,
           onWatch: () => ads.claimTrialRest(trial.trial.rank),

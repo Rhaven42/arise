@@ -43,7 +43,7 @@
 - [x] Clamshell et abductions à quatre pattes corrigés d'après des sources de référence : jambes en perspective (raccourci des cuisses), genoux à 90°, pieds joints, genou levé jusqu'à hauteur de hanche (05/12/2026)
 - [x] Mode admin (versions de test) : réglages de progression et retouche en direct de la pose des coiffures, enregistrée puis exportable (05/12/2026)
 - [x] Vidéos récompensées facultatives (identifiants de test AdMob, consentement RGPD) à 7 moments clés, plafonnées (05/12/2026)
-- [ ] Achat unique « Héros Soutien » (bonus sans vidéo, tenue exclusive)
+- [x] Achat unique « Héros Soutien » : bonus sans vidéo, tenue exclusive, restauration (05/12/2026)
 - [ ] Packs cosmétiques
 - [ ] Comptes AdMob et Play Console, vrais identifiants
 - [x] Mannequin épuré : retrait de la pose opposée, de la trajectoire et des halos, buste plus large, mains plus fines, cadre plus serré (02/12/2026)

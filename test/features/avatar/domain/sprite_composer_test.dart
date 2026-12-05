@@ -382,7 +382,7 @@ void main() {
       for (final sex in CharacterSex.values) {
         final id = '${race.id}_${sex.name}';
         expect(meta.bodies, contains(id));
-        for (final item in [...outfitCatalog, ...bossRewardItems]) {
+        for (final item in [...outfitCatalog, ...exclusiveItems]) {
           final p = real.paths(
             CharacterAppearance(
               bodyId: id,

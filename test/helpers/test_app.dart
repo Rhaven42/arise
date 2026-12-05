@@ -24,6 +24,7 @@ import 'package:arise/features/health/presentation/health_providers.dart';
 import 'package:arise/features/planning/presentation/planning_providers.dart';
 import 'package:arise/features/profile/domain/player_profile.dart';
 import 'package:arise/features/profile/presentation/profile_providers.dart';
+import 'package:arise/features/supporter/presentation/supporter_controller.dart';
 import 'package:arise/features/workout_player/presentation/workout_cues.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/widgets.dart';
@@ -38,6 +39,7 @@ import 'fake_health_source.dart';
 import 'fake_music_player.dart';
 import 'fake_reminder_scheduler.dart';
 import 'fake_rewarded_ad_gateway.dart';
+import 'fake_supporter_store.dart';
 import 'fake_workout_cues.dart';
 
 /// Date fixe utilisée par les tests.
@@ -92,6 +94,7 @@ ProviderContainer createTestContainer({
   FakeHealthSource? health,
   FakeHairFitStore? hairFits,
   FakeRewardedAdGateway? ads,
+  FakeSupporterStore? supporterStore,
 }) {
   return ProviderContainer.test(
     overrides: [
@@ -123,6 +126,9 @@ ProviderContainer createTestContainer({
       hairFitStoreProvider.overrideWithValue(hairFits ?? FakeHairFitStore()),
       rewardedAdGatewayProvider.overrideWithValue(
         ads ?? FakeRewardedAdGateway(),
+      ),
+      supporterStoreProvider.overrideWithValue(
+        supporterStore ?? FakeSupporterStore(),
       ),
       exerciseCatalogProvider.overrideWith((_) async => testCatalog),
       figureMotionsProvider.overrideWith((_) async => testMotions),

@@ -4,8 +4,8 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'inventory.freezed.dart';
 part 'inventory.g.dart';
 
-/// Ce que possède le joueur : objets, coiffures débloquées, objets portés
-/// et teintures. Enregistré en JSON sur le téléphone.
+/// Ce que possède le joueur : objets, coiffures débloquées, objets portés,
+/// teintures et statut « Héros Soutien ». Enregistré en JSON sur le téléphone.
 @freezed
 abstract class Inventory with _$Inventory {
   const factory Inventory({
@@ -20,6 +20,9 @@ abstract class Inventory with _$Inventory {
 
     /// Teinture choisie par objet (couleur ARGB).
     @Default(<String, int>{}) Map<String, int> dyes,
+
+    /// Achat « Héros Soutien » obtenu (bonus sans vidéo, tenue exclusive).
+    @Default(false) bool supporter,
   }) = _Inventory;
 
   factory Inventory.fromJson(Map<String, dynamic> json) =>
