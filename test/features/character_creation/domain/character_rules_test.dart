@@ -43,14 +43,14 @@ void main() {
     final styles = hairStylesFor(CharacterRace.minotaur, CharacterSex.female);
     expect(styles.first, 0);
     expect(styles, isNot(contains(4)));
-    // 17 coiffures, dont une retirée chez les femmes.
+    // Crâne rasé + 17 coiffures, dont une retirée chez les femmes.
     expect(
       hairStylesFor(CharacterRace.human, CharacterSex.female),
-      hasLength(16),
+      hasLength(17),
     );
     expect(
       hairStylesFor(CharacterRace.human, CharacterSex.male),
-      hasLength(17),
+      hasLength(18),
     );
     // Coiffures dessinées sur leur tête : toutes proposées.
     for (final race in [CharacterRace.minotaur, CharacterRace.gnome]) {
