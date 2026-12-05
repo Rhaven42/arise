@@ -311,6 +311,7 @@ TrialOutcome resolveTrial({
       trials: trials.copyWith(
         attempts: attempts,
         lastDefeatAt: {...trials.lastDefeatAt, trial.rank: at},
+        restShortened: {...trials.restShortened}..remove(trial.rank),
       ),
       retryAt: at.add(Duration(hours: config.trials.retryCooldownHours)),
     );

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:arise/core/config/game_config.dart';
 import 'package:arise/core/design_system/widgets/arise_button.dart';
 import 'package:arise/core/design_system/widgets/rank_badge.dart';
+import 'package:arise/core/design_system/widgets/reward_offer_button.dart';
 import 'package:arise/core/design_system/widgets/stat_gem.dart';
 import 'package:arise/core/design_system/widgets/stone_frame.dart';
 import 'package:arise/core/design_system/widgets/system_window.dart';
@@ -13,6 +14,7 @@ import 'package:arise/core/theme/arise_spacing.dart';
 import 'package:arise/core/theme/arise_typography.dart';
 import 'package:arise/core/utils/clock.dart';
 import 'package:arise/core/utils/weekdays.dart';
+import 'package:arise/features/ad_rewards/presentation/ad_rewards_controller.dart';
 import 'package:arise/features/character_creation/presentation/character_providers.dart';
 import 'package:arise/features/exercises/domain/stat_id.dart';
 import 'package:arise/features/planning/domain/schedule.dart';
@@ -117,6 +119,17 @@ class _SystemHomeBody extends ConsumerWidget {
           _ReportWindow(
             report: report,
             onDismiss: () => unawaited(controller.dismissReport()),
+            // Série perdue : une vidéo facultative la restaure.
+            rescue: report.streakLost > 0 && ref.watch(adOfferAvailableProvider)
+                ? RewardOfferButton(
+                    label: l10n.adOfferStreakRescue(report.streakLost),
+                    failedMessage: l10n.adRewardFailed,
+                    doneMessage: l10n.adRewardStreak,
+                    onWatch: () => ref
+                        .read(adRewardsControllerProvider.notifier)
+                        .claimStreakRescue(report.streakLost),
+                  )
+                : null,
           ),
         ],
         // Message du Système seulement quand il y a quelque chose à dire.
@@ -440,10 +453,17 @@ class _StatsPanel extends StatelessWidget {
 }
 
 class _ReportWindow extends StatelessWidget {
-  const _ReportWindow({required this.report, required this.onDismiss});
+  const _ReportWindow({
+    required this.report,
+    required this.onDismiss,
+    this.rescue,
+  });
 
   final RolloverReport report;
   final VoidCallback onDismiss;
+
+  /// Offre de vidéo pour restaurer la série perdue, ou rien.
+  final Widget? rescue;
 
   @override
   Widget build(BuildContext context) {
@@ -473,6 +493,10 @@ class _ReportWindow extends StatelessWidget {
               l10n.homeReportStreakLost(report.streakLost),
               style: textTheme.bodyLarge,
             ),
+          if (rescue case final offer?) ...[
+            const SizedBox(height: AriseSpacing.sm),
+            offer,
+          ],
           if (report.penaltyStarted)
             Text(
               l10n.homePenaltyBody,

@@ -31,6 +31,7 @@ class WorkoutSummaryView extends StatelessWidget {
     this.trialOutcome,
     this.achievementsUnlocked = const [],
     this.onShowShadows,
+    this.rewardOffers = const [],
   });
 
   final CompletedSession session;
@@ -49,6 +50,9 @@ class WorkoutSummaryView extends StatelessWidget {
 
   /// Une Ombre attend d'être extraite : ouvre la page des Ombres.
   final VoidCallback? onShowShadows;
+
+  /// Offres facultatives « vidéo contre bonus » (pièces doublées…).
+  final List<Widget> rewardOffers;
   final Map<String, Exercise> exercises;
   final VoidCallback onClose;
 
@@ -153,6 +157,10 @@ class WorkoutSummaryView extends StatelessWidget {
             ],
           ),
         ),
+        for (final offer in rewardOffers) ...[
+          const SizedBox(height: AriseSpacing.sm),
+          offer,
+        ],
         if (session.exceededDailyCap) ...[
           const SizedBox(height: AriseSpacing.md),
           _Caution(body: l10n.workoutSummaryCapWarning),

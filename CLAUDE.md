@@ -7,6 +7,8 @@
 > Depuis le 12/11/2026, le nom affiché aux utilisateurs est **Hero Protocol** (SPEC.md §35) ; « ARISE » / `arise` reste le nom de code interne.
 >
 > Depuis le 19/11/2026, le héros est en **pixel art** (SPEC.md §41) : plus de modèles 3D.
+>
+> Depuis le 05/12/2026, seule exception au hors-ligne : vidéos récompensées facultatives (AdMob) et achats intégrés (SPEC.md §44).
 
 ## 1. Le projet en une phrase
 ARISE est une application mobile de sport gamifiée (Android + iOS), dans l'esprit « chasseur qui s'éveille et monte en rang » : l'utilisateur fait du sport réel, gagne de l'expérience, monte de niveau, débloque des rangs et fait évoluer un héros en pixel art personnalisable dans le royaume original d'**Arisia**.

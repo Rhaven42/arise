@@ -28,6 +28,17 @@ void main() {
       }, RankId.values.toSet());
     });
 
+    test('les vidéos récompensées restent rares et respectent le repos', () {
+      final ads = gameConfig.adRewards;
+      expect(ads.maxPerDay, inInclusiveRange(1, 10));
+      expect(ads.cooldownSeconds, greaterThanOrEqualTo(60));
+      expect(ads.trialMinRestHours, greaterThan(0));
+      expect(
+        ads.trialMinRestHours,
+        lessThanOrEqualTo(gameConfig.trials.retryCooldownHours),
+      );
+    });
+
     test('le dernier rang est atteignable avant le niveau maximum', () {
       expect(
         gameConfig.ranks.last.minLevel,

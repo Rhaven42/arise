@@ -10,6 +10,7 @@ import 'package:arise/core/database/app_database.dart';
 import 'package:arise/core/router/app_router.dart';
 import 'package:arise/core/utils/clock.dart';
 import 'package:arise/features/account/presentation/account_providers.dart';
+import 'package:arise/features/ad_rewards/presentation/ad_rewards_controller.dart';
 import 'package:arise/features/avatar/presentation/character_renderer.dart';
 import 'package:arise/features/avatar/presentation/hair_fit_providers.dart';
 import 'package:arise/features/backup/presentation/backup_controller.dart';
@@ -36,6 +37,7 @@ import 'fake_hair_fit_store.dart';
 import 'fake_health_source.dart';
 import 'fake_music_player.dart';
 import 'fake_reminder_scheduler.dart';
+import 'fake_rewarded_ad_gateway.dart';
 import 'fake_workout_cues.dart';
 
 /// Date fixe utilisée par les tests.
@@ -89,6 +91,7 @@ ProviderContainer createTestContainer({
   FakeAccountStorage? accountStorage,
   FakeHealthSource? health,
   FakeHairFitStore? hairFits,
+  FakeRewardedAdGateway? ads,
 }) {
   return ProviderContainer.test(
     overrides: [
@@ -118,6 +121,9 @@ ProviderContainer createTestContainer({
       musicPlayerProvider.overrideWithValue(music ?? FakeMusicPlayer()),
       healthSourceProvider.overrideWithValue(health ?? FakeHealthSource()),
       hairFitStoreProvider.overrideWithValue(hairFits ?? FakeHairFitStore()),
+      rewardedAdGatewayProvider.overrideWithValue(
+        ads ?? FakeRewardedAdGateway(),
+      ),
       exerciseCatalogProvider.overrideWith((_) async => testCatalog),
       figureMotionsProvider.overrideWith((_) async => testMotions),
       bodyShapesProvider.overrideWith((_) async => testBodyShapes),

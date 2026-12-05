@@ -58,6 +58,12 @@ abstract class ProgressionState with _$ProgressionState {
     /// choix (un changement par mois).
     HeroClass? heroClass,
     DateTime? classChangedAt,
+
+    /// Vidéos récompensées regardées : jour (heure locale) et nombre ce
+    /// jour-là, dernière vidéo (UTC). Voir `features/ad_rewards`.
+    @NullableCivilDateConverter() CivilDate? adDay,
+    @Default(0) int adViewsOnDay,
+    DateTime? lastAdAt,
   }) = _ProgressionState;
 
   const ProgressionState._();
