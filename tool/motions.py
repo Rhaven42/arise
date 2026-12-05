@@ -635,6 +635,141 @@ def _lot8():
 
 MOTIONS.update(_lot8())
 
+
+# Lot 9 : muscles peu sollicités (exercices ajoutés le 05/12/2026).
+def _front(pose, anchor, target):
+    """Articulations d'une pose vue de face, `anchor` posée sur `target`."""
+    pose = {**DEFAULT, **pose}
+    return joints(pose, "front", solve_root({**pose, "anchor": (anchor, target)}, "front"))
+
+def _front_limb(j, side, part, goal, bend):
+    """Angles (vue de face, convention miroir) d'un bras (`part` = "arm") ou
+    d'une jambe ("leg") du côté `side` pour amener son extrémité sur `goal`."""
+    base = j[f"shoulder_{side}"] if part == "arm" else j[f"hip_{side}"]
+    l1, l2 = (L["upper_arm"], L["forearm"]) if part == "arm" else (L["thigh"], L["shin"])
+    a1, a2 = ik(base, goal, l1, l2, bend)
+    sgn = 1 if side == "n" else -1
+    keys = ("ua", "fa") if part == "arm" else ("th", "sh")
+    return {f"{keys[0]}_{side}": round(a1 * sgn, 2), f"{keys[1]}_{side}": round(a2 * sgn, 2)}
+
+def _lot9():
+    m = {}
+    # Planche latérale avec descente de hanche : coude et pieds fixes, le
+    # bassin descend vers le sol puis remonte.
+    plank = MOTIONS["side_plank"]["keys"][0]
+    pj = _front(plank["pose"], "ankle_n", (0, 0))
+    elbow = pj["elbow_n"]
+
+    def side_plank(leg):
+        pose = {**DEFAULT, **plank["pose"], "th_n": leg, "sh_n": leg, "th_f": -leg, "sh_f": -leg}
+        j = _front(pose, "ankle_n", (0, 0))
+        base = (j["root"][0] + FRONT_SHOULDER_DX, j["root"][1])
+        t, ua = ik(base, elbow, L["torso"] * SHOULDER_AT, L["upper_arm"], -1)
+        return kf({**pose, "t": t, "ua_n": ua}, "ankle_n", (0, 0), hold=0.7)
+    m["side_plank_hip_dip"] = dict(view="front", keys=[side_plank(77.5), side_plank(66)])
+    # Planche de Copenhague : planche latérale sur l'avant-bras, pied du
+    # dessus posé sur un banc, jambe du dessous décollée sous le banc.
+    cop = dict(t=-84, ua_n=0, fa_n=-90, ua_f=180, fa_f=180,
+               th_f=-95, sh_f=-95, th_n=93, sh_n=93)
+    ankle = _front(cop, "elbow_n", (0, 0))["ankle_f"]
+    top, ax = round(ankle[1] + 0.035, 3), ankle[0]
+    m["copenhagen_plank"] = dict(view="front", keys=[
+        kf(cop, "elbow_n", (0, 0), hold=1.6),
+        kf({**cop, "t": -85, "th_f": -94, "sh_f": -94}, "elbow_n", (0, 0), hold=1.6)],
+        props=[box(round(ax - 0.45, 3), top, round(ax + 0.3, 3), round(top + 0.06, 3)),
+               box(round(ax + 0.2, 3), round(top + 0.06, 3), round(ax + 0.27, 3), 0)])
+    # Clamshell : allongé sur le côté, pieds joints, le genou du dessus
+    # s'ouvre vers le plafond.
+    lying = MOTIONS["side_lying_leg_raise"]["keys"][0]["pose"]
+    lj = _front(lying, "ankle_n", (0, 0))
+    feet = (lj["ankle_f"][0], lj["ankle_f"][1])
+    open_ = {**lying, **_front_limb(lj, "f", "leg", (feet[0] - 0.1, feet[1] - 0.03), 1)}
+    m["clamshell"] = dict(view="front", keys=[
+        kf(lying, "ankle_n", (0, 0), hold=0.8), kf(open_, "ankle_n", (0, 0), hold=0.8)])
+    # Marche latérale à l'élastique : demi-squat, un pied s'écarte, l'autre
+    # le rejoint ; aller puis retour.
+    arms = dict(ua_n=14, fa_n=-40, ua_f=14, fa_f=-40)
+    narrow = dict(t=180, th_n=6, sh_n=2, th_f=6, sh_f=2, **arms)
+    wide = dict(t=180, th_n=24, sh_n=16, th_f=24, sh_f=16, **arms)
+    b = _front(wide, "ankle_f", (0, 0))
+    step = round(b["ankle_n"][0], 3)
+    m["lateral_band_walk"] = dict(view="front", keys=[
+        kf(narrow, "ankle_f", (0, 0), hold=0.4), kf(wide, "ankle_f", (0, 0), hold=0.4),
+        kf(narrow, "ankle_n", (step, 0), hold=0.4), kf(wide, "ankle_n", (step, 0), hold=0.4)])
+    # Mollets assis : assis sur un banc, les talons montent, le bassin
+    # reste posé.
+    seat = dict(t=180, th_n=90, sh_n=0, th_f=90, sh_f=0, ft_n=90, ft_f=90)
+    root = root_from("ankle_n", (0, 0), {**DEFAULT, **seat})
+    toe = joints({**DEFAULT, **seat}, "side", root)["toe_n"]
+
+    def seated(ft):
+        ankle = add(toe, ft + 180, L["foot"])
+        hip = joints({**DEFAULT, **seat}, "side", root)["hip_n"]
+        th, sh = ik(hip, ankle, L["thigh"], L["shin"], 1)
+        pose = {**DEFAULT, **seat, "th_n": th, "sh_n": sh, "th_f": th, "sh_f": sh, "ft_n": ft, "ft_f": ft}
+        j = joints(pose, "side", root)
+        knee = j["knee_n"]
+        ua, fa = ik(j["shoulder_n"], (knee[0] - 0.02, knee[1] - 0.05), L["upper_arm"], L["forearm"], -1)
+        pose.update(ua_n=ua, fa_n=fa, ua_f=ua, fa_f=fa)
+        return kf(pose, "root", root)
+    m["seated_calf_raise"] = dict(view="side", keys=[seated(90), seated(45)],
+        props=[box(round(root[0] - 0.22, 3), round(root[1] + 0.04, 3), round(root[0] + 0.12, 3), 0)])
+    # Suspension à la barre : bras tendus, épaules engagées, corps immobile.
+    hang = MOTIONS["pull_up"]["keys"][0]["pose"]
+    m["dead_hang"] = dict(view="side", keys=[
+        kf(hang, "hand_n", hold=1.6), kf({**hang, "sl": -0.03, "th_n": 10, "th_f": 10}, "hand_n", hold=1.6)],
+        props=[bar(0, 0)], ground=False)
+    # Marche du fermier : marche, bras tendus le long du corps, une charge
+    # dans chaque main.
+    walk = []
+    for k in MOTIONS["walking"]["keys"]:
+        walk.append({**k, "pose": {**k["pose"], "ua_n": 2, "fa_n": 2, "ua_f": 2, "fa_f": 2}})
+    m["farmer_walk"] = dict(view="side", keys=walk)
+    # Y-T-W : buste penché en avant (raccourci, vu de face), les bras
+    # dessinent un Y, un T puis un W.
+    lean = dict(t=180, tz=0.5, th_n=3, sh_n=3, th_f=3, sh_f=3)
+    rest = dict(lean, ua_n=8, fa_n=4, ua_f=8, fa_f=4)
+    m["ytw_raise"] = dict(view="front", keys=[
+        kf(rest, "ankle_n", hold=0.4), kf(dict(lean, ua_n=150, fa_n=152, ua_f=150, fa_f=152), "ankle_n", hold=0.7),
+        kf(rest, "ankle_n", hold=0.4), kf(dict(lean, ua_n=90, fa_n=90, ua_f=90, fa_f=90), "ankle_n", hold=0.7),
+        kf(rest, "ankle_n", hold=0.4), kf(dict(lean, ua_n=60, fa_n=150, ua_f=60, fa_f=150), "ankle_n", hold=0.7)])
+    # Face pull : bras tendus devant, tirés vers le visage, coudes hauts
+    # (vus de profil, les coudes restent à hauteur d'épaules).
+    m["face_pull"] = dict(view="side", keys=[
+        kf(dict(ua_n=86, fa_n=88, ua_f=86, fa_f=88)),
+        kf(dict(ua_n=100, fa_n=222, ua_f=100, fa_f=222, hd=-4))])
+    # Rotation externe à l'élastique : coudes au corps, les avant-bras
+    # s'ouvrent vers l'extérieur.
+    m["band_external_rotation"] = dict(view="front", keys=[
+        kf(dict(ua_n=6, fa_n=-72, ua_f=6, fa_f=-72), "root"),
+        kf(dict(ua_n=6, fa_n=70, ua_f=6, fa_f=70), "root")])
+    # Bûcheron : mains jointes, de l'épaule haute vers le genou opposé.
+    def chop(high):
+        legs = dict(th_n=14, sh_n=14, th_f=14, sh_f=14) if high else \
+            dict(t=190, th_n=34, sh_n=-4, th_f=34, sh_f=-4)
+        pose = {**DEFAULT, **legs}
+        j = _front(pose, "ankle_n", (0, 0))
+        r = j["root"]
+        goal = (r[0] + 0.42, r[1] - 0.92) if high else (j["knee_f"][0] - 0.02, j["knee_f"][1] - 0.12)
+        pose.update(_front_limb(j, "n", "arm", goal, -1 if high else 1))
+        pose.update(_front_limb(j, "f", "arm", goal, 1 if high else -1))
+        return kf(pose, "ankle_n", (0, 0), hold=0.6)
+    m["wood_chop"] = dict(view="front", keys=[chop(True), chop(False)], unwrap=True)
+    # Gainage de la nuque : une main appuie sur le côté de la tête, la tête
+    # résiste sans bouger ; puis l'autre côté.
+    def press(side):
+        pose = {**DEFAULT, "ua_n": 4, "fa_n": 4, "ua_f": 4, "fa_f": 4}
+        j = _front(pose, "ankle_n", (0, 0))
+        head = j["head"]
+        sgn = 1 if side == "n" else -1
+        pose.update(_front_limb(j, side, "arm", (head[0] + sgn * 0.12, head[1] - 0.02), -sgn))
+        return kf(pose, "ankle_n", (0, 0), hold=1.6)
+    rest = kf(dict(ua_n=4, fa_n=4, ua_f=4, fa_f=4), "ankle_n", (0, 0), hold=0.3)
+    m["neck_isometrics"] = dict(view="front", keys=[press("n"), rest, press("f"), rest])
+    return m
+
+MOTIONS.update(_lot9())
+
 def _wall(motion, joint, side, gap=0.04):
     """Mur vertical touchant l'articulation `joint` de la première pose."""
     k = motion["keys"][0]
@@ -669,6 +804,9 @@ HELD = {
     "goblet_squat": "kettlebell",
     "kettlebell_swing": "kettlebell",
     "band_pull_apart": "band",
+    "band_external_rotation": "band",
+    "farmer_walk": "dumbbell",
+    "wood_chop": "kettlebell",
     "jump_rope": "rope",
 }
 
@@ -683,7 +821,7 @@ CUES = {
     "hip_thrust", "sumo_squat", "goblet_squat", "front_raise", "good_morning",
     "deadlift", "floor_press", "reverse_crunch", "side_lying_leg_raise",
     "row", "calf_raise", "reverse_fly", "shrug",
-    "kettlebell_swing",
+    "kettlebell_swing", "seated_calf_raise", "side_plank_hip_dip",
 }
 
 

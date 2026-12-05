@@ -2646,6 +2646,451 @@
    ]
   },
   {
+   "id": "copenhagen_plank",
+   "motion": "copenhagen_plank",
+   "type": "duration",
+   "volumeRule": "strength",
+   "stats": {
+    "strength": 0.6,
+    "endurance": 0.4
+   },
+   "primaryMuscles": [
+    "adductors",
+    "obliques"
+   ],
+   "secondaryMuscles": [
+    "transversus_abdominis",
+    "gluteus_medius"
+   ],
+   "weakMuscles": [],
+   "equipmentAnyOf": [
+    "bench"
+   ],
+   "difficulty": 3,
+   "reviewStatus": "validated",
+   "name": "Planche de Copenhague",
+   "description": "Planche latérale sur l'avant-bras, le pied du dessus posé sur un banc.",
+   "instructions": [
+    "Allongé sur le côté, avant-bras au sol sous l'épaule.",
+    "Pose le pied du dessus sur le banc, l'autre jambe en dessous.",
+    "Monte le bassin et garde le corps aligné."
+   ],
+   "mistakes": [
+    "Laisser tomber le bassin.",
+    "Poser le genou plutôt que le pied au début : commence par cette version si c'est trop dur."
+   ]
+  },
+  {
+   "id": "clamshell",
+   "motion": "clamshell",
+   "type": "reps",
+   "volumeRule": "strength",
+   "stats": {
+    "strength": 0.6,
+    "agility": 0.4
+   },
+   "primaryMuscles": [
+    "gluteus_medius",
+    "abductors"
+   ],
+   "secondaryMuscles": [
+    "gluteus_maximus"
+   ],
+   "weakMuscles": [],
+   "equipmentAnyOf": [
+    "yogaMat"
+   ],
+   "difficulty": 1,
+   "reviewStatus": "validated",
+   "name": "Clamshell",
+   "description": "Allongé sur le côté, genoux pliés, le genou du dessus s'ouvre comme un coquillage.",
+   "instructions": [
+    "Allongé sur le côté, genoux pliés, pieds joints.",
+    "Ouvre le genou du dessus sans décoller les pieds.",
+    "Referme lentement, puis change de côté."
+   ],
+   "mistakes": [
+    "Basculer le bassin en arrière.",
+    "Décoller les pieds l'un de l'autre."
+   ]
+  },
+  {
+   "id": "lateral_band_walk",
+   "motion": "lateral_band_walk",
+   "type": "reps",
+   "volumeRule": "strength",
+   "stats": {
+    "strength": 0.6,
+    "agility": 0.4
+   },
+   "primaryMuscles": [
+    "gluteus_medius",
+    "abductors"
+   ],
+   "secondaryMuscles": [
+    "gluteus_maximus",
+    "quadriceps"
+   ],
+   "weakMuscles": [],
+   "equipmentAnyOf": [
+    "resistanceBands"
+   ],
+   "difficulty": 1,
+   "reviewStatus": "validated",
+   "name": "Marche latérale à l'élastique",
+   "description": "Pas chassés en demi-squat, élastique autour des genoux ou des chevilles.",
+   "instructions": [
+    "Élastique au-dessus des genoux, genoux légèrement fléchis.",
+    "Fais un pas sur le côté, puis ramène l'autre pied sans coller les pieds.",
+    "Garde l'élastique tendu, aller puis retour."
+   ],
+   "mistakes": [
+    "Laisser les genoux rentrer vers l'intérieur.",
+    "Se redresser complètement entre les pas."
+   ]
+  },
+  {
+   "id": "seated_calf_raise",
+   "motion": "seated_calf_raise",
+   "type": "reps",
+   "volumeRule": "strength",
+   "stats": {
+    "strength": 0.6,
+    "endurance": 0.4
+   },
+   "primaryMuscles": [
+    "soleus"
+   ],
+   "secondaryMuscles": [
+    "gastrocnemius"
+   ],
+   "weakMuscles": [],
+   "equipmentAnyOf": [],
+   "difficulty": 1,
+   "reviewStatus": "validated",
+   "name": "Mollets assis",
+   "description": "Assis, genoux pliés, les talons se lèvent : cible le soléaire.",
+   "instructions": [
+    "Assis, pieds à plat, genoux au-dessus des chevilles.",
+    "Monte sur la pointe des pieds le plus haut possible.",
+    "Redescends lentement ; une charge sur les cuisses rend l'exercice plus dur."
+   ],
+   "mistakes": [
+    "Rebondir en bas du mouvement.",
+    "Pousser avec les mains."
+   ]
+  },
+  {
+   "id": "reverse_curl",
+   "motion": "biceps_curl",
+   "type": "reps",
+   "volumeRule": "strength",
+   "stats": {
+    "strength": 1
+   },
+   "primaryMuscles": [
+    "brachioradialis",
+    "forearm_extensors"
+   ],
+   "secondaryMuscles": [
+    "biceps_brachii",
+    "brachialis"
+   ],
+   "weakMuscles": [],
+   "equipmentAnyOf": [
+    "dumbbells",
+    "barbell",
+    "resistanceBands"
+   ],
+   "difficulty": 1,
+   "reviewStatus": "validated",
+   "name": "Curl inversé",
+   "description": "Curl paumes vers le bas, qui insiste sur les avant-bras.",
+   "instructions": [
+    "Debout, charges en main, paumes vers le bas.",
+    "Plie les coudes pour monter la charge, coudes près du corps.",
+    "Redescends lentement."
+   ],
+   "mistakes": [
+    "Casser les poignets.",
+    "Prendre de l'élan avec le dos."
+   ]
+  },
+  {
+   "id": "dead_hang",
+   "motion": "dead_hang",
+   "type": "duration",
+   "volumeRule": "strength",
+   "stats": {
+    "strength": 0.6,
+    "endurance": 0.4
+   },
+   "primaryMuscles": [
+    "forearm_flexors"
+   ],
+   "secondaryMuscles": [
+    "latissimus_dorsi",
+    "teres_major"
+   ],
+   "weakMuscles": [],
+   "equipmentAnyOf": [
+    "pullUpBar"
+   ],
+   "difficulty": 2,
+   "reviewStatus": "validated",
+   "name": "Suspension à la barre",
+   "description": "Suspendu à la barre, bras tendus : travaille la poigne.",
+   "instructions": [
+    "Attrape la barre, mains à largeur d'épaules.",
+    "Laisse-toi pendre, bras tendus, épaules légèrement engagées.",
+    "Respire calmement et lâche avant que la prise ne glisse."
+   ],
+   "mistakes": [
+    "Se balancer.",
+    "Hausser les épaules jusqu'aux oreilles."
+   ]
+  },
+  {
+   "id": "farmer_walk",
+   "motion": "farmer_walk",
+   "type": "duration",
+   "volumeRule": "strength",
+   "stats": {
+    "strength": 0.6,
+    "endurance": 0.4
+   },
+   "primaryMuscles": [
+    "forearm_flexors",
+    "trapezius_upper"
+   ],
+   "secondaryMuscles": [
+    "transversus_abdominis",
+    "obliques",
+    "erector_spinae"
+   ],
+   "weakMuscles": [],
+   "equipmentAnyOf": [
+    "dumbbells",
+    "kettlebell"
+   ],
+   "difficulty": 1,
+   "reviewStatus": "validated",
+   "name": "Marche du fermier",
+   "description": "Marche avec une charge lourde dans chaque main.",
+   "instructions": [
+    "Ramasse les charges en gardant le dos plat.",
+    "Marche à petits pas, buste droit, épaules basses.",
+    "Pose les charges en pliant les jambes."
+   ],
+   "mistakes": [
+    "Pencher d'un côté.",
+    "Arrondir le dos pour ramasser les charges."
+   ]
+  },
+  {
+   "id": "ytw_raise",
+   "motion": "ytw_raise",
+   "type": "reps",
+   "volumeRule": "strength",
+   "stats": {
+    "strength": 0.6,
+    "agility": 0.4
+   },
+   "primaryMuscles": [
+    "trapezius_mid_lower",
+    "rhomboids"
+   ],
+   "secondaryMuscles": [
+    "deltoid_posterior",
+    "rotator_cuff"
+   ],
+   "weakMuscles": [],
+   "equipmentAnyOf": [],
+   "difficulty": 1,
+   "reviewStatus": "validated",
+   "name": "Y-T-W penché",
+   "description": "Buste penché en avant, les bras dessinent un Y, un T puis un W.",
+   "instructions": [
+    "Penche le buste en avant, dos plat, genoux souples.",
+    "Monte les bras en Y, puis en T, puis en W, pouces vers le haut.",
+    "Serre les omoplates en haut de chaque lettre."
+   ],
+   "mistakes": [
+    "Hausser les épaules.",
+    "Arrondir le dos."
+   ]
+  },
+  {
+   "id": "face_pull",
+   "motion": "face_pull",
+   "type": "reps",
+   "volumeRule": "strength",
+   "stats": {
+    "strength": 1
+   },
+   "primaryMuscles": [
+    "deltoid_posterior",
+    "rhomboids",
+    "trapezius_mid_lower"
+   ],
+   "secondaryMuscles": [
+    "rotator_cuff",
+    "biceps_brachii"
+   ],
+   "weakMuscles": [],
+   "equipmentAnyOf": [
+    "resistanceBands"
+   ],
+   "difficulty": 1,
+   "reviewStatus": "validated",
+   "name": "Face pull à l'élastique",
+   "description": "Élastique accroché devant soi, tiré vers le visage, coudes hauts.",
+   "instructions": [
+    "Accroche l'élastique à hauteur de visage, bras tendus devant toi.",
+    "Tire vers le visage en écartant les mains, coudes hauts.",
+    "Reviens lentement."
+   ],
+   "mistakes": [
+    "Tirer avec les coudes bas.",
+    "Se pencher en arrière."
+   ]
+  },
+  {
+   "id": "band_external_rotation",
+   "motion": "band_external_rotation",
+   "type": "reps",
+   "volumeRule": "strength",
+   "stats": {
+    "strength": 0.5,
+    "agility": 0.5
+   },
+   "primaryMuscles": [
+    "rotator_cuff"
+   ],
+   "secondaryMuscles": [
+    "deltoid_posterior"
+   ],
+   "weakMuscles": [],
+   "equipmentAnyOf": [
+    "resistanceBands"
+   ],
+   "difficulty": 1,
+   "reviewStatus": "validated",
+   "name": "Rotation externe à l'élastique",
+   "description": "Coudes collés au corps, les avant-bras s'ouvrent vers l'extérieur.",
+   "instructions": [
+    "Tiens l'élastique à deux mains, coudes pliés à 90° contre le corps.",
+    "Ouvre les avant-bras vers l'extérieur sans décoller les coudes.",
+    "Reviens lentement ; choisis un élastique léger."
+   ],
+   "mistakes": [
+    "Décoller les coudes du corps.",
+    "Prendre un élastique trop dur."
+   ]
+  },
+  {
+   "id": "wood_chop",
+   "motion": "wood_chop",
+   "type": "reps",
+   "volumeRule": "strength",
+   "stats": {
+    "strength": 0.6,
+    "agility": 0.4
+   },
+   "primaryMuscles": [
+    "obliques"
+   ],
+   "secondaryMuscles": [
+    "rectus_abdominis",
+    "transversus_abdominis",
+    "deltoid_anterior"
+   ],
+   "weakMuscles": [],
+   "equipmentAnyOf": [
+    "dumbbells",
+    "kettlebell",
+    "resistanceBands"
+   ],
+   "difficulty": 2,
+   "reviewStatus": "validated",
+   "name": "Bûcheron",
+   "description": "Charge tenue à deux mains, tirée en diagonale de l'épaule vers le genou opposé.",
+   "instructions": [
+    "Debout, charge à deux mains au-dessus d'une épaule.",
+    "Descends en diagonale vers le genou opposé en pivotant le buste et en fléchissant les jambes.",
+    "Remonte en contrôlant, puis change de côté."
+   ],
+   "mistakes": [
+    "Arrondir le dos en bas.",
+    "Tourner seulement avec les bras."
+   ]
+  },
+  {
+   "id": "side_plank_hip_dip",
+   "motion": "side_plank_hip_dip",
+   "type": "reps",
+   "volumeRule": "strength",
+   "stats": {
+    "strength": 0.5,
+    "endurance": 0.5
+   },
+   "primaryMuscles": [
+    "obliques"
+   ],
+   "secondaryMuscles": [
+    "transversus_abdominis",
+    "gluteus_medius"
+   ],
+   "weakMuscles": [],
+   "equipmentAnyOf": [
+    "yogaMat"
+   ],
+   "difficulty": 2,
+   "reviewStatus": "validated",
+   "name": "Planche latérale avec descente de hanche",
+   "description": "En planche latérale, le bassin descend vers le sol puis remonte.",
+   "instructions": [
+    "En planche latérale sur l'avant-bras, corps aligné.",
+    "Descends le bassin vers le sol sans le poser.",
+    "Remonte en serrant la taille, puis change de côté."
+   ],
+   "mistakes": [
+    "Laisser l'épaule s'effondrer.",
+    "Tourner le buste vers le sol."
+   ]
+  },
+  {
+   "id": "neck_isometrics",
+   "motion": "neck_isometrics",
+   "type": "duration",
+   "volumeRule": "strength",
+   "stats": {
+    "strength": 0.5,
+    "vitality": 0.5
+   },
+   "primaryMuscles": [
+    "sternocleidomastoid"
+   ],
+   "secondaryMuscles": [
+    "trapezius_upper"
+   ],
+   "weakMuscles": [],
+   "equipmentAnyOf": [],
+   "difficulty": 1,
+   "reviewStatus": "validated",
+   "name": "Gainage de la nuque",
+   "description": "La main appuie doucement sur la tête, le cou résiste sans bouger.",
+   "instructions": [
+    "Debout ou assis, dos droit.",
+    "Pose une main sur le côté de la tête et pousse doucement, la tête ne bouge pas.",
+    "Tiens quelques secondes, puis change de côté ; front et arrière de la tête aussi."
+   ],
+   "mistakes": [
+    "Pousser fort ou par à-coups.",
+    "Continuer en cas de douleur ou de vertige."
+   ]
+  },
+  {
    "id": "jump_lunge",
    "motion": "jump_lunge",
    "type": "reps",
