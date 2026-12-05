@@ -44,7 +44,7 @@
 - [x] Mode admin (versions de test) : réglages de progression et retouche en direct de la pose des coiffures, enregistrée puis exportable (05/12/2026)
 - [x] Vidéos récompensées facultatives (identifiants de test AdMob, consentement RGPD) à 7 moments clés, plafonnées (05/12/2026)
 - [x] Achat unique « Héros Soutien » : bonus sans vidéo, tenue exclusive, restauration (05/12/2026)
-- [ ] Packs cosmétiques
+- [x] Packs cosmétiques : 3 packs de 3 tenues teintes, achat et restauration (05/12/2026)
 - [ ] Comptes AdMob et Play Console, vrais identifiants
 - [x] Mannequin épuré : retrait de la pose opposée, de la trajectoire et des halos, buste plus large, mains plus fines, cadre plus serré (02/12/2026)
 - [x] Démonstration : matériel en main (haltères, barre, kettlebell, élastique, corde), muscles secondaires rayés, phase de la répétition (descente / montée, respiration), cadre 4:3 (04/12/2026)

@@ -65,7 +65,7 @@ class _AriseAppState extends ConsumerState<AriseApp> {
     ref
       ..listen(reminderSyncProvider, (_, _) {})
       // Achats « Héros Soutien » terminés hors de l'écran d'achat.
-      ..listen(supporterControllerProvider, (_, _) {})
+      ..listen(purchaseControllerProvider, (_, _) {})
       // Réglage « Musique » du joueur.
       ..listen(playerProfileProvider, (_, next) {
         ref

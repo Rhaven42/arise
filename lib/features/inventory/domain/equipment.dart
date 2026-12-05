@@ -146,10 +146,98 @@ const EquipmentItem supporterOutfit = EquipmentItem(
   material: EquipmentMaterial.plate,
 );
 
-/// Objets qui ne se vendent pas : récompenses de boss et tenue Soutien.
+/// Tenues des packs cosmétiques (SPEC §46) : des tenues existantes avec
+/// leur propre teinte, vendues seulement en pack. Aucun avantage de jeu.
+const List<EquipmentItem> packItems = [
+  EquipmentItem(
+    id: 'pack_eclipse_knight',
+    slot: EquipmentSlot.chest,
+    rarity: Rarity.legendary,
+    dyeable: true,
+    baseId: 'death_knight',
+    tint: 0xFF2A2238,
+    material: EquipmentMaterial.plate,
+  ),
+  EquipmentItem(
+    id: 'pack_midnight_stalker',
+    slot: EquipmentSlot.chest,
+    rarity: Rarity.epic,
+    dyeable: true,
+    baseId: 'shadow_assassin',
+    tint: 0xFF1F2A3A,
+    material: EquipmentMaterial.leather,
+  ),
+  EquipmentItem(
+    id: 'pack_veil_reaper',
+    slot: EquipmentSlot.chest,
+    rarity: Rarity.epic,
+    dyeable: true,
+    baseId: 'bone_reaver',
+    tint: 0xFF3A2A4A,
+    material: EquipmentMaterial.leather,
+  ),
+  EquipmentItem(
+    id: 'pack_glacier_plate',
+    slot: EquipmentSlot.chest,
+    rarity: Rarity.legendary,
+    dyeable: true,
+    baseId: 'dawn_plate',
+    tint: 0xFF9CC8E0,
+    material: EquipmentMaterial.plate,
+  ),
+  EquipmentItem(
+    id: 'pack_snow_ranger',
+    slot: EquipmentSlot.chest,
+    rarity: Rarity.epic,
+    dyeable: true,
+    baseId: 'sylvan_ranger',
+    tint: 0xFFDDE8F0,
+    material: EquipmentMaterial.leather,
+  ),
+  EquipmentItem(
+    id: 'pack_ice_queen_gown',
+    slot: EquipmentSlot.chest,
+    rarity: Rarity.epic,
+    dyeable: true,
+    baseId: 'noble_gown',
+    tint: 0xFF7FB4D8,
+    material: EquipmentMaterial.cloth,
+  ),
+  EquipmentItem(
+    id: 'pack_phoenix_plate',
+    slot: EquipmentSlot.chest,
+    rarity: Rarity.legendary,
+    dyeable: true,
+    baseId: 'sun_paladin',
+    tint: 0xFFE0602A,
+    material: EquipmentMaterial.plate,
+  ),
+  EquipmentItem(
+    id: 'pack_lava_scale',
+    slot: EquipmentSlot.chest,
+    rarity: Rarity.epic,
+    dyeable: true,
+    baseId: 'dragon_scale',
+    tint: 0xFFB8321E,
+    material: EquipmentMaterial.mail,
+  ),
+  EquipmentItem(
+    id: 'pack_ember_samurai',
+    slot: EquipmentSlot.chest,
+    rarity: Rarity.epic,
+    dyeable: true,
+    baseId: 'lotus_samurai',
+    tint: 0xFFD0842A,
+    material: EquipmentMaterial.plate,
+  ),
+];
+
+/// Objets qui ne se vendent pas contre des pièces : récompenses de boss,
+/// tenue Soutien et tenues des packs.
 const List<EquipmentItem> exclusiveItems = [
   ...bossRewardItems,
   supporterOutfit,
+  ...packItems,
 ];
 
 /// Tenues complètes vendues en boutique.

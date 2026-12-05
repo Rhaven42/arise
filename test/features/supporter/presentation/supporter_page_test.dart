@@ -13,8 +13,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../../helpers/fake_purchase_store.dart';
 import '../../../helpers/fake_rewarded_ad_gateway.dart';
-import '../../../helpers/fake_supporter_store.dart';
 import '../../../helpers/test_app.dart';
 
 Future<void> _pump(WidgetTester tester, ProviderContainer container) async {
@@ -36,8 +36,8 @@ void main() {
   testWidgets('acheter accorde le statut et la tenue exclusive', (
     tester,
   ) async {
-    final store = FakeSupporterStore();
-    final container = createTestContainer(supporterStore: store);
+    final store = FakePurchaseStore();
+    final container = createTestContainer(store: store);
     addTearDown(container.dispose);
     await _pump(tester, container);
 
@@ -53,10 +53,8 @@ void main() {
   });
 
   testWidgets('achat annulé : rien n’est accordé', (tester) async {
-    final store = FakeSupporterStore(
-      buyResult: SupporterPurchaseEvent.canceled,
-    );
-    final container = createTestContainer(supporterStore: store);
+    final store = FakePurchaseStore(buyOutcome: PurchaseOutcome.canceled);
+    final container = createTestContainer(store: store);
     addTearDown(container.dispose);
     await _pump(tester, container);
 
@@ -70,12 +68,20 @@ void main() {
 
   testWidgets('store indisponible : pas de bouton d’achat', (tester) async {
     final container = createTestContainer(
-      supporterStore: FakeSupporterStore(price: null),
+      store: FakePurchaseStore(available: false),
     );
     addTearDown(container.dispose);
     await _pump(tester, container);
 
     expect(find.byKey(SupporterPage.buyKey), findsNothing);
+    expect(
+      find.byKey(SupporterPage.packBuyKey(cosmeticPacks.first.id)),
+      findsNothing,
+    );
+    await tester.scrollUntilVisible(
+      find.byKey(SupporterPage.restoreKey),
+      200,
+    );
     expect(find.byKey(SupporterPage.restoreKey), findsOneWidget);
   });
 
@@ -84,6 +90,10 @@ void main() {
     addTearDown(container.dispose);
     await _pump(tester, container);
 
+    await tester.scrollUntilVisible(
+      find.byKey(SupporterPage.restoreKey),
+      200,
+    );
     await tester.tap(find.byKey(SupporterPage.restoreKey));
     await tester.pumpAndSettle();
 
@@ -93,13 +103,52 @@ void main() {
     );
   });
 
-  test('un achat relivré au lancement est accordé', () async {
-    final store = FakeSupporterStore();
-    final container = createTestContainer(supporterStore: store);
+  testWidgets('un pack acheté rejoint le sac', (tester) async {
+    final store = FakePurchaseStore();
+    final container = createTestContainer(store: store);
     addTearDown(container.dispose);
-    container.listen(supporterControllerProvider, (_, _) {});
+    await _pump(tester, container);
 
-    store.deliver(SupporterPurchaseEvent.granted);
+    final pack = cosmeticPacks.last;
+    final buy = find.byKey(SupporterPage.packBuyKey(pack.id));
+    await tester.scrollUntilVisible(buy, 200);
+    await tester.tap(buy);
+    await tester.pumpAndSettle();
+
+    expect(store.bought, [pack.id]);
+    final inventory = await container.read(inventoryRepositoryProvider).read();
+    expect(inventory.owned, containsAll(pack.itemIds));
+    expect(inventory.supporter, isFalse);
+    expect(find.byKey(SupporterPage.packBuyKey(pack.id)), findsNothing);
+  });
+
+  testWidgets('restaurer rend le Soutien et les packs', (tester) async {
+    final store = FakePurchaseStore(
+      restored: [supporterProductId, cosmeticPacks.first.id],
+    );
+    final container = createTestContainer(store: store);
+    addTearDown(container.dispose);
+    await _pump(tester, container);
+
+    await tester.scrollUntilVisible(
+      find.byKey(SupporterPage.restoreKey),
+      200,
+    );
+    await tester.tap(find.byKey(SupporterPage.restoreKey));
+    await tester.pumpAndSettle();
+
+    final inventory = await container.read(inventoryRepositoryProvider).read();
+    expect(inventory.supporter, isTrue);
+    expect(ownsPack(inventory, cosmeticPacks.first), isTrue);
+  });
+
+  test('un achat relivré au lancement est accordé', () async {
+    final store = FakePurchaseStore();
+    final container = createTestContainer(store: store);
+    addTearDown(container.dispose);
+    container.listen(purchaseControllerProvider, (_, _) {});
+
+    store.deliver(supporterProductId, PurchaseOutcome.granted);
     await pumpEventQueue();
 
     final inventory = await container.read(inventoryRepositoryProvider).read();

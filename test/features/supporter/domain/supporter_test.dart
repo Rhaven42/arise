@@ -14,19 +14,52 @@ void main() {
   });
 
   test('un second octroi (restauration) ne duplique rien', () {
-    final once = grantSupporter(const Inventory());
-    expect(grantSupporter(once), once);
+    final once = grantPurchase(const Inventory(), supporterProductId);
+    expect(grantPurchase(once, supporterProductId), once);
+    final pack = cosmeticPacks.first;
+    final withPack = grantPurchase(const Inventory(), pack.id);
+    expect(grantPurchase(withPack, pack.id), withPack);
   });
 
-  test('la tenue exclusive survit au nettoyage et ne se vend pas', () {
-    final inventory = sanitizeInventory(grantSupporter(const Inventory()));
-    expect(inventory.supporter, isTrue);
-    expect(inventory.owned, contains(supporterOutfit.id));
-    expect(itemById(supporterOutfit.id), supporterOutfit);
-    expect(
-      shopArticles().whereType<ItemArticle>().map((a) => a.item.id),
-      isNot(contains(supporterOutfit.id)),
-    );
+  test('un pack ajoute ses trois tenues sans donner le statut Soutien', () {
+    for (final pack in cosmeticPacks) {
+      final next = grantPurchase(const Inventory(), pack.id);
+      expect(next.owned, pack.itemIds);
+      expect(next.supporter, isFalse);
+      expect(ownsPack(next, pack), isTrue);
+    }
+    expect(ownsPack(const Inventory(), cosmeticPacks.first), isFalse);
+  });
+
+  test('un produit inconnu ne change rien', () {
+    expect(grantPurchase(const Inventory(), 'inconnu'), const Inventory());
+  });
+
+  test('chaque tenue de pack existe, est exclusive et a un pack', () {
+    final inPacks = [for (final p in cosmeticPacks) ...p.itemIds];
+    expect(inPacks.toSet().length, inPacks.length);
+    expect(inPacks.toSet(), {for (final i in packItems) i.id});
+    for (final id in inPacks) {
+      final item = itemById(id);
+      expect(item, isNotNull, reason: id);
+      expect(item!.isExclusive, isTrue, reason: id);
+      expect(itemById(item.spriteId), isNotNull, reason: id);
+    }
+    expect(storeProductIds, contains(supporterProductId));
+    expect(storeProductIds.length, cosmeticPacks.length + 1);
+  });
+
+  test('les tenues exclusives survivent au nettoyage et ne se vendent pas', () {
+    var inventory = grantSupporter(const Inventory());
+    for (final pack in cosmeticPacks) {
+      inventory = grantPurchase(inventory, pack.id);
+    }
+    final clean = sanitizeInventory(inventory);
+    expect(clean, inventory);
+    final sold = shopArticles().whereType<ItemArticle>().map((a) => a.item.id);
+    for (final id in clean.owned) {
+      expect(sold, isNot(contains(id)), reason: id);
+    }
   });
 
   test('une ancienne sauvegarde sans statut reste sans Soutien', () {

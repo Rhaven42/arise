@@ -37,9 +37,9 @@ import 'fake_character_renderer.dart';
 import 'fake_hair_fit_store.dart';
 import 'fake_health_source.dart';
 import 'fake_music_player.dart';
+import 'fake_purchase_store.dart';
 import 'fake_reminder_scheduler.dart';
 import 'fake_rewarded_ad_gateway.dart';
-import 'fake_supporter_store.dart';
 import 'fake_workout_cues.dart';
 
 /// Date fixe utilisée par les tests.
@@ -94,7 +94,7 @@ ProviderContainer createTestContainer({
   FakeHealthSource? health,
   FakeHairFitStore? hairFits,
   FakeRewardedAdGateway? ads,
-  FakeSupporterStore? supporterStore,
+  FakePurchaseStore? store,
 }) {
   return ProviderContainer.test(
     overrides: [
@@ -127,9 +127,7 @@ ProviderContainer createTestContainer({
       rewardedAdGatewayProvider.overrideWithValue(
         ads ?? FakeRewardedAdGateway(),
       ),
-      supporterStoreProvider.overrideWithValue(
-        supporterStore ?? FakeSupporterStore(),
-      ),
+      purchaseStoreProvider.overrideWithValue(store ?? FakePurchaseStore()),
       exerciseCatalogProvider.overrideWith((_) async => testCatalog),
       figureMotionsProvider.overrideWith((_) async => testMotions),
       bodyShapesProvider.overrideWith((_) async => testBodyShapes),

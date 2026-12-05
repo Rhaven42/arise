@@ -57,7 +57,7 @@ Le héros est dessiné en **pixel art**, en pied, à partir d'images générées
 
 ## 3. Équipement de la boutique
 
-38 tenues complètes (dont 5 sombres) et 20 armes (les 20 pièces séparées, retirées le 25/11/2026, gardent leurs images générées dans `tool/sprites/raw/piece_*`), dont arcs, mousquet, lance, baguette et faux (`outfitCatalog`, `weaponCatalog`), plus 6 récompenses de boss et la tenue Héros Soutien (`supporter_regalia`), qui reprennent une tenue avec leur propre teinte (aucune image nouvelle). Les anciennes pièces 3D possédées sont converties à la relecture (`legacyItemIds`) : chaque pièce d'un ensemble devient la tenue complète, les armes retirées deviennent l'arme la plus proche.
+38 tenues complètes (dont 5 sombres) et 20 armes (les 20 pièces séparées, retirées le 25/11/2026, gardent leurs images générées dans `tool/sprites/raw/piece_*`), dont arcs, mousquet, lance, baguette et faux (`outfitCatalog`, `weaponCatalog`), plus 6 récompenses de boss la tenue Héros Soutien (`supporter_regalia`) et les 9 tenues des packs (`packItems`), qui reprennent une tenue avec leur propre teinte (aucune image nouvelle). Les anciennes pièces 3D possédées sont converties à la relecture (`legacyItemIds`) : chaque pièce d'un ensemble devient la tenue complète, les armes retirées deviennent l'arme la plus proche.
 
 ## 4 bis. Décors des univers
 
