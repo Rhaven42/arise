@@ -2296,7 +2296,9 @@
   "gnome_male",
   "goblin_male",
   "minotaur_male",
+  "orc_female",
   "gnome_female",
-  "goblin_female"
+  "goblin_female",
+  "minotaur_female"
  ]
 }

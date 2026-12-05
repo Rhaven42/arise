@@ -2894,5 +2894,165 @@
   "asset_id": "7f83045f-1160-4edb-8c57-9f611a030e9d",
   "sha12": "cbe36b408dae",
   "label": "coiffure 06 sur orc_male"
+ },
+ "hair_orc_female_01": {
+  "asset_id": "dd6c4981-9134-46a7-9b4e-9c8319e0ceaa",
+  "sha12": "ec99ed781085",
+  "label": "coiffure 01 sur orc_female"
+ },
+ "hair_minotaur_female_01": {
+  "asset_id": "e976df4f-4b0f-4b30-9121-3ceec2aae59d",
+  "sha12": "a674ae8b9825",
+  "label": "coiffure 01 sur minotaur_female"
+ },
+ "hair_orc_female_02": {
+  "asset_id": "0c501f91-7323-4f22-9008-b1f95d7bd08d",
+  "sha12": "bc3707ecfd07",
+  "label": "coiffure 02 sur orc_female"
+ },
+ "hair_minotaur_female_02": {
+  "asset_id": "a5db7f1a-a0e2-4bbb-abab-7f442f715e51",
+  "sha12": "6ca16e468306",
+  "label": "coiffure 02 sur minotaur_female"
+ },
+ "hair_orc_female_03": {
+  "asset_id": "c79212dd-6f97-48c1-b7d2-b3aaab058c7d",
+  "sha12": "3758244b8753",
+  "label": "coiffure 03 sur orc_female"
+ },
+ "hair_minotaur_female_03": {
+  "asset_id": "ca855cf9-470c-41b8-b758-c9a85a0a2827",
+  "sha12": "713c40030c3a",
+  "label": "coiffure 03 sur minotaur_female"
+ },
+ "hair_orc_female_04": {
+  "asset_id": "e76b7fbb-fca3-46e8-bfb5-909f0f74b26c",
+  "sha12": "7f2c331129cc",
+  "label": "coiffure 04 sur orc_female"
+ },
+ "hair_minotaur_female_04": {
+  "asset_id": "c38f4f42-b726-48d0-89e7-8a8148c34989",
+  "sha12": "e104be3d3a55",
+  "label": "coiffure 04 sur minotaur_female"
+ },
+ "hair_orc_female_05": {
+  "asset_id": "c5a84981-6843-4364-9650-4a5146824fac",
+  "sha12": "8f0f50452e32",
+  "label": "coiffure 05 sur orc_female"
+ },
+ "hair_minotaur_female_05": {
+  "asset_id": "0143da08-f713-4c51-adde-61b627b425b9",
+  "sha12": "556dca28dcbe",
+  "label": "coiffure 05 sur minotaur_female"
+ },
+ "hair_orc_female_06": {
+  "asset_id": "1822ec30-9679-4ef1-96d6-8fd70b38dce5",
+  "sha12": "c920ac547853",
+  "label": "coiffure 06 sur orc_female"
+ },
+ "hair_minotaur_female_06": {
+  "asset_id": "25bb5e7b-b0dd-49de-b470-27acfa1c357e",
+  "sha12": "360f3921b126",
+  "label": "coiffure 06 sur minotaur_female"
+ },
+ "hair_orc_female_07": {
+  "asset_id": "f4ab6afb-f5f0-4508-aaa2-47f1ce3237c9",
+  "sha12": "b265f22758bb",
+  "label": "coiffure 07 sur orc_female"
+ },
+ "hair_minotaur_female_07": {
+  "asset_id": "8353fd45-4fac-416b-aac8-a18ce1d5af79",
+  "sha12": "76a6ab4e61a9",
+  "label": "coiffure 07 sur minotaur_female"
+ },
+ "hair_orc_female_08": {
+  "asset_id": "6110a960-6e3c-4b5f-b18a-6d6c70f50c37",
+  "sha12": "267529fce179",
+  "label": "coiffure 08 sur orc_female"
+ },
+ "hair_minotaur_female_08": {
+  "asset_id": "c107607d-5d1b-4f04-bc79-d4e70590aefd",
+  "sha12": "eea3e3e79c66",
+  "label": "coiffure 08 sur minotaur_female"
+ },
+ "hair_orc_female_09": {
+  "asset_id": "37c81249-16a1-4f62-972e-1b50d9a38c8e",
+  "sha12": "495c4e737240",
+  "label": "coiffure 09 sur orc_female"
+ },
+ "hair_minotaur_female_09": {
+  "asset_id": "2f4317c4-92c8-4ff8-bb75-6c2dcefe9b8c",
+  "sha12": "e63a444a8315",
+  "label": "coiffure 09 sur minotaur_female"
+ },
+ "hair_orc_female_10": {
+  "asset_id": "6f311abd-623d-4fb8-801e-fcc434a76443",
+  "sha12": "81d9a66061ca",
+  "label": "coiffure 10 sur orc_female"
+ },
+ "hair_minotaur_female_10": {
+  "asset_id": "5fb0567f-012b-47ed-a768-3bc43e7a9627",
+  "sha12": "a35e9d78a06a",
+  "label": "coiffure 10 sur minotaur_female"
+ },
+ "hair_orc_female_11": {
+  "asset_id": "b0865836-d1e8-40cc-a951-f7bf87872f8f",
+  "sha12": "1ccc9507a03c",
+  "label": "coiffure 11 sur orc_female"
+ },
+ "hair_minotaur_female_11": {
+  "asset_id": "eec1430f-3452-41f5-9834-2cddef69f6e8",
+  "sha12": "e3225cd40f44",
+  "label": "coiffure 11 sur minotaur_female"
+ },
+ "hair_orc_female_12": {
+  "asset_id": "b76b1e27-d0fb-41e0-9d4b-1a20e022e9de",
+  "sha12": "0465320b1015",
+  "label": "coiffure 12 sur orc_female"
+ },
+ "hair_minotaur_female_12": {
+  "asset_id": "3d68ffa0-8506-4aac-b6cf-98ef94dd3e20",
+  "sha12": "d194d6e0ed1e",
+  "label": "coiffure 12 sur minotaur_female"
+ },
+ "hair_orc_female_14": {
+  "asset_id": "d137fed5-001b-4d81-97a6-6aa5f93fef82",
+  "sha12": "825e5444be11",
+  "label": "coiffure 14 sur orc_female"
+ },
+ "hair_minotaur_female_14": {
+  "asset_id": "0fdbc26d-9193-442e-8a5c-775bc0918c00",
+  "sha12": "ec8c3fb59a93",
+  "label": "coiffure 14 sur minotaur_female"
+ },
+ "hair_orc_female_15": {
+  "asset_id": "1346af82-4d31-4575-811b-10b4248c66a7",
+  "sha12": "9bdd03d801ce",
+  "label": "coiffure 15 sur orc_female"
+ },
+ "hair_minotaur_female_15": {
+  "asset_id": "22f53d5f-cfd1-48ad-8eb0-72c927dc7898",
+  "sha12": "e29ea6b182be",
+  "label": "coiffure 15 sur minotaur_female"
+ },
+ "hair_orc_female_16": {
+  "asset_id": "4b530b96-faec-46e1-92d2-bcff423a7384",
+  "sha12": "236d25400caf",
+  "label": "coiffure 16 sur orc_female"
+ },
+ "hair_minotaur_female_16": {
+  "asset_id": "54bff7da-6356-4cec-a3f9-fd885998ad5f",
+  "sha12": "a1e6af99005e",
+  "label": "coiffure 16 sur minotaur_female"
+ },
+ "hair_orc_female_17": {
+  "asset_id": "16d6f8be-d68a-44d7-a134-532cf4dfcdb0",
+  "sha12": "342baf78d16f",
+  "label": "coiffure 17 sur orc_female"
+ },
+ "hair_minotaur_female_17": {
+  "asset_id": "eda77d54-87ae-419c-ae67-c1fd6091d98a",
+  "sha12": "719f09bb4275",
+  "label": "coiffure 17 sur minotaur_female"
  }
 }

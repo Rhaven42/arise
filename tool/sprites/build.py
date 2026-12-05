@@ -47,7 +47,8 @@ HAIR_COUNT = 17
 # Corps dont chaque coiffure est générée sur leur propre visage
 # (raw/hair_<corps>_NN.png) : posée telle quelle dans l'appli, au pixel près
 # sur la tête de la race.
-RACE_HAIR = ["orc_male", "gnome_male", "goblin_male", "minotaur_male", "gnome_female", "goblin_female"]
+RACE_HAIR = ["orc_male", "gnome_male", "goblin_male", "minotaur_male",
+             "orc_female", "gnome_female", "goblin_female", "minotaur_female"]
 # Coiffures retirées, sans version par race.
 RETIRED_HAIR = {"female": {13}}
 BEARD_COUNT = 10

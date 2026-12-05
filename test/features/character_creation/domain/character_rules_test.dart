@@ -32,15 +32,9 @@ void main() {
 
   test('coiffures masquées selon la race', () {
     expect(hairStyleFits(CharacterRace.human, CharacterSex.female, 4), isTrue);
-    expect(
-      hairStyleFits(CharacterRace.minotaur, CharacterSex.female, 4),
-      isFalse,
-    );
-    expect(
-      hairStyleFits(CharacterRace.minotaur, CharacterSex.female, 0),
-      isTrue,
-    );
-    final styles = hairStylesFor(CharacterRace.minotaur, CharacterSex.female);
+    expect(hairStyleFits(CharacterRace.demon, CharacterSex.female, 4), isFalse);
+    expect(hairStyleFits(CharacterRace.demon, CharacterSex.female, 0), isTrue);
+    final styles = hairStylesFor(CharacterRace.demon, CharacterSex.female);
     expect(styles.first, 0);
     expect(styles, isNot(contains(4)));
     // Crâne rasé + 17 coiffures, dont une retirée chez les femmes.
@@ -55,13 +49,14 @@ void main() {
     // Coiffures dessinées sur leur tête : toutes proposées.
     for (final race in [CharacterRace.minotaur, CharacterRace.gnome]) {
       expect(hairStylesFor(race, CharacterSex.male), hasLength(18));
+      expect(hairStylesFor(race, CharacterSex.female), hasLength(17));
     }
     // Changer de race retire une coiffure qui ne lui va pas.
     final human = defaultSheet().copyWith(hairStyle: 4);
-    expect(changeRace(human, CharacterRace.minotaur).hairStyle, 0);
-    expect(changeRace(human, CharacterRace.orc).hairStyle, 4);
+    expect(changeRace(human, CharacterRace.demon).hairStyle, 0);
+    expect(changeRace(human, CharacterRace.minotaur).hairStyle, 4);
     expect(
-      sanitizeSheet(human.copyWith(race: CharacterRace.minotaur)).hairStyle,
+      sanitizeSheet(human.copyWith(race: CharacterRace.demon)).hairStyle,
       0,
     );
     // Le tirage au hasard ne propose que des coiffures qui vont.

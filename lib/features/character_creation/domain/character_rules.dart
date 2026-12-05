@@ -18,13 +18,9 @@ const Map<CharacterRace, int> defaultSkinIndex = {
 };
 
 /// Coiffures masquées pour une race et un sexe : elles se posent mal sur sa
-/// tête (cornes de la minotaure et de la démone). Les corps aux coiffures
-/// dessinées sur leur propre tête (orc, gnome, gobelin, minotaure) n'en
-/// masquent aucune.
+/// tête (cornes de la démone). Les corps aux coiffures dessinées sur leur
+/// propre tête (orc, gnome, gobelin, minotaure) n'en masquent aucune.
 const Map<CharacterRace, Map<CharacterSex, Set<int>>> hiddenHairStyles = {
-  CharacterRace.minotaur: {
-    CharacterSex.female: {4, 6, 7, 12},
-  },
   CharacterRace.demon: {
     CharacterSex.male: {5, 12},
     CharacterSex.female: {4, 6},

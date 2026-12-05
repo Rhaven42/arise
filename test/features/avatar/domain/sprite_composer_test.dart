@@ -411,7 +411,8 @@ void main() {
     expect(beardOf('high_elf_male'), 'beards/b02.png');
     // Coiffures dessinées sur la tête de certains corps.
     expect(meta.ownHair('gnome_female'), isTrue);
-    expect(meta.ownHair('minotaur_female'), isFalse);
+    expect(meta.ownHair('minotaur_female'), isTrue);
+    expect(meta.ownHair('dwarf_female'), isFalse);
     String? hairOf(String body, String id) => real
         .paths(
           CharacterAppearance(
@@ -423,7 +424,8 @@ void main() {
         )
         .hair;
     expect(hairOf('orc_male', 'm15'), 'hair/orc_male/m15.png');
-    expect(hairOf('orc_female', 'f15'), 'hair/f15.png');
+    expect(hairOf('orc_female', 'f15'), 'hair/orc_female/f15.png');
+    expect(hairOf('elf_female', 'f15'), 'hair/f15.png');
     // Chaque coiffure proposée existe pour chaque corps.
     for (final race in CharacterRace.values) {
       for (final sex in CharacterSex.values) {
