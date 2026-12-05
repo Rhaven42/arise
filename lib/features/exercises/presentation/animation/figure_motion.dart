@@ -205,8 +205,9 @@ Point2 _step(Point2 from, double degrees, double length) {
 
 /// Positions des articulations (cinématique directe).
 ///
-/// `tz`, `shz_n` et `shz_f` raccourcissent le tronc et les tibias (vue de
-/// dos à quatre pattes). Clés : `root`, `neck`, `head`, puis `shoulder_n`,
+/// `tz`, `thz_n`, `thz_f`, `shz_n` et `shz_f` raccourcissent le tronc,
+/// les cuisses et les tibias (segments vus en raccourci, jambes en
+/// perspective). Clés : `root`, `neck`, `head`, puis `shoulder_n`,
 /// `elbow_n`, `hand_n`, `hip_n`, `knee_n`, `ankle_n`, `toe_n` et leurs
 /// équivalents `_f` (côté éloigné).
 Map<String, Point2> computeJoints(
@@ -260,7 +261,7 @@ Map<String, Point2> computeJoints(
     joints['knee_$side'] = _step(
       hip,
       mirror(a('th_$side')),
-      FigureProportions.thigh,
+      FigureProportions.thigh * scale('thz_$side'),
     );
     joints['ankle_$side'] = _step(
       joints['knee_$side']!,

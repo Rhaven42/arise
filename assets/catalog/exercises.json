@@ -2263,12 +2263,13 @@
    "name": "Abductions à quatre pattes",
    "description": "À quatre pattes, ouverture d'une jambe pliée sur le côté.",
    "instructions": [
-    "À quatre pattes, mains sous les épaules.",
-    "Écarte un genou sur le côté, toujours plié.",
+    "À quatre pattes, mains sous les épaules, genoux sous les hanches.",
+    "Écarte un genou sur le côté, plié à 90°, jusqu'à hauteur de hanche au plus.",
     "Redescends lentement, puis change de côté."
    ],
    "mistakes": [
-    "Pencher tout le buste.",
+    "Pencher ou tourner le buste.",
+    "Cambrer le dos.",
     "Aller trop vite."
    ]
   },
@@ -2705,7 +2706,7 @@
    "name": "Clamshell",
    "description": "Allongé sur le côté, genoux pliés, le genou du dessus s'ouvre comme un coquillage.",
    "instructions": [
-    "Allongé sur le côté, genoux pliés, pieds joints.",
+    "Allongé sur le côté, hanches pliées à 45°, genoux à 90°, pieds joints.",
     "Ouvre le genou du dessus sans décoller les pieds.",
     "Referme lentement, puis change de côté."
    ],
