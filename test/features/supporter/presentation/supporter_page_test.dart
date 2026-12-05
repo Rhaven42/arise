@@ -78,10 +78,7 @@ void main() {
       find.byKey(SupporterPage.packBuyKey(cosmeticPacks.first.id)),
       findsNothing,
     );
-    await tester.scrollUntilVisible(
-      find.byKey(SupporterPage.restoreKey),
-      200,
-    );
+    await tester.scrollUntilVisible(find.byKey(SupporterPage.restoreKey), 200);
     expect(find.byKey(SupporterPage.restoreKey), findsOneWidget);
   });
 
@@ -90,10 +87,7 @@ void main() {
     addTearDown(container.dispose);
     await _pump(tester, container);
 
-    await tester.scrollUntilVisible(
-      find.byKey(SupporterPage.restoreKey),
-      200,
-    );
+    await tester.scrollUntilVisible(find.byKey(SupporterPage.restoreKey), 200);
     await tester.tap(find.byKey(SupporterPage.restoreKey));
     await tester.pumpAndSettle();
 
@@ -130,10 +124,7 @@ void main() {
     addTearDown(container.dispose);
     await _pump(tester, container);
 
-    await tester.scrollUntilVisible(
-      find.byKey(SupporterPage.restoreKey),
-      200,
-    );
+    await tester.scrollUntilVisible(find.byKey(SupporterPage.restoreKey), 200);
     await tester.tap(find.byKey(SupporterPage.restoreKey));
     await tester.pumpAndSettle();
 
