@@ -57,6 +57,24 @@ void main() {
     }
   });
 
+  test('les muscles peu sollicités ont des exercices dédiés (lot 8)', () {
+    final primaries = {for (final e in catalog) ...e.primaryMuscles};
+    const targeted = {
+      MuscleId.sternocleidomastoid,
+      MuscleId.rotatorCuff,
+      MuscleId.soleus,
+      MuscleId.adductors,
+      MuscleId.abductors,
+      MuscleId.gluteusMedius,
+      MuscleId.forearmFlexors,
+      MuscleId.forearmExtensors,
+      MuscleId.brachioradialis,
+      MuscleId.trapeziusMidLower,
+      MuscleId.obliques,
+    };
+    expect(targeted.difference(primaries), isEmpty);
+  });
+
   test('les identifiants sont uniques', () {
     final ids = [for (final e in catalog) e.id];
     expect(ids.toSet(), hasLength(ids.length));

@@ -152,8 +152,21 @@ Format : **principaux** (P) puis **secondaires** (S). « Faiblement » est conse
 | Marche de l'ours (`bear_crawl`) | deltoid_anterior, transversus_abdominis, quadriceps | triceps_brachii, serratus_anterior, hip_flexors |
 | Sauts en étoile (`star_jump`) | quadriceps, gluteus_maximus | gastrocnemius, soleus, deltoid_lateral |
 | Étirement en figure 4 (`figure_four_stretch`) | gluteus_maximus | gluteus_medius |
+| Planche de Copenhague (`copenhagen_plank`) | adductors, obliques | transversus_abdominis, gluteus_medius |
+| Clamshell (`clamshell`) | gluteus_medius, abductors | gluteus_maximus |
+| Marche latérale à l'élastique (`lateral_band_walk`) | gluteus_medius, abductors | gluteus_maximus, quadriceps |
+| Mollets assis (`seated_calf_raise`) | soleus | gastrocnemius |
+| Curl inversé (`reverse_curl`) | brachioradialis, forearm_extensors | biceps_brachii, brachialis |
+| Suspension à la barre (`dead_hang`) | forearm_flexors | latissimus_dorsi, teres_major |
+| Marche du fermier (`farmer_walk`) | forearm_flexors, trapezius_upper | transversus_abdominis, obliques, erector_spinae |
+| Y-T-W penché (`ytw_raise`) | trapezius_mid_lower, rhomboids | deltoid_posterior, rotator_cuff |
+| Face pull à l'élastique (`face_pull`) | deltoid_posterior, rhomboids, trapezius_mid_lower | rotator_cuff, biceps_brachii |
+| Rotation externe à l'élastique (`band_external_rotation`) | rotator_cuff | deltoid_posterior |
+| Bûcheron (`wood_chop`) | obliques | rectus_abdominis, transversus_abdominis, deltoid_anterior |
+| Planche latérale avec descente de hanche (`side_plank_hip_dip`) | obliques | transversus_abdominis, gluteus_medius |
+| Gainage de la nuque (`neck_isometrics`) | sternocleidomastoid | trapezius_upper |
 
-95 exercices validés : les 27 exercices de référence (hip thrust et pont fessier comptés séparément), le lot 1 (10 exercices, validé par la propriétaire du projet le 05/11/2026), les lots 2 à 6 (43 exercices, validés le 11/11/2026) et le lot 7 (15 exercices, ajoutés sur demande le 02/12/2026). Règle de volume du lot 7 : `cardio` pour les fentes sautées, les sauts en étoile et la marche de l'ours ; `mobility` pour l'étirement en figure 4 ; `strength` pour les autres.
+108 exercices validés : les 27 exercices de référence (hip thrust et pont fessier comptés séparément), le lot 1 (10 exercices, validé par la propriétaire du projet le 05/11/2026), les lots 2 à 6 (43 exercices, validés le 11/11/2026), le lot 7 (15 exercices, ajoutés sur demande le 02/12/2026) et le lot 8 (13 exercices pour les muscles peu sollicités : adducteurs, moyen fessier, soléaire, avant-bras, trapèzes moyens et inférieurs, coiffe des rotateurs, obliques, cou ; ajoutés sur demande le 05/12/2026). Règle de volume du lot 7 : `cardio` pour les fentes sautées, les sauts en étoile et la marche de l'ours ; `mobility` pour l'étirement en figure 4 ; `strength` pour les autres. Règle de volume du lot 8 : `strength` pour les 13 exercices.
 
 ## 2 bis. Propositions à relire
 
