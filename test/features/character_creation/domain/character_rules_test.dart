@@ -31,23 +31,35 @@ void main() {
   });
 
   test('coiffures masquées selon la race', () {
-    expect(hairStyleFits(CharacterRace.human, CharacterSex.male, 5), isTrue);
+    expect(hairStyleFits(CharacterRace.human, CharacterSex.female, 4), isTrue);
     expect(
-      hairStyleFits(CharacterRace.minotaur, CharacterSex.male, 5),
+      hairStyleFits(CharacterRace.minotaur, CharacterSex.female, 4),
       isFalse,
     );
-    expect(hairStyleFits(CharacterRace.minotaur, CharacterSex.male, 0), isTrue);
-    final styles = hairStylesFor(CharacterRace.minotaur, CharacterSex.male);
+    expect(
+      hairStyleFits(CharacterRace.minotaur, CharacterSex.female, 0),
+      isTrue,
+    );
+    final styles = hairStylesFor(CharacterRace.minotaur, CharacterSex.female);
     expect(styles.first, 0);
-    expect(styles, isNot(contains(5)));
+    expect(styles, isNot(contains(4)));
+    // Crâne rasé + 17 coiffures, dont une retirée chez les femmes.
     expect(
       hairStylesFor(CharacterRace.human, CharacterSex.female),
-      hasLength(14),
+      hasLength(17),
     );
+    expect(
+      hairStylesFor(CharacterRace.human, CharacterSex.male),
+      hasLength(18),
+    );
+    // Coiffures dessinées sur leur tête : toutes proposées.
+    for (final race in [CharacterRace.minotaur, CharacterRace.gnome]) {
+      expect(hairStylesFor(race, CharacterSex.male), hasLength(18));
+    }
     // Changer de race retire une coiffure qui ne lui va pas.
-    final human = defaultSheet(sex: CharacterSex.male).copyWith(hairStyle: 5);
+    final human = defaultSheet().copyWith(hairStyle: 4);
     expect(changeRace(human, CharacterRace.minotaur).hairStyle, 0);
-    expect(changeRace(human, CharacterRace.orc).hairStyle, 5);
+    expect(changeRace(human, CharacterRace.orc).hairStyle, 4);
     expect(
       sanitizeSheet(human.copyWith(race: CharacterRace.minotaur)).hairStyle,
       0,
@@ -65,14 +77,14 @@ void main() {
     expect(changeSex(man, CharacterSex.female).beardStyle, 0);
   });
 
-  test('une ancienne fiche (35 coiffures, peau hors palette) est ramenée', () {
+  test('une ancienne fiche (31 coiffures, peau hors palette) est ramenée', () {
     final sheet = sanitizeSheet(
       defaultSheet(
         sex: CharacterSex.male,
         race: CharacterRace.goblin,
       ).copyWith(hairStyle: 31, beardStyle: 13, skinColor: 0xFF123456),
     );
-    expect(sheet.hairStyle, 3);
+    expect(sheet.hairStyle, 14);
     expect(sheet.beardStyle, 3);
     expect(sheet.skinColor, defaultSkin(CharacterRace.goblin));
     expect(sanitizeSheet(sheet.copyWith(hairStyle: 0)).hairStyle, 0);

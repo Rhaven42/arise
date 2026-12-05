@@ -213,6 +213,7 @@ class SpriteMeta {
     required this.weapons,
     this.faceAlpha = 249,
     this.raceBeards = const {},
+    this.raceHair = const {},
   });
 
   factory SpriteMeta.fromJson(Map<String, dynamic> json) {
@@ -247,6 +248,10 @@ class SpriteMeta {
         for (final r in json['raceBeards'] as List<dynamic>? ?? const [])
           r as String,
       },
+      raceHair: {
+        for (final b in json['raceHair'] as List<dynamic>? ?? const [])
+          b as String,
+      },
     );
   }
 
@@ -277,6 +282,13 @@ class SpriteMeta {
     if (i < 0 || bodyId.substring(i + 1) != 'male') return false;
     return raceBeards.contains(bodyId.substring(0, i));
   }
+
+  /// Corps dont les coiffures sont dessinées sur leur propre tête
+  /// (`hair/<corps>/<id>.png`) : posées telles quelles.
+  final Set<String> raceHair;
+
+  /// Coiffure dessinée sur ce corps même, plutôt qu'adaptée depuis l'humain ?
+  bool ownHair(String bodyId) => raceHair.contains(bodyId);
 }
 
 /// Déformation d'un calque de tête : ligne source et échelle horizontale de
@@ -436,7 +448,11 @@ class SpriteComposer {
       outfit: a.outfitId == null || body == null
           ? null
           : 'outfits/${a.outfitId}_${body.gabarit}.png',
-      hair: a.hairId == null ? null : 'hair/${a.hairId}.png',
+      hair: switch (a.hairId) {
+        null => null,
+        final id when meta.ownHair(a.bodyId) => 'hair/${a.bodyId}/$id.png',
+        final id => 'hair/$id.png',
+      },
       beard: switch (a.beardId) {
         null => null,
         final id when meta.ownBeard(a.bodyId) =>
@@ -590,9 +606,12 @@ class SpriteComposer {
       );
     }
     final hair = layers.hair;
-    final hairSource = a.hairId == null
-        ? null
-        : meta.hairSources[a.hairId!.startsWith('m') ? 'male' : 'female'];
+    // Coiffure dessinée sur cette tête : posée telle quelle (pose identité).
+    final hairSource = switch (a.hairId) {
+      null => null,
+      _ when meta.ownHair(a.bodyId) => body.head,
+      final id => meta.hairSources[id.startsWith('m') ? 'male' : 'female'],
+    };
     if (hair != null && hairSource != null) {
       final ref = _medianLuminance(hair);
       final brow = body.head.brow;

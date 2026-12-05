@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:arise/features/avatar/domain/character_appearance.dart';
 import 'package:arise/features/avatar/domain/sprite_composer.dart';
+import 'package:arise/features/character_creation/domain/character_rules.dart';
 import 'package:arise/features/character_creation/domain/character_sheet.dart';
 import 'package:arise/features/inventory/domain/equipment.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -408,6 +409,35 @@ void main() {
         .beard;
     expect(beardOf('goblin_male'), 'beards/goblin/b02.png');
     expect(beardOf('high_elf_male'), 'beards/b02.png');
+    // Coiffures dessinées sur la tête de certains corps.
+    expect(meta.ownHair('gnome_female'), isTrue);
+    expect(meta.ownHair('minotaur_female'), isFalse);
+    String? hairOf(String body, String id) => real
+        .paths(
+          CharacterAppearance(
+            bodyId: body,
+            skinColor: 0,
+            hairColor: 0,
+            hairId: id,
+          ),
+        )
+        .hair;
+    expect(hairOf('orc_male', 'm15'), 'hair/orc_male/m15.png');
+    expect(hairOf('orc_female', 'f15'), 'hair/f15.png');
+    // Chaque coiffure proposée existe pour chaque corps.
+    for (final race in CharacterRace.values) {
+      for (final sex in CharacterSex.values) {
+        for (final style in hairStylesFor(race, sex).skip(1)) {
+          final id = '${sex.name[0]}${style.toString().padLeft(2, '0')}';
+          final path = hairOf('${race.id}_${sex.name}', id);
+          expect(
+            File('assets/sprites/$path').existsSync(),
+            isTrue,
+            reason: path,
+          );
+        }
+      }
+    }
     for (final w in weaponCatalog) {
       expect(meta.weapons, contains(w.id));
       expect(weaponLength, contains(w.id.split('_').first));

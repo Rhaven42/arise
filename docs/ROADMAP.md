@@ -147,7 +147,8 @@
 - [x] Création : peau, 10 coiffures par sexe, 6 barbes, couleurs
 - [x] Boutique : 38 tenues sur 5 gabarits et 20 armes ; anciennes pièces converties
 - [x] Pièces séparées (20) : haut, bas, chaussures, gants, combinables et teignables
-- [x] 14 coiffures par sexe, 10 barbes ; coiffures masquées selon la race
+- [x] 17 coiffures par sexe, 10 barbes ; coiffures masquées selon la race
+- [x] Coiffures dessinées sur la tête de l'orc, du gnome, du gobelin et du minotaure (hommes), de la gnome et de la gobeline
 - [x] Retrait de la 3D (modèles, tenues, visualiseur, vidéos)
 - [x] Interface allégée (22/11/2026) : accueil épuré (héros, barre de stats, quête du jour, série, raccourcis), boutique et sac en grilles de vignettes avec fiche au toucher, quêtes en cartes compactes
 - [x] Armes tenues en main (main devant la poignée, armes courtes lame vers le bas) ; menton intact sous les tenues

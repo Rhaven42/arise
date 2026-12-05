@@ -2290,5 +2290,13 @@
   "goblin",
   "minotaur",
   "orc"
+ ],
+ "raceHair": [
+  "orc_male",
+  "gnome_male",
+  "goblin_male",
+  "minotaur_male",
+  "gnome_female",
+  "goblin_female"
  ]
 }

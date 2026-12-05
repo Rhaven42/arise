@@ -158,8 +158,11 @@ def face_align(edit: np.ndarray, base: np.ndarray, hue: float, radius: int = 8) 
     return best
 
 
-def head_box(base: np.ndarray) -> tuple[int, int, int, int]:
-    """Boîte de la tête : du sommet jusqu'au cou (ligne la plus étroite)."""
+def head_box(base: np.ndarray, big_head: bool = False) -> tuple[int, int, int, int]:
+    """Boîte de la tête : du sommet jusqu'au cou (ligne la plus étroite).
+    [big_head] : cherche aussi le cou sous une tête qui déborde de la
+    fenêtre (gnome) ; réservé au recalage des coiffures, pour ne pas déplacer
+    les barbes déjà validées."""
     alpha = base[..., 3] > 0
     rows = np.where(alpha.any(axis=1))[0]
     top = rows[0]
@@ -168,6 +171,13 @@ def head_box(base: np.ndarray) -> tuple[int, int, int, int]:
     h = rows[-1] - top
     lo, hi = top + int(0.06 * h), top + int(0.30 * h)
     neck = lo + int(np.argmin(widths[lo:hi]))
+    if big_head and neck == lo:
+        # Grosse tête (gnome) : elle s'élargit encore au-delà de la fenêtre.
+        # Le cou est alors la ligne la plus étroite sous sa partie la plus
+        # large (les oreilles).
+        far = top + int(0.45 * h)
+        wide = lo + int(np.argmax(widths[lo:far]))
+        neck = wide + int(np.argmin(widths[wide:far]))
     cols = np.where(alpha[top:neck].any(axis=0))[0]
     return int(cols[0]), int(top), int(cols[-1] + 1), int(neck)
 
@@ -213,11 +223,13 @@ KEY_HUE = 0.87
 def key_layer(base: np.ndarray, edit: np.ndarray, hue: float | None = None,
               tol: float = 0.05, min_sat: float = 0.35,
               seed_rows: tuple[float, float] | None = (0.0, 0.3),
-              open_mouth: bool = False, face: bool = False) -> np.ndarray:
+              open_mouth: bool = False, face: bool = False,
+              align_rows: bool = True) -> np.ndarray:
     """Calque des pixels de la teinte clé (coiffure, barbe), avec leur
     contour sombre. Les couleurs sont ensuite recolorées dans l'appli."""
     x0, top, x1, neck = head_box(base)
-    edit = align(edit, base, slice(neck + 20, CANVAS_H))
+    if align_rows:
+        edit = align(edit, base, slice(neck + 20, CANVAS_H))
     if face and hue is not None:
         edit = face_align(edit, base, hue)
     h, s, v = _hue_sat_val(edit)
@@ -337,12 +349,115 @@ def race_beard_layer(base: np.ndarray, edit: np.ndarray, face: bool = True,
     return lay
 
 
-def fill_crown(layer: np.ndarray, base: np.ndarray, max_gap: int = 6) -> np.ndarray:
+def _magenta(rgb: np.ndarray) -> np.ndarray:
+    """Pixels de la teinte clé (famille magenta-rose), au sens large."""
+    h, s, v = _hue_sat_val(rgb)
+    return (((h > 0.78) | (h < 0.02)) & (s > 0.25) & (v > 0.18))
+
+
+def fit_edit(path: str, base: np.ndarray) -> np.ndarray:
+    """Image générée posée sur la toile du corps d'origine en une seule mise à
+    l'échelle (pas de double rééchantillonnage, donc pas d'escaliers).
+    Le modèle redessine souvent le personnage avec d'autres proportions
+    (tête plus petite, épaules plus larges) : seule la tête compte. On
+    cherche l'échelle et la position qui superposent le mieux le bas de sa
+    tête (joues, yeux, nez, bouche, oreilles ; cheveux exclus) à celui du
+    corps : mêmes couleurs, même contour."""
+    src = Image.open(path).convert("RGBA")
+    raw_a = np.asarray(src).astype(np.int16)
+    keep = (raw_a[..., 3] >= 128) & ~_magenta(raw_a.astype(float))
+    body = base[..., 3] > 0
+    bys, bxs = np.nonzero(body)
+    x0, top, x1, neck = head_box(base, big_head=True)
+    fy0, fy1 = top + int(0.4 * (neck - top)), neck + 1
+    fx0, fx1 = max(0, x0 - 6), min(CANVAS_W, x1 + 6)
+    win = body[fy0:fy1, fx0:fx1]
+    wcol = base[fy0:fy1, fx0:fx1, :3].astype(float)
+    n_face = win.sum()
+    kys = np.nonzero(keep.any(axis=1))[0]
+    s0 = (bys.max() - bys.min()) / max(kys[-1] - kys[0], 1)
+    cache: dict = {}
+
+    def scaled(sc: float):
+        k = round(sc, 3)
+        if k not in cache:
+            nw, nh = max(1, round(src.width * sc)), max(1, round(src.height * sc))
+            im = np.asarray(src.resize((nw, nh), Image.NEAREST)).astype(float)
+            m = (im[..., 3] >= 128) & np.asarray(Image.fromarray(
+                keep.astype(np.uint8) * 255).resize((nw, nh), Image.NEAREST)).astype(bool)
+            cache[k] = (im, m)
+        return cache[k]
+
+    def lum(rgb, m):
+        # Luminance, fond transparent noir : le contour compte aussi.
+        return np.where(m, rgb @ np.array([0.299, 0.587, 0.114]), 0.0)
+
+    wl = lum(wcol, win)
+    wl = (wl - wl.mean()) / (wl.std() + 1e-6)
+
+    def score(sc: float, ox: int, oy: int) -> float:
+        im, m = scaled(sc)
+        h, w = m.shape
+        # Fenêtre du bas de la tête dans l'image mise à l'échelle.
+        ey0, ex0 = fy0 - oy, fx0 - ox
+        ey1, ex1 = ey0 + win.shape[0], ex0 + win.shape[1]
+        if ey0 < 0 or ex0 < 0 or ey1 > h or ex1 > w:
+            return -9.0
+        em = m[ey0:ey1, ex0:ex1]
+        if (em & win).sum() < 0.5 * n_face:
+            return -9.0
+        el = lum(im[ey0:ey1, ex0:ex1, :3], em)
+        el = (el - el.mean()) / (el.std() + 1e-6)
+        # Corrélation normalisée : yeux, nez, bouche et contour coïncident.
+        return float((wl * el).mean())
+
+    def start(sc: float):
+        # Départ : tête de l'image (haut de sa silhouette) sur celle du corps.
+        _, m = scaled(sc)
+        ys, xs = np.nonzero(m)
+        return round((x0 + x1) / 2 - (xs.min() + xs.max()) / 2), round(top - ys.min())
+
+    best, best_score = None, -99.0
+    for sc in s0 * np.arange(0.6, 1.6, 0.02):
+        sx, sy = start(sc)
+        for oy in range(sy - 10, sy + 60, 2):
+            for ox in range(sx - 14, sx + 15, 2):
+                v = score(sc, ox, oy)
+                if v > best_score:
+                    best_score, best = v, (sc, ox, oy)
+    sc0, ox0, oy0 = best
+    for sc in sc0 + np.arange(-0.02, 0.021, 0.005):
+        for oy in range(oy0 - 2, oy0 + 3):
+            for ox in range(ox0 - 2, ox0 + 3):
+                v = score(sc, ox, oy)
+                if v > best_score:
+                    best_score, best = v, (sc, ox, oy)
+    sc, ox, oy = best
+    nw, nh = max(1, round(src.width * sc)), max(1, round(src.height * sc))
+    im = src.resize((nw, nh), Image.NEAREST)
+    out = Image.new("RGBA", (CANVAS_W, CANVAS_H))
+    out.paste(im, (ox, oy), im)
+    a = np.asarray(out).astype(np.int16).copy()
+    a[..., 3] = np.where(a[..., 3] >= 128, 255, 0)
+    a[a[..., 3] == 0, :3] = 0
+    return a
+
+
+def race_hair_layer(base: np.ndarray, path: str) -> np.ndarray:
+    """Coiffure dessinée sur le corps d'une race : image recalée sur la
+    silhouette du corps, puis détourée comme une coiffure humaine."""
+    edit = fit_edit(path, base)
+    lay = key_layer(base, edit, tol=0.09, min_sat=0.25, align_rows=False)
+    return fill_crown(lay, base, big_head=True)
+
+
+def fill_crown(layer: np.ndarray, base: np.ndarray, max_gap: int = 6,
+               big_head: bool = False) -> np.ndarray:
     """Coiffure : comble la bande de crâne nu entre le sommet de la tête et
     le début des cheveux (quelques lignes), colonne par colonne ; le contour
     sombre remonte au sommet. Les côtés rasés (sans cheveux) ne bougent pas."""
     out = layer.copy()
-    x0, top, x1, neck = head_box(base)
+    x0, top, x1, neck = head_box(base, big_head)
     head = base[..., 3] > 0
     hair = layer[..., 3] > 0
     for x in range(x0, x1):
