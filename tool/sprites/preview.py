@@ -86,8 +86,9 @@ def head_warp(src: dict, b: dict, height: int, hug_jaw: bool = False):
     dx0, dt, dx1 = b["skull"]
     s = (dx1 - dx0) / (sx1 - sx0)
     sb, sn, db, dn = src["brow"], src["neck"], b["brow"], b["neck"]
-    sy1 = float(np.clip((db - dt) / (sb - st), 0.6 * s, 1.4 * s))
-    sy2 = float(np.clip((dn - db) / (sn - sb), 0.6 * s, 1.4 * s))
+    lo = WIDE_HEAD_MIN_RATIO * s if not hug_jaw and s > WIDE_HEAD_SCALE else 0.6 * s
+    sy1 = float(np.clip((db - dt) / (sb - st), lo, 1.4 * s))
+    sy2 = float(np.clip((dn - db) / (sn - sb), lo, 1.4 * s))
     chin = db + (sn - sb) * sy2
     rows, ks = [], []
     for y in range(height):
@@ -163,6 +164,11 @@ def place_warp(canvas, layer, warp, colour=None, skip=None):
 
 # Marge de la barbe au-delà du contour de la joue (pixels).
 JAW_MARGIN = 0.5
+# Tête bien plus large que celle de l'humain : la coiffure garde presque ses
+# proportions (échelle verticale d'au moins WIDE_HEAD_MIN_RATIO fois
+# l'horizontale) au lieu d'être écrasée en largeur (naine), comme l'appli.
+WIDE_HEAD_SCALE = 1.3
+WIDE_HEAD_MIN_RATIO = 0.9
 
 # Échelle d'une botte ou d'un gant (bornes, comme l'appli).
 EXTREMITY_MIN, EXTREMITY_MAX = 0.8, 1.8

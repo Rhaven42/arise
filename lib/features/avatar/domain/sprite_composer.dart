@@ -379,6 +379,13 @@ const double faceInner = 0.6;
 /// menton.
 const double jawMargin = 0.5;
 
+/// Tête bien plus large que celle de l'humain (rapport des largeurs du
+/// crâne) : la coiffure y garde presque ses proportions (échelle verticale
+/// d'au moins [wideHeadMinRatio] fois l'horizontale) au lieu d'être écrasée
+/// en largeur (naine).
+const double wideHeadScale = 1.3;
+const double wideHeadMinRatio = 0.9;
+
 /// Part de la teinture dans la couleur d'une tenue teinte.
 const double dyeStrength = 0.6;
 
@@ -710,8 +717,9 @@ class SpriteComposer {
     final sn = source.neck;
     final db = target.brow;
     final dn = target.neck;
-    final sy1 = ((db - ds.top) / (sb - ss.top)).clamp(0.6 * s, 1.4 * s);
-    final sy2 = ((dn - db) / (sn - sb)).clamp(0.6 * s, 1.4 * s);
+    final lo = !hugJaw && s > wideHeadScale ? wideHeadMinRatio * s : 0.6 * s;
+    final sy1 = ((db - ds.top) / (sb - ss.top)).clamp(lo, 1.4 * s);
+    final sy2 = ((dn - db) / (sn - sb)).clamp(lo, 1.4 * s);
     final chin = db + (sn - sb) * sy2;
     final rows = List<double>.generate(height, (y) {
       final yc = y + 0.5;
