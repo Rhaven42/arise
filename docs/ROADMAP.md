@@ -40,8 +40,12 @@
 - [x] Retour au mannequin 2D, mouvements vérifiés et dédiés à chaque variante, nouveau rendu (12/11/2026)
 - [x] Lot 7 publié : 95 exercices, 87 mouvements (02/12/2026)
 - [x] Mannequin épuré : retrait de la pose opposée, de la trajectoire et des halos, buste plus large, mains plus fines, cadre plus serré (02/12/2026)
+- [x] Démonstration : matériel en main (haltères, barre, kettlebell, élastique, corde), muscles secondaires rayés, phase de la répétition (descente / montée, respiration), cadre 4:3 (04/12/2026)
+- [x] Mannequin vu de face : épaules par-dessus les deux bras, short vu de face (ceinture, couture), jambes symétriques ; mains sur les hanches corrigées pour les cercles de hanches ; revue visuelle des 87 mouvements (04/12/2026)
 - [x] Mannequin redessiné : silhouette galbée et modelée, muscles travaillés en halo pulsé, trajectoire du membre le plus mobile avec flèche de sens, pose opposée discrète (02/12/2026)
 - [x] Mannequin épuré : retrait de la pose opposée, de la trajectoire et des halos, buste plus large, mains plus fines, cadre plus serré (02/12/2026)
+- [x] Démonstration : matériel en main (haltères, barre, kettlebell, élastique, corde), muscles secondaires rayés, phase de la répétition (descente / montée, respiration), cadre 4:3 (04/12/2026)
+- [x] Mannequin vu de face : épaules par-dessus les deux bras, short vu de face (ceinture, couture), jambes symétriques ; mains sur les hanches corrigées pour les cercles de hanches ; revue visuelle des 87 mouvements (04/12/2026)
 - [x] Silhouettes SVG face et dos (33 zones), motifs + libellés pour les daltoniens
 - [x] Fiche exercice (consignes, erreurs fréquentes, muscles, animation en boucle)
 - [x] Exercices personnalisés avec sélection des muscles sur la silhouette

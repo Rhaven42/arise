@@ -83,6 +83,9 @@ class PropBar extends FigureProp {
   final Point2 at;
 }
 
+/// Matériel tenu en main pendant le mouvement.
+enum HeldItem { dumbbell, barbell, kettlebell, band, rope }
+
 /// Animation d'un exercice (`assets/animations/motions.json`).
 class FigureMotion {
   const FigureMotion({
@@ -90,6 +93,8 @@ class FigureMotion {
     required this.keys,
     this.props = const [],
     this.ground = true,
+    this.held,
+    this.cues = false,
   });
 
   factory FigureMotion.fromJson(Map<String, dynamic> json) => FigureMotion(
@@ -103,6 +108,11 @@ class FigureMotion {
         FigureProp.fromJson(prop as Map<String, dynamic>),
     ],
     ground: json['ground'] as bool? ?? true,
+    held: switch (json['held']) {
+      final String name => HeldItem.values.byName(name),
+      _ => null,
+    },
+    cues: json['cues'] as bool? ?? false,
   );
 
   final MotionView view;
@@ -113,6 +123,13 @@ class FigureMotion {
 
   /// Faux pour un mouvement suspendu (barre) : pas de sol dessiné.
   final bool ground;
+
+  /// Matériel dans les mains (haltères, barre…), ou rien.
+  final HeldItem? held;
+
+  /// Vrai pour un exercice de renforcement : la phase de la répétition
+  /// (descente, montée) est affichée.
+  final bool cues;
 
   double get cycleSeconds => keys.fold(0, (total, key) => total + key.hold);
 

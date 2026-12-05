@@ -77,7 +77,12 @@ void main() {
     await tester.tap(find.text('Nom & fiche'));
     await tester.pump(const Duration(seconds: 1));
     await tester.tap(find.text('Valider le personnage'));
-    await tester.pump(const Duration(seconds: 3));
+    // La Fenêtre du Système arrive après l'enregistrement du personnage.
+    for (var i = 0; i < 100; i++) {
+      if (find.byIcon(Icons.settings_outlined).evaluate().isNotEmpty) break;
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await tester.pump(const Duration(seconds: 1));
     debugPrint('capture 07_fenetre_du_systeme');
     await binding.takeScreenshot('07_fenetre_du_systeme');
 
@@ -104,14 +109,14 @@ void main() {
     await tapText(tester, 'Exercices');
     debugPrint('capture 10_exercices');
     await binding.takeScreenshot('10_exercices');
-    await tester.enterText(find.byType(TextField), 'pompes');
+    await tester.enterText(find.byType(TextField), 'curl');
     await tester.pumpAndSettle();
     FocusManager.instance.primaryFocus?.unfocus();
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Pompes'));
+    await tester.tap(find.text('Curl biceps'));
     await pumpFor(1200);
-    debugPrint('capture 11_fiche_pompes');
-    await binding.takeScreenshot('11_fiche_pompes');
+    debugPrint('capture 11_fiche_curl');
+    await binding.takeScreenshot('11_fiche_curl');
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     // Retour à la Fenêtre du Système puis nouvelle ouverture du catalogue :
@@ -120,15 +125,15 @@ void main() {
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     await tapText(tester, 'Exercices');
-    await tester.enterText(find.byType(TextField).first, 'squat');
+    await tester.enterText(find.byType(TextField).first, 'terre');
     await tester.pumpAndSettle();
     FocusManager.instance.primaryFocus?.unfocus();
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Squat'));
-    await tester.tap(find.text('Squat'));
+    await tester.ensureVisible(find.text('Soulevé de terre'));
+    await tester.tap(find.text('Soulevé de terre'));
     await pumpFor(1700);
-    debugPrint('capture 12_fiche_squat');
-    await binding.takeScreenshot('12_fiche_squat');
+    debugPrint('capture 12_fiche_souleve_de_terre');
+    await binding.takeScreenshot('12_fiche_souleve_de_terre');
     await tester.binding.handlePopRoute();
     await pumpFor(800);
     await tester.tap(find.byTooltip('Créer un exercice'));

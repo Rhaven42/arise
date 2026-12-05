@@ -80,10 +80,9 @@ class _ExerciseDetail extends ConsumerWidget {
           if (exercise.motion != null) ...[
             StoneFrame(
               padding: const EdgeInsets.all(AriseSpacing.sm),
-              // Format 3:2 sur toute la largeur (un cadre plus haut fait tomber
-              // l'émulateur Android de la CI).
+              // Sur toute la largeur, assez haut pour les mouvements debout.
               child: AspectRatio(
-                aspectRatio: 3 / 2,
+                aspectRatio: 4 / 3,
                 child: player.build(
                   exerciseId: exercise.id,
                   motionId: exercise.motion,
