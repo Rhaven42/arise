@@ -345,8 +345,9 @@ void main() {
       profile: [6, 8, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10],
     );
     final warp = SpriteComposer.headWarp(source, target, 30);
-    // Sommet → sourcils : 6 lignes pour 4 (bornées à 0,6–1,4 × l'échelle 2).
-    expect(warp.rows[5], closeTo(4 - 0.5 / 1.5 * 1, 1e-9));
+    // Sommet → sourcils : 6 lignes pour 4 ; tête très large (échelle 2),
+    // la coiffure garde ses proportions : au moins 0,9 × 2.
+    expect(warp.rows[5], closeTo(4 - 0.5 / 1.8, 1e-9));
     // Crâne plus étroit en haut : échelle 6/5 bornée à 0,75 × 2.
     expect(warp.scales[0], 1.5);
     expect(warp.scales[3], 2);
@@ -359,6 +360,16 @@ void main() {
     expect(beard.scales.toSet(), {2});
     expect(beard.rows[14], closeTo(8 + 0.5 / 2, 1e-9));
     expect(beard.rows[20], closeTo(8 + 6.5 / 2, 1e-9));
+
+    // Tête de largeur proche de l'humain (échelle 1,2) : bornes 0,6–1,4.
+    const near = HeadFrame(
+      skull: Skull(0, 0, 12),
+      brow: 4,
+      neck: 8,
+      profile: [6, 6, 6, 6, 6, 6, 6, 6, 6],
+    );
+    final flat = SpriteComposer.headWarp(source, near, 30);
+    expect(flat.rows[3], closeTo(4 - 0.5 / 1, 1e-9));
   });
 
   test('les repères réels couvrent chaque race, tenue et arme', () {
