@@ -21,6 +21,12 @@ abstract final class AppRoutes {
   static const accountSettingsSegment = 'account';
   static const String accountSettings = '$settings/$accountSettingsSegment';
 
+  /// Mode admin (versions de test).
+  static const adminSegment = 'admin';
+  static const String admin = '$settings/$adminSegment';
+  static const adminHairSegment = 'hair';
+  static const String adminHair = '$admin/$adminHairSegment';
+
   static const exercisesSegment = 'exercises';
   static const String exercises = '$systemHome/$exercisesSegment';
   static const customExerciseNewSegment = 'custom-new';

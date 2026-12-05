@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:arise/core/config/admin_mode.dart';
 import 'package:arise/core/config/game_config.dart';
 import 'package:arise/core/router/app_routes.dart';
 import 'package:arise/core/theme/arise_colors.dart';
@@ -19,6 +20,7 @@ class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
 
   static const accountKey = Key('settings-account');
+  static const adminKey = Key('settings-admin');
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -93,6 +95,18 @@ class SettingsPage extends ConsumerWidget {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.go(AppRoutes.backup),
           ),
+          if (adminMode) ...[
+            const Divider(),
+            _SectionHeader(l10n.settingsAdminSection),
+            ListTile(
+              key: SettingsPage.adminKey,
+              leading: Icon(Icons.build_circle, color: AriseColors.gold),
+              title: Text(l10n.settingsAdminTile),
+              subtitle: Text(l10n.settingsAdminTileHint),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.go(AppRoutes.admin),
+            ),
+          ],
           const Divider(),
           ListTile(
             leading: Icon(Icons.info_outline, color: AriseColors.gold),

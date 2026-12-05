@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:arise/features/avatar/domain/character_appearance.dart';
+import 'package:arise/features/avatar/domain/hair_fit.dart';
 
 /// Image RGBA non prémultipliée (4 octets par pixel, ligne par ligne).
 class RgbaImage {
@@ -300,6 +301,32 @@ class HeadWarp {
   final List<double> scales;
   final double targetCentre;
   final double sourceCentre;
+
+  /// Même pose retouchée par [fit] : décalée de (dx, dy), étirée en largeur
+  /// autour du centre du crâne et en hauteur à partir de [pivotY].
+  HeadWarp fitted(HairFit fit, double pivotY) {
+    if (fit.isIdentity) return this;
+    final n = rows.length;
+    double sourceOf(int y) =>
+        pivotY + (y + 0.5 - fit.dy - pivotY) / fit.scaleY - 0.5;
+    final fittedRows = List<double>.generate(n, (y) {
+      final v = sourceOf(y);
+      if (v < 0 || v > n - 1) return -1;
+      final i = v.floor();
+      if (i + 1 >= n) return rows[i];
+      return rows[i] + (rows[i + 1] - rows[i]) * (v - i);
+    });
+    final fittedScales = List<double>.generate(
+      n,
+      (y) => scales[sourceOf(y).round().clamp(0, n - 1)] * fit.scaleX,
+    );
+    return HeadWarp(
+      fittedRows,
+      fittedScales,
+      targetCentre + fit.dx,
+      sourceCentre,
+    );
+  }
 }
 
 /// Calques chargés pour une apparence (chemins : [SpriteComposer.paths]).
@@ -442,9 +469,12 @@ double luminanceOf(int r, int g, int b) => 0.299 * r + 0.587 * g + 0.114 * b;
 /// Assemble le personnage en pixel art : corps (peau recolorée), tenue
 /// adaptée au gabarit, barbe, coiffure posée sur le crâne, arme en main.
 class SpriteComposer {
-  const SpriteComposer(this.meta);
+  const SpriteComposer(this.meta, {this.hairFits = const HairFits()});
 
   final SpriteMeta meta;
+
+  /// Retouches manuelles des coiffures (mode admin).
+  final HairFits hairFits;
 
   /// Fichiers (sous `assets/sprites/`) nécessaires à une apparence.
   ({String body, String? outfit, String? hair, String? beard, String? weapon})
@@ -619,13 +649,18 @@ class SpriteComposer {
       _ when meta.ownHair(a.bodyId) => body.head,
       final id => meta.hairSources[id.startsWith('m') ? 'male' : 'female'],
     };
-    if (hair != null && hairSource != null) {
+    final hairId = a.hairId;
+    if (hair != null && hairSource != null && hairId != null) {
       final ref = _medianLuminance(hair);
       final brow = body.head.brow;
       _warp(
         out,
         hair,
-        headWarp(hairSource, body.head, meta.height),
+        headWarp(
+          hairSource,
+          body.head,
+          meta.height,
+        ).fitted(hairFits.of(a.bodyId, hairId), body.head.skull.top),
         (r, g, b, _) => tintHairPixel(r, g, b, ref, a.hairColor),
         // Visage dégagé : pas de mèche sur le centre du visage (yeux, nez,
         // bouche) entre sourcils et menton ; les mèches qui tombent sur les
